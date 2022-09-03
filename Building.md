@@ -1,5 +1,3 @@
-# Building
-
 The tools needed are as follows:
  - C++ Compiler
       (I highly recommend clang on Windows, but it appears G++ is the only thing that works for Linux at the moment)
@@ -12,7 +10,7 @@ installing these things isn't too complicated, but I'll walk through the process
 
 ***
 
-## Windows Dependency Installation Walkthrough
+# Windows Dependency Installation Walkthrough
 
 ### C++ compiler (clang)
 #### Visual Studio
@@ -54,7 +52,7 @@ Now you can skip down to where we build the repo - which is just some basic CMak
 
 ***
 
-## Linux Dependency Installation Walkthrough
+# Linux Dependency Installation Walkthrough
 
 ### Misc packages
 First we’ll just run this command to install all the necessary apt packages we currently require
@@ -95,6 +93,8 @@ And, since we’ve changed our shell script, we’ll want to log out and log bac
 
 ### And that's it!
 
+# Other notes
+
 ## Compiling
 
 ### Windows
@@ -117,8 +117,16 @@ cd ../..
 ./build/debug/tests/daxa_test_2_daxa_api_5_swapchain
 ```
 
-
 ## Common issues
 
 ### Crashes
 If you get a crash that has something to do with some VMA function not being loaded, the most likely culprit is your driver being out of date. We are using some pretty new features of Vulkan.
+
+## How I recommend building and running
+
+I recommend using VSCode with the official Microsoft C++ extension pack
+
+Daxa comes with a launch script for launching samples with the VSCode debugger. First you need to select a build configuration. There should be the option of debug/release. To just build it without launching, you can press F7. This will make vcpkg pull in all the dependencies (build them if not already installed), build daxa itself, and will build all the samples. To run a sample, you select which one from the bottom, and press F5. If the code hasn’t already been built, this will also trigger a build step identical to pressing F7.
+
+
+
