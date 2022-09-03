@@ -1,0 +1,47 @@
+# Building
+
+The tools needed are as follows:
+ - C++ Compiler
+      (I highly recommend clang on Windows, but it appears G++ is the only thing that works for Linux at the moment)
+ - CMake
+ - Ninja
+ - vcpkg
+ - Vulkan SDK
+ 
+installing these things isn't too complicated, but I'll walk through the process for both Windows and Linux, for the sake of completeness
+
+***
+
+## Windows Installation Walkthrough
+
+### C++ compiler (clang)
+#### Visual Studio
+We’ll begin by installing our compiler, which will be clang, but clang for windows actually relies on the Microsoft STL, and the easiest way to get that is by installing Visual Studio community with the C++ desktop development component.
+#### Chocolatey
+Once that’s done installing, we can go ahead and install clang. To install clang on Windows, the easiest way to do so is by getting the system package manager “Chocolatey”. To install choco (if the instructions found on the website haven't changed) we just need to open powershell as administrator and paste the following command
+```ps1
+Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
+```
+Powershell might ask you to enable the running of scripts, which can be enabled with by running `Set-ExecutionPolicy AllSigned`.
+#### Clang
+And now we can just run `choco install llvm` within our terminal. While we’re at it, since choco is the best way I’ve found to install ninja, let's do that too. `choco install ninja`
+
+### Misc tools
+Now lets go ahead and install [Git](https://git-scm.com/download/win) and [CMake](https://cmake.org/download/). These ones are pretty self explanatory, normal installation menus, so download them and go through the steps in the prompt. We can also go ahead and grab the [Vulkan SDK](https://vulkan.lunarg.com/sdk/home#windows), which is another installer, though this one will modify our path - which we’ll deal directly with in a minute, when installing vcpkg.
+
+### vcpkg
+With vcpkg, the installation process is cloning [the git repository](https://github.com/Microsoft/vcpkg) (I recommend doing this in a folder near root. I usually use C:/dev/utils), running the bootstrap-vcpkg.bat script, and then creating an environment variable “VCPKG_ROOT” for your system.
+
+```ps1
+mkdir C:/dev/utils
+cd C:/dev/utils
+git clone https://github.com/Microsoft/vcpkg
+cd vcpkg
+./bootstrap-vcpkg.bat
+```
+
+Environment variables are really annoying, so let's go over this.
+
+Add a new variable, either in user or system (it doesn’t really matter) called `VCPKG_ROOT`, with the value of the root directory of the vcpkg repository. In this case, that would be `C:/dev/utils/vcpkg`
+
+
