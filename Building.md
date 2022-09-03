@@ -116,3 +116,9 @@ cmake --build .
 cd ../..
 ./build/debug/tests/daxa_test_2_daxa_api_5_swapchain
 ```
+
+
+## Common issues
+
+### Crashes
+If you get a crash that has something to do with some VMA function not being loaded, the most likely culprit is your driver being out of date. We are using some pretty new features of Vulkan.
