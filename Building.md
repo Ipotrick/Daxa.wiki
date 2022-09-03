@@ -95,34 +95,34 @@ And, since we’ve changed our shell script, we’ll want to log out and log bac
 
 # Other notes
 
-## Compiling
+### Compiling
 
-### Windows
+#### Windows
 ```
 cmake --preset=debug-windows
 cd build/debug-windows
 cmake --build . 
 ```
 
-### Linux
+#### Linux
 ```
 cmake --preset=debug-linux
 cd build/debug-linux
 cmake --build . 
 ```
 
-## Running a sample
+### Running a sample
 ```
 cd ../..
 ./build/debug/tests/daxa_test_2_daxa_api_5_swapchain
 ```
 
-## Common issues
+### Common issues
 
-### Crashes
+#### Crashes
 If you get a crash that has something to do with some VMA function not being loaded, the most likely culprit is your driver being out of date. We are using some pretty new features of Vulkan.
 
-## How I recommend building and running
+### How I recommend building and running
 
 I recommend using VSCode with the official Microsoft C++ extension pack
 
