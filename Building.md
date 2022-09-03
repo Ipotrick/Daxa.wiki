@@ -12,14 +12,14 @@ installing these things isn't too complicated, but I'll walk through the process
 
 ***
 
-## Windows Installation Walkthrough
+## Windows Dependency Installation Walkthrough
 
 ### C++ compiler (clang)
 #### Visual Studio
 We’ll begin by installing our compiler, which will be clang, but clang for windows actually relies on the Microsoft STL, and the easiest way to get that is by installing Visual Studio community with the C++ desktop development component.
 #### Chocolatey
 Once that’s done installing, we can go ahead and install clang. To install clang on Windows, the easiest way to do so is by getting the system package manager “Chocolatey”. To install choco (if the instructions found on the website haven't changed) we just need to open powershell as administrator and paste the following command
-```ps1
+```
 Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
 ```
 Powershell might ask you to enable the running of scripts, which can be enabled with by running `Set-ExecutionPolicy AllSigned`.
@@ -30,9 +30,11 @@ And now we can just run `choco install llvm` within our terminal. While we’re 
 Now lets go ahead and install [Git](https://git-scm.com/download/win) and [CMake](https://cmake.org/download/). These ones are pretty self explanatory, normal installation menus, so download them and go through the steps in the prompt. We can also go ahead and grab the [Vulkan SDK](https://vulkan.lunarg.com/sdk/home#windows), which is another installer, though this one will modify our path - which we’ll deal directly with in a minute, when installing vcpkg.
 
 ### vcpkg
+
+#### Downloading the repo
 With vcpkg, the installation process is cloning [the git repository](https://github.com/Microsoft/vcpkg) (I recommend doing this in a folder near root. I usually use C:/dev/utils), running the bootstrap-vcpkg.bat script, and then creating an environment variable “VCPKG_ROOT” for your system.
 
-```ps1
+```
 mkdir C:/dev/utils
 cd C:/dev/utils
 git clone https://github.com/Microsoft/vcpkg
@@ -40,8 +42,77 @@ cd vcpkg
 ./bootstrap-vcpkg.bat
 ```
 
+#### VCPKG_ROOT environment variable
 Environment variables are really annoying, so let's go over this.
 
 Add a new variable, either in user or system (it doesn’t really matter) called `VCPKG_ROOT`, with the value of the root directory of the vcpkg repository. In this case, that would be `C:/dev/utils/vcpkg`
 
+Once you've edited your environment variables, you most likely want to restart the shell (simplest way is to do so by signing out and back in)
 
+### That's it!
+Now you can skip down to where we build the repo - which is just some basic CMake commands
+
+***
+
+## Linux Dependency Installation Walkthrough
+
+### Misc packages
+First we’ll just run this command to install all the necessary apt packages we currently require
+```
+sudo apt install git build-essential xorg-dev ninja-build cmake libtinfo5 curl zip unzip tar
+```
+
+### vcpkg
+
+#### Downloading the repo
+Then we’ll download [the vcpkg repository](https://github.com/Microsoft/vcpkg) to any directory, just like in Windows (I like ~/dev/utils), and run the bootstrap-vcpkg.sh script. 
+
+```
+mkdir -p ~/dev/utils
+cd ~/dev/utils
+git clone https://github.com/Microsoft/vcpkg
+cd vcpkg
+./bootstrap-vcpkg.sh
+```
+
+#### VCPKG_ROOT environment variable
+Then we need to add VCPKG_ROOT as an environment variable. We’ll do so by adding this line to either your `.profile` or `.bashrc` file in your home directory
+
+```
+export VCPKG_ROOT="$HOME/dev/utils/vcpkg"
+```
+
+### Vulkan SDK
+
+#### Download the archive
+Next we’ll install the Vulkan SDK. Download the tar.gz from [the lunarG site](https://vulkan.lunarg.com/sdk/home#linux) and extract it to some location (I recommend `~/dev/utils/vulkan-sdk/<sdk_version>`
+#### Setting up the environment
+Then we’ll just source the `setup-env.sh` script in the same bash file as before, by adding this line:
+```
+source "$HOME/dev/utils/vulkan-sdk/<sdk_version>/setup-env.sh"
+```
+And, since we’ve changed our shell script, we’ll want to log out and log back in so that it is sourced for the host environment.
+
+### And that's it!
+
+## Compiling
+
+### Windows
+```
+cmake --preset=debug-windows
+cd build/debug-windows
+cmake --build . 
+```
+
+### Linux
+```
+cmake --preset=debug-linux
+cd build/debug-linux
+cmake --build . 
+```
+
+## Running a sample
+```
+cd ../..
+./build/debug/tests/daxa_test_2_daxa_api_5_swapchain
+```
