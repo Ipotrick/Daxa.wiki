@@ -147,11 +147,13 @@ device.present_frame({
 The first things done are creating a command list and getting the latest swapchain image.
 
 Then the first command is a synchronization command. 
-Daxa exposes explicit synchronization like one would expect from vulkan or dx12. Now dont get afraid about synchronization, daxa also provides a trask graph, that generates and optimizes synchronization automatically for the user.
-Still its important to know how to use the explicit sync, as the task graph will not fit every usecase.
+Daxa exposes explicit synchronization like one would expect from vulkan or dx12. 
+The sync promitives in daxa map closely to vulkans and their semantics. 
+Daxa exposes ImageLayouts and ImageUsage wich also closely map to the vulkan analogue.
 
-The swapchain image layout is changed from undefined (the initial layout) to TRANSFER_DST_OPTIMAL. 
-Imagelayouts are hints to the driver, so it can optimize access to the images when used later. If one is willing to take a performance hit for simplicity, it is also possible to transfer the image layout once to GENERAL. ImageLayout GENERAL is valid for all cases except for the swapchain image when presenting.
+Daxa provides a util class (TaskList) wich auto generates pipeline barriers for the user, but here i want to display the use of the core api including aynchronization.
+
+The swapchain image layout is changed from undefined (the initial layout) to TRANSFER_DST_OPTIMAL.
 
 The access provided is TRANSFER_WRITE, indicating, that this barrier must make all following transfer write operations wait on it.
 
@@ -183,10 +185,6 @@ Every image presented must be in PRESENT_SRC layout.
 
 Now the command list is completed. After completion the command list can no longer record more commands. The completion operation is not a no op and can be relatively expensive. So when multithreading command list recording one should not wait to call this complete function but do it in parallel too.
 
-Now the commands will be submitted. Intresting here is the binary semaphore. One can think of a binary semaphore as a boolean on the gpu. Signaling a binary semaphore sets it to one.
-
-Other submissions and present operations can wait on this binary semaphore to turn one. when a binary semaphore is set to one AND waited upon, it will be automatically be reset to 0, so they can be reused, as long as there is one signal and one wait.
-
-Now we make the present operation wait on the completion of the submission of commands we recorded.
+Now the commands will be submitted. A binary semaphore is used to synchroniza the execution of the commands with the present operation.
 
 
