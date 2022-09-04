@@ -97,14 +97,9 @@ Now here is the code, wich will be explained in detail below.
 ```cpp
 daxa::ImageId swapchain_image = swapchain.acquire_next_image();
 
-daxa::CommandList command_list = device.create_command_list({ .debug_name = "my command list" });
+daxa::ImageMipArraySlice swapchain_image_full_slice = device.info_image_view(swapchain_image.default_view()).slice;
 
-daxa::ImageMipArraySlice swapchain_image_full_slice = {
-    .base_mip_level = 0,
-    .level_count = 1,
-    .base_array_layer = 0,
-    .layer_count = 1,
-};
+daxa::CommandList command_list = device.create_command_list({ .debug_name = "my command list" });
 
 command_list.pipeline_barrier_image_transition({
     .waiting_pipeline_access = daxa::AccessConsts::TRANSFER_WRITE,
@@ -144,49 +139,17 @@ device.present_frame({
 });
 ```
 
-The first things done are creating a command list and getting the latest swapchain image.
-
-Then the first command is a synchronization command. 
-Daxa exposes explicit synchronization like one would expect from vulkan or dx12. 
-The sync promitives in daxa map closely to vulkans and their semantics. 
-Daxa exposes ImageLayouts and ImageUsage wich also closely map to the vulkan analogue.
-
-Something daxa makes simpler are the access and pipeline stage flags. In daxa they are combined into a struct (daxa::Access) and all usual pipeline stage and access combinations are predefined in daxa::AccessConsts. This makes sync code a little bit more readable.
-
-Daxa provides a util class (TaskList) wich auto generates pipeline barriers for the user, but here i want to display the use of the core api including aynchronization.
-
-The swapchain image layout is changed from undefined (the initial layout) to TRANSFER_DST_OPTIMAL.
-
-The access provided is TRANSFER_WRITE, indicating, that this barrier must make all following transfer write operations wait on it.
-
-Then the actual clear of the image is recorded. 
+Following is an explanation of the above code step by step.
 
 ```cpp
-command_list.clear_image({
-    .clear_value = std::array<f32, 4>{ 1.0f, 0.0f, 1.0f, 1.0f },
-    .dst_image = swapchain_image = swapchain_image,
-    .dst_image_layout = daxa::ImageLayout::TRANSFER_DST_OPTIMAL,
-    .dst_slice = swapchain_image_full_slice,
-});
+daxa::ImageId swapchain_image = swapchain.acquire_next_image();
 ```
-
-After that there is another pipeline barrier.
+The first thing that is done is retrieving the current swapchain image. This is the image we are going to clear.
 
 ```cpp
-command_list.pipeline_barrier_image_transition({
-    .awaited_pipeline_access = daxa::AccessConsts::TRANSFER_WRITE,
-    .before_layout = daxa::ImageLayout::TRANSFER_DST_OPTIMAL,
-    .after_layout = daxa::ImageLayout::PRESENT_SRC,
-    .image_id = swapchain_image,
-    .image_slice = swapchain_image_full_slice,
-});
+daxa::ImageMipArraySlice swapchain_image_full_slice = device.info_image_view(swapchain_image.default_view()).slice;
 ```
 
-This time the barrier waits on a transfer write (the clear command) and transfers the imagelayout from TRANSFER_DST_OPTIMAL to PRESENT_SRC. 
-Every image presented must be in PRESENT_SRC layout.
+Directly after, we define a image slice. As images can be made up of multiple layers, memory planes and mip levels, daxa takes slices in many calls to specify a slice of an image that should be operated upon.
 
-Now the command list is completed. After completion the command list can no longer record more commands. The completion operation is not a no op and can be relatively expensive. So when multithreading command list recording one should not wait to call this complete function but do it in parallel too.
-
-Now the commands will be submitted. A binary semaphore is used to synchroniza the execution of the commands with the present operation.
-
-
+In daxa one can get an image view of any images full range with daxa::ImageId::default_view(). From the image view we can querry the slice it represents. In the case of the default view, its slice is the whole image, wich is what we want.
