@@ -151,6 +151,8 @@ Daxa exposes explicit synchronization like one would expect from vulkan or dx12.
 The sync promitives in daxa map closely to vulkans and their semantics. 
 Daxa exposes ImageLayouts and ImageUsage wich also closely map to the vulkan analogue.
 
+Something daxa makes simpler are the access and pipeline stage flags. In daxa they are combined into a struct (daxa::Access) and all usual pipeline stage and access combinations are predefined in daxa::AccessConsts. This makes sync code a little bit more readable.
+
 Daxa provides a util class (TaskList) wich auto generates pipeline barriers for the user, but here i want to display the use of the core api including aynchronization.
 
 The swapchain image layout is changed from undefined (the initial layout) to TRANSFER_DST_OPTIMAL.
