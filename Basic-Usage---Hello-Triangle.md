@@ -2,7 +2,7 @@ This is a brief walkthrough of daxas basic features and api usage. It is meant a
 
 This tutorial expects the user to know general gpu api features, for example what a texture is or how the geometry pipeline works.
 
-# Context:
+# Context
 
 To do any daxa api calls, one needs to create a daxa::Context.
 
@@ -17,7 +17,7 @@ Daxa is a relatively expicit api, but having a lot of defaults via struct defaul
 
 Nearly all daxa objects can be assigned a debug name in creation. Like the name suggests this name is used in error messages and also displayed in tools like RenderDoc.
 
-# Device:
+# Device
 
 To use a gpu in your system, one needs to create a daxa::Device. This object represents the gpu and is used to issue commands to it.
 As one can have multiple gpus in a system, there can me multiple daxa::Device's. 
@@ -80,7 +80,7 @@ Now with the swapchain, the user canrequest a swapchain image to render to:
 
 If all swapchain images are used in queued submissions to the gpu, the present call will block. daxa::Swapchain::acquire_next_image will allways immediately return (TODO(pahrens): ensure this is actually true).
 
-# CommandList:
+# CommandList
 
 To execute commands on the gpu, one neess to record them into a daxa::CommandList and submit them to the gpu.
 
@@ -88,7 +88,7 @@ To execute commands on the gpu, one neess to record them into a daxa::CommandLis
   daxa::CommandList command_list = device.create_command_list({ .debug_name = "my command list" });
 ```
 
-# Making the window purple:
+# Making the window purple
 
 The first thing we will do on the gpu using daxa is to simple set all pixels of the window to a pink color. 
 
