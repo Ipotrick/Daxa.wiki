@@ -50,9 +50,6 @@ Once you've edited your environment variables, you most likely want to restart t
 ### That's it!
 Now you can skip down to where we build the repo - which is just some basic CMake commands
 
-### Note
-If you allready have vcpkg installed on you machine, make sure to update your vcpkg installation by pulling the repo and installing it again.
-
 ***
 
 # Linux Dependency Installation Walkthrough
@@ -124,6 +121,9 @@ cd ../..
 
 #### Crashes
 If you get a crash that has something to do with some VMA function not being loaded, the most likely culprit is your driver being out of date. We are using some pretty new features of Vulkan.
+
+#### Cmake build errors
+Make sure your vcpkg installation is up to date if you allready had vcpkg installed before.
 
 ### How I recommend building and running
 
