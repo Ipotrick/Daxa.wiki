@@ -51,7 +51,7 @@ Once you've edited your environment variables, you most likely want to restart t
 Now you can skip down to where we build the repo - which is just some basic CMake commands
 
 ### Note
-If you allready have vcpkg installed on you machine, make sure to update your vcpkg vcpkg installation by pulling the repo and installing it again.
+If you allready have vcpkg installed on you machine, make sure to update your vcpkg installation by pulling the repo and installing it again.
 
 ***
 
