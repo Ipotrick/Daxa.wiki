@@ -133,7 +133,7 @@ Daxa comes with a launch script for launching samples with the VSCode debugger. 
 
 WIP edit:
 
-Custom Validation:
+## Custom Validation:
 
 ```git clone https://github.com/GabeRundlett/Vulkan-ValidationLayers```
 You must build this repo (Debug is fine, you get symbols)
