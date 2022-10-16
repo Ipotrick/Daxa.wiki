@@ -57,7 +57,7 @@ Now you can skip down to where we build the repo - which is just some basic CMak
 ### Misc packages
 First we’ll just run this command to install all the necessary apt packages we currently require
 ```
-sudo apt install git build-essential xorg-dev ninja-build cmake libtinfo5 curl zip unzip tar
+sudo apt install git build-essential xorg-dev ninja-build cmake libtinfo5 curl zip unzip tar wayland-protocols libxkbcommon-dev
 ```
 
 ### vcpkg
