@@ -113,8 +113,8 @@ void main()
 {
     vec4 value = texture(
         sampler2D(
-            daxa_access_image(texture2D, daxa_push_constant.image_id),
-            daxa_access_sampler(daxa_push_constant.sampler_id)
+            daxa_access_Image(texture2D, daxa_push_constant.image_id),
+            daxa_access_Sampler(daxa_push_constant.sampler_id)
         ),
         vec2(0.5,0.5)
     );
