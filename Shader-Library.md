@@ -11,18 +11,17 @@ If the daxa_ prefix is not desired, the prefix can be disabled by putting the fo
 * DAXA_SHADER_NO_NAMESPACE_PRIMITIVES (takes all primitive types into global naming scope (b32, f32mat2x2 ...)
 * DAXA_SHADER_NO_NAMESPACE (takes all names into global naming scope)
 
+# Structs
+
+Daxa needs structs that are indended to be either shared, used as a buffer or as a push constant to be defines with a special makro. This makro defines all nessecary things for daxa to allow for its functions and makros to work.
+
 # Push constants
 
-TODO
+As everything in daxa is bindless, the only way to directly send data to shaders is via a push constant, daxa heavily relies on that as the main way to transport data to shaders.
 
 # Shader resource access
 
-Now daxa.glsl defines many helper functions and makros. Most of these allow for more convenient access to shader resources.
-
-## Buffers
-As all resources are bindless in daxa, one has to pass in an identifier to the shader to access the buffer.
-
-In daxa buffers must be decalred with a helper makro. This makro defines the struct and some other buffer related things daxa needs to allow for all the accessing functions to work. The makro is called DAXA_DECL_BUFFER_STRUCT(BufferStructName, BODY). This way of declaring a buffer struct is also allowed in shared c++ and glsl files. In c++ it will simply define a struct. An example:
+Now daxa.glsl defines many helper functions and makros. This makro defines the struct and some other buffer related things daxa needs to allow for all the accessing functions to work. The makro is called DAXA_DECL_BUFFER_STRUCT(BufferStructName, BODY). This way of declaring a buffer struct is also allowed in shared c++ and glsl files. In c++ it will simply define a struct. An example:
 
 ```glsl
 DAXA_DECL_BUFFER_STRUCT(
@@ -34,7 +33,10 @@ DAXA_DECL_BUFFER_STRUCT(
 );
 ```
 
-Now when a struct is defined with this marko there are multiple ways to provide a buffer to a shader and to access it.
+## Buffers
+As all resources are bindless in daxa, one has to pass in an identifier to the shader to access the buffer.
+
+Now when a struct is defined with the DECL marko there are multiple ways to provide a buffer to a shader and to access it.
 
 The first and simplest way is to provide the BufferId to the shader. It is the exact same id as the one returned by the create functions in c++.
 The other way to procide a buffer is via its buffer device address. For buffer device address daxa provides some syntax extra wich is called daxa_BufferRef(BufferStructType). One can put in any buffer struct decalred with the makro in daxa_BufferRef. 
