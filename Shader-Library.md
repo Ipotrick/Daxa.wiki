@@ -87,3 +87,36 @@ void main()
 
 
 As one can see the only types handle for buffers in daxa is the BufferRef, so its highly recommended to either directly pass it as a ref to the shader or to cast it from an id.
+
+## Images and samplers
+
+Daxa only provides split images and samplers and no combined image samplers. 
+To access an image or sampler one only has the option to use the Image and Sampler id. Those can be passed to the shader just like with buffer ids.
+
+```glsl
+DAXA_DECL_BUFFER_STRUCT(
+    PushConstantData,
+    {
+        daxa_ImageId image_id;
+        daxa_SamplerId sampler_id;
+    }
+);
+```
+
+They are accesed similar to how buffers are accessed:
+
+```glsl
+DAXA_USE_PUSH_CONSTANT(PushConstantData)
+
+layout(local_size_x = 8, local_size_y = 8, local_size_z = 1) in;
+void main()
+{
+    vec4 value = texture(
+        sampler2D(
+            daxa_access_image(texture2D, daxa_push_constant.image_id),
+            daxa_access_sampler(daxa_push_constant.sampler_id)
+        ),
+        vec2(0.5,0.5)
+    );
+}
+```
