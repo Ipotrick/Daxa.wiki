@@ -5,10 +5,74 @@ This code sharing makes data up and download much easier as one only needs to wr
 # daxa.glsl
 In the glsl header all things have a prefix (daxa_) wich acts as a namespace as glsl has no support for namespaces.
 
-When sharing code between c++ and glsl one needs to put shared types in the makro DAXA_NAMESPACE(x), wich will put daxa:: or daxa_ in front of the typename.
+When sharing code between c++ and glsl the glsl names with the daxa_ prefix will all be pulled into c++'s global namespace.
 
-If the namespaces are not desired, the prefix can be disabled by putting the following defines before including daxa.glsl:
+If the daxa_ prefix is not desired, the prefix can be disabled by putting the following defines before including daxa.glsl or daxa.inl:
+* DAXA_SHADER_NO_NAMESPACE_PRIMITIVES (takes all primitive types into global naming scope (b32, f32mat2x2 ...)
+* DAXA_SHADER_NO_NAMESPACE (takes all names into global naming scope)
 
-DAXA_SHADER_NO_NAMESPACE_PRIMITIVES (takes all primitive types into global naming scope (b32, f32mat2x2 ...)
+# Push constants
 
-DAXA_SHADER_NO_NAMESPACE (takes all names into global naming scope)
+TODO
+
+# Shader resource access
+
+Now daxa.glsl defines many helper functions and makros. Most of these allow for more convenient access to shader resources.
+
+## Buffers
+As all resources are bindless in daxa, one has to pass in an identifier to the shader to access the buffer.
+
+In daxa buffers must be decalred with a helper makro. This makro defines the struct and some other buffer related things daxa needs to allow for all the accessing functions to work. The makro is called DAXA_DECL_BUFFER_STRUCT(BufferStructName, BODY). This way of declaring a buffer struct is also allowed in shared c++ and glsl files. In c++ it will simply define a struct. An example:
+
+`DAXA_DECL_BUFFER_STRUCT(
+    Data,
+    {
+        daxa_u32vec2 cursor_pos;
+        daxa_f32 delta_time;
+    }
+);`
+
+Now when a struct is defined with this marko there are multiple ways to provide a buffer to a shader and to access it.
+
+The first and simplest way is to provide the BufferId to the shader. It is the exact same id as the one returned by the create functions in c++.
+The other way to procide a buffer is via its buffer device address. For buffer device address daxa provides some syntax extra wich is called daxa_BufferRef(BufferStructType). One can put in any buffer struct decalred with the makro in daxa_BufferRef. 
+
+`DAXA_DECL_BUFFER_STRUCT(
+    PushConstantData,
+    {
+       daxa_BufferId data_buffer_id;
+       daxa_u64 data_buffer_address;
+       daxa_BufferRef(Data) data_buffer_ref;
+    }
+);`
+
+Now to access the buffer in glsl via the buffer ref is very simple. Syntactically it acts like a struct but has all the advantages of a pointer (for example passing it into another buffer or passing it as a function agrument without killing shader compilers). Accessing the buffer data via the id is a bit more cumbersome. There is a direct access function "daxa_access_Buffer(BufferStructType, id)". This is very cumbersome so daxa provides cast operators between id, address(uint64_t) and daxa_BufferRef).
+
+`
+DAXA_USE_PUSH_CONSTANT(PushConstantData)
+
+layout(local_size_x = 8, local_size_y = 8, local_size_z = 1) in;
+void main()
+{
+    // access a buffer directly via id and type
+    float delta_time0 = daxa_access_Buffer(Data, daxa_push_constant.data_buffer_id).delta_time;
+    // access a buffer directly via ref
+    float delta_time2 = daxa_push_constant.data_buffer_ref.delta_time;
+
+    // in daxa glsl one can cast any buffer representation to any other
+    daxa_u64 buffer_address0 = daxa_buffer_id_to_address(daxa_push_constant.data_buffer_id);
+    daxa_u64 buffer_address0 = daxa_push_constant.data_buffer_address;
+    daxa_u64 buffer_address2 = daxa_buffer_ref_to_address(daxa_push_constant.data_buffer_ref);
+
+    // as buffer refs are pointers under the hood we can store them localy in registers. Glsl also provides nice syntax here.
+    daxa_BufferRef(Data) local_buffer_ref0 = daxa_buffer_id_to_ref(Data, BufferRef, daxa_push_constant.data_buffer_id);
+    daxa_BufferRef(Data) local_buffer_ref1 = daxa_buffer_address_to_ref(Data, BufferRef, daxa_push_constant.data_buffer_address);
+    daxa_BufferRef(Data) local_buffer_ref2 = daxa_push_constant.data_buffer_ref;
+
+    daxa_BufferId local_buffer_id0 = daxa_push_constant.data_buffer_id;
+    daxa_BufferId local_buffer_id1 = daxa_buffer_address_to_id(daxa_push_constant.data_buffer_address);
+    daxa_BufferId local_buffer_id2 = daxa_buffer_ref_to_id(daxa_push_constant.data_buffer_ref);
+}
+`
+
+As one can see the only types handle for buffers in daxa is the BufferRef, so its highly recommended to either pass it as a ref to the shader or to cast it from an id.
