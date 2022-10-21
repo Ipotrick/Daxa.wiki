@@ -15,7 +15,7 @@ If the daxa_ prefix is not desired, the prefix can be disabled by putting the fo
 
 Daxa needs structs that are indended to be either shared, used as a buffer or as a push constant to be defines with a special makro. This makro defines all nessecary things for daxa to allow for its functions and makros to work.
 
-The makro is called DAXA_DECL_BUFFER_STRUCT(BufferStructName, BODY). An example:
+The makro is called DAXA_DECL_BUFFER_STRUCT(BufferStructTypeName, BODY). An example:
 
 ```glsl
 DAXA_DECL_BUFFER_STRUCT(
@@ -26,6 +26,8 @@ DAXA_DECL_BUFFER_STRUCT(
     }
 );
 ```
+
+In the following BufferStruct means a type that has been defined with the makro above.
 
 # Push constants
 
