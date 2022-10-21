@@ -1,16 +1,6 @@
 Daxa adds headers for glsl and hlsl wich try to streamline glsl and hlsl for daxa.
 There is also a shared header (daxa.inl) wich allows code sharing between c++, hlsl and glsl.
 This code sharing makes data up and download much easier as one only needs to write one version of every struct.
-
-# daxa.glsl
-In the glsl header all things have a prefix (daxa_) wich acts as a namespace as glsl has no support for namespaces.
-
-When sharing code between c++ and glsl the glsl names with the daxa_ prefix will all be pulled into c++'s global namespace.
-
-If the daxa_ prefix is not desired, the prefix can be disabled by putting the following defines before including daxa.glsl or daxa.inl:
-* DAXA_SHADER_NO_NAMESPACE_PRIMITIVES (takes all primitive types into global naming scope (b32, f32mat2x2 ...)
-* DAXA_SHADER_NO_NAMESPACE (takes all names into global naming scope)
-
 # Structs
 
 Daxa needs structs that are indended to be either shared, used as a buffer or as a push constant to be defines with a special makro. This makro defines all nessecary things for daxa to allow for its functions and makros to work.
@@ -28,6 +18,15 @@ DAXA_DECL_BUFFER_STRUCT(
 ```
 
 In the following BufferStruct means a type that has been defined with the makro above.
+
+# daxa.glsl
+In the glsl header all things have a prefix (daxa_) wich acts as a namespace as glsl has no support for namespaces.
+
+When sharing code between c++ and glsl the glsl names with the daxa_ prefix will all be pulled into c++'s global namespace.
+
+If the daxa_ prefix is not desired, the prefix can be disabled by putting the following defines before including daxa.glsl or daxa.inl:
+* DAXA_SHADER_NO_NAMESPACE_PRIMITIVES (takes all primitive types into global naming scope (b32, f32mat2x2 ...)
+* DAXA_SHADER_NO_NAMESPACE (takes all names into global naming scope)
 
 # Push constants
 
