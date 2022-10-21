@@ -48,31 +48,31 @@ The other way to procide a buffer is via its buffer device address. For buffer d
 
 Now to access the buffer in glsl via the buffer ref is very simple. Syntactically it acts like a struct but has all the advantages of a pointer (for example passing it into another buffer or passing it as a function agrument without killing shader compilers). Accessing the buffer data via the id is a bit more cumbersome. There is a direct access function "daxa_access_Buffer(BufferStructType, id)". This is very cumbersome so daxa provides cast operators between id, address(uint64_t) and daxa_BufferRef).
 
-`
-DAXA_USE_PUSH_CONSTANT(PushConstantData)
 
-layout(local_size_x = 8, local_size_y = 8, local_size_z = 1) in;
-void main()
-{
-    // access a buffer directly via id and type
-    float delta_time0 = daxa_access_Buffer(Data, daxa_push_constant.data_buffer_id).delta_time;
-    // access a buffer directly via ref
-    float delta_time2 = daxa_push_constant.data_buffer_ref.delta_time;
+`DAXA_USE_PUSH_CONSTANT(PushConstantData)`
 
-    // in daxa glsl one can cast any buffer representation to any other
-    daxa_u64 buffer_address0 = daxa_buffer_id_to_address(daxa_push_constant.data_buffer_id);
-    daxa_u64 buffer_address0 = daxa_push_constant.data_buffer_address;
-    daxa_u64 buffer_address2 = daxa_buffer_ref_to_address(daxa_push_constant.data_buffer_ref);
+`layout(local_size_x = 8, local_size_y = 8, local_size_z = 1) in;`
+`void main()`
+`{`
+    `// access a buffer directly via id and type`
+    `float delta_time0 = daxa_access_Buffer(Data, daxa_push_constant.data_buffer_id).delta_time;`
+    `// access a buffer directly via ref`
+    `float delta_time2 = daxa_push_constant.data_buffer_ref.delta_time;`
 
-    // as buffer refs are pointers under the hood we can store them localy in registers. Glsl also provides nice syntax here.
-    daxa_BufferRef(Data) local_buffer_ref0 = daxa_buffer_id_to_ref(Data, BufferRef, daxa_push_constant.data_buffer_id);
-    daxa_BufferRef(Data) local_buffer_ref1 = daxa_buffer_address_to_ref(Data, BufferRef, daxa_push_constant.data_buffer_address);
-    daxa_BufferRef(Data) local_buffer_ref2 = daxa_push_constant.data_buffer_ref;
+    `// in daxa glsl one can cast any buffer representation to any other`
+    `daxa_u64 buffer_address0 = daxa_buffer_id_to_address(daxa_push_constant.data_buffer_id);`
+    `daxa_u64 buffer_address0 = daxa_push_constant.data_buffer_address;`
+    `daxa_u64 buffer_address2 = daxa_buffer_ref_to_address(daxa_push_constant.data_buffer_ref);`
 
-    daxa_BufferId local_buffer_id0 = daxa_push_constant.data_buffer_id;
-    daxa_BufferId local_buffer_id1 = daxa_buffer_address_to_id(daxa_push_constant.data_buffer_address);
-    daxa_BufferId local_buffer_id2 = daxa_buffer_ref_to_id(daxa_push_constant.data_buffer_ref);
-}
-`
+    `// as buffer refs are pointers under the hood we can store them localy in registers. Glsl also provides nice syntax here.`
+    `daxa_BufferRef(Data) local_buffer_ref0 = daxa_buffer_id_to_ref(Data, BufferRef, daxa_push_constant.data_buffer_id);`
+    `daxa_BufferRef(Data) local_buffer_ref1 = daxa_buffer_address_to_ref(Data, BufferRef, daxa_push_constant.data_buffer_address);`
+    `daxa_BufferRef(Data) local_buffer_ref2 = daxa_push_constant.data_buffer_ref;`
+
+    `daxa_BufferId local_buffer_id0 = daxa_push_constant.data_buffer_id;`
+    `daxa_BufferId local_buffer_id1 = daxa_buffer_address_to_id(daxa_push_constant.data_buffer_address);`
+    `daxa_BufferId local_buffer_id2 = daxa_buffer_ref_to_id(daxa_push_constant.data_buffer_ref);`
+`}`
+
 
 As one can see the only types handle for buffers in daxa is the BufferRef, so its highly recommended to either pass it as a ref to the shader or to cast it from an id.
