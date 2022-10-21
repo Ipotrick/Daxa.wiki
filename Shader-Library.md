@@ -24,27 +24,31 @@ As all resources are bindless in daxa, one has to pass in an identifier to the s
 
 In daxa buffers must be decalred with a helper makro. This makro defines the struct and some other buffer related things daxa needs to allow for all the accessing functions to work. The makro is called DAXA_DECL_BUFFER_STRUCT(BufferStructName, BODY). This way of declaring a buffer struct is also allowed in shared c++ and glsl files. In c++ it will simply define a struct. An example:
 
-`DAXA_DECL_BUFFER_STRUCT(
+```glsl
+DAXA_DECL_BUFFER_STRUCT(
     Data,
     {
         daxa_u32vec2 cursor_pos;
         daxa_f32 delta_time;
     }
-);`
+);
+```
 
 Now when a struct is defined with this marko there are multiple ways to provide a buffer to a shader and to access it.
 
 The first and simplest way is to provide the BufferId to the shader. It is the exact same id as the one returned by the create functions in c++.
 The other way to procide a buffer is via its buffer device address. For buffer device address daxa provides some syntax extra wich is called daxa_BufferRef(BufferStructType). One can put in any buffer struct decalred with the makro in daxa_BufferRef. 
 
-`DAXA_DECL_BUFFER_STRUCT(
+```glsl
+DAXA_DECL_BUFFER_STRUCT(
     PushConstantData,
     {
        daxa_BufferId data_buffer_id;
        daxa_u64 data_buffer_address;
        daxa_BufferRef(Data) data_buffer_ref;
     }
-);`
+);
+```
 
 Now to access the buffer in glsl via the buffer ref is very simple. Syntactically it acts like a struct but has all the advantages of a pointer (for example passing it into another buffer or passing it as a function agrument without killing shader compilers). Accessing the buffer data via the id is a bit more cumbersome. There is a direct access function "daxa_access_Buffer(BufferStructType, id)". This is very cumbersome so daxa provides cast operators between id, address(uint64_t) and daxa_BufferRef).
 
