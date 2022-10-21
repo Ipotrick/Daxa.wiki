@@ -77,4 +77,4 @@ void main()
 ```
 
 
-As one can see the only types handle for buffers in daxa is the BufferRef, so its highly recommended to either pass it as a ref to the shader or to cast it from an id.
+As one can see the only types handle for buffers in daxa is the BufferRef, so its highly recommended to either directly pass it as a ref to the shader or to cast it from an id.
