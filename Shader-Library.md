@@ -29,7 +29,8 @@ DAXA_DECL_BUFFER_STRUCT(
 
 # Push constants
 
-As everything in daxa is bindless, the only way to directly send data to shaders is via a push constant, daxa heavily relies on that as the main way to transport data to shaders.
+As everything in daxa is bindless, the only way to directly send data to shaders is via a push constant, daxa heavily relies on that as the main way to transport data to shaders. To use pushconstants in daxa one simply defines the following makro: DAXA_PUSH_CONSTANT(BufferStructType). 
+When this makro is defined, a field called `daxa_push_constant` will be accessable in that file wich is just a struct of the type BufferStructType.
 
 # Shader resource access
 
