@@ -24,7 +24,7 @@ In the glsl header all things have a prefix (daxa_) wich acts as a namespace as 
 
 When sharing code between c++ and glsl the glsl names with the daxa_ prefix will all be pulled into c++'s global namespace.
 
-If the daxa_ prefix is not desired, the prefix can be disabled by putting the following defines before including daxa.glsl or daxa.inl:
+If the daxa_ prefix is not desired, non prefixed versions of all things can be pulled in by defining the following before including daxa.glsl or daxa.inl:
 * DAXA_SHADER_NO_NAMESPACE_PRIMITIVES (takes all primitive types into global naming scope (b32, f32mat2x2 ...)
 * DAXA_SHADER_NO_NAMESPACE (takes all names into global naming scope)
 
