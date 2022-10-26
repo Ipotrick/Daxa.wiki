@@ -1,4 +1,4 @@
-#Bindless?
+# Bindless?
 Daxa uses bindless for all shader resources. This means that daxa has api like OpenGL or vulkan have where the user must directly "bind" a resource on the cpu to a predefined binding slot wich correspondes to a constant binding slot in the shader.
 
 Instead the user provides a push constant struct wich may contain id's that are used to access any resource in a shader directly.
