@@ -10,7 +10,7 @@ The main benefits of this are:
 * Storing id's (and refs) of resources in buffers allows more more convenient gpgpu, as the gpu can directly generate inputs for a following shader.
 
 Main downsides are:
-* As some devices (particularly Nvidia Pascal and earlier on Windows) do not support large descriptor arrays for uniform buffers, so daxa does not either
+* Many smaller parts of bindless arent properly supported on older gpus, so using full bindless excludes these.
 * Most debuging tools struggle with descriptor indexing and give a lot of false positives on unused resources.
 
 # Implementation of bindless in vulkan
