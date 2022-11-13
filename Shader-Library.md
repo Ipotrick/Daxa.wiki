@@ -1,7 +1,16 @@
 Daxa adds headers for GLSL and HLSL which try to streamline GLSL and HLSL for daxa.
 There is also a shared header (daxa.inl) which allows code sharing between c++, HLSL, and GLSL by defining common typenames between all languages.
 This code sharing makes data up and download much easier as one only needs to write one version of every struct.
-In glsl there is the prefix daxa_ for all functions and structs, wich are also visible in c++ under the same names when sharing code.
+
+# daxa.glsl
+In the GLSL header all things have a prefix (daxa_) which acts as a namespace as GLSL has no support for namespaces.
+
+When sharing code between c++ and GLSL the GLSL names with the daxa_ prefix will all be pulled into c++'s global namespace.
+
+If the daxa_ prefix is not desired, non prefixed versions of all things can be pulled in by defining the following before including daxa.glsl or daxa.inl:
+* DAXA_SHADER_NO_NAMESPACE_PRIMITIVES (takes all primitive types into global naming scope (b32, f32mat2x2 ...)
+* DAXA_SHADER_NO_NAMESPACE (takes all names into global naming scope)
+
 # Buffers and Structs
 
 For daxas accessor functions and other syntax niceties to work, one needs to declare buffers and structs with special makros.
@@ -38,15 +47,6 @@ DAXA_DECL_BUFFER(
 This makro can be used to declare buffers without declaring a struct (in shader or c++). 
 
 In the following BufferStruct means a type that has been defined with either makro above.
-
-# daxa.glsl
-In the GLSL header all things have a prefix (daxa_) which acts as a namespace as GLSL has no support for namespaces.
-
-When sharing code between c++ and GLSL the GLSL names with the daxa_ prefix will all be pulled into c++'s global namespace.
-
-If the daxa_ prefix is not desired, non prefixed versions of all things can be pulled in by defining the following before including daxa.glsl or daxa.inl:
-* DAXA_SHADER_NO_NAMESPACE_PRIMITIVES (takes all primitive types into global naming scope (b32, f32mat2x2 ...)
-* DAXA_SHADER_NO_NAMESPACE (takes all names into global naming scope)
 
 # Push constants
 
