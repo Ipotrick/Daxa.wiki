@@ -19,6 +19,7 @@ DAXA_DECL_BUFFER_STRUCT(
 
 There is also the makro DAXA_DECL_BUFFER:
 
+```
 DAXA_DECL_BUFFER_STRUCT(
     VertexPositionData,
     {
@@ -28,7 +29,7 @@ DAXA_DECL_BUFFER_STRUCT(
 );
 ```
 
-Wich can be used to declare buffers exclusively. This makro does not define a struct on the glsl or c++ side, wich allows it to have unbound arrays inside the bodies. Use this makro whenever you only ever need to access the buffer on gpu or need/want an unbounded array inside a buffer body.
+This makro can be used to declare buffers without declaring a struct (in shader or c++). Use this makro whenever you only ever need to access the buffer on gpu or need/want an unbounded array inside a buffer body.
 
 In the following BufferStruct means a type that has been defined with the macro above.
 
