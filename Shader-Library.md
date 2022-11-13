@@ -1,6 +1,7 @@
 Daxa adds headers for GLSL and HLSL which try to streamline GLSL and HLSL for daxa.
-There is also a shared header (daxa.inl) which allows code sharing between c++, HLSL, and GLSL.
+There is also a shared header (daxa.inl) which allows code sharing between c++, HLSL, and GLSL by defining common typenames between all languages.
 This code sharing makes data up and download much easier as one only needs to write one version of every struct.
+In glsl there is the prefix daxa_ for all functions and structs, wich are also visible in c++ under the same names when sharing code.
 # Buffers and Structs
 
 For daxas accessor functions and other syntax niceties to work, one needs to declare buffers and structs with special makros.
