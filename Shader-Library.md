@@ -20,10 +20,9 @@ DAXA_DECL_BUFFER_STRUCT(
 There is also the makro DAXA_DECL_BUFFER:
 
 ```
-DAXA_DECL_BUFFER_STRUCT(
+DAXA_DECL_BUFFER(
     VertexPositionData,
     {
-        daxa_u32 vertex_count;
         daxa_f32vec4 positions[];
     }
 );
