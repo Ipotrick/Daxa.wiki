@@ -76,20 +76,24 @@ DAXA_USE_PUSH_CONSTANT(PushConstantData)
 layout(local_size_x = 8, local_size_y = 8, local_size_z = 1) in;
 void main()
 {
-    // access a buffer directly via id and type
+    // Access a buffer directly via id and type.
     float delta_time0 = daxa_access_Buffer(Data, daxa_push_constant.data_buffer_id).delta_time;
-    // access a buffer directly via ref
+    // There is also a read only access.
+    float delta_time0 = daxa_access_ROBuffer(Data, daxa_push_constant.data_buffer_id).delta_time;
+    // Access a buffer directly via ref.
     float delta_time2 = daxa_push_constant.data_buffer_ref.delta_time;
 
-    // in daxa GLSL one can cast any buffer representation to any other
+    // In daxa GLSL one can cast any buffer representation to any other.
     daxa_u64 buffer_address0 = daxa_buffer_id_to_address(daxa_push_constant.data_buffer_id);
     daxa_u64 buffer_address0 = daxa_push_constant.data_buffer_address;
     daxa_u64 buffer_address2 = daxa_buffer_ref_to_address(daxa_push_constant.data_buffer_ref);
 
-    // as buffer refs are pointers under the hood we can store them localy in registers. Glsl also provides nice syntax here.
-    daxa_BufferRef(Data) local_buffer_ref0 = daxa_buffer_id_to_ref(Data, BufferRef, daxa_push_constant.data_buffer_id);
-    daxa_BufferRef(Data) local_buffer_ref1 = daxa_buffer_address_to_ref(Data, BufferRef, daxa_push_constant.data_buffer_address);
-    daxa_BufferRef(Data) local_buffer_ref2 = daxa_push_constant.data_buffer_ref;``
+    // As buffer refs are pointers under the hood we can store them localy in registers. Glsl also provides nice syntax here.
+    daxa_BufferRef(Data) local_buffer_ref0 = daxa_buffer_id_to_ref(Data, daxa_push_constant.data_buffer_id);
+    daxa_BufferRef(Data) local_buffer_ref1 = daxa_buffer_address_to_ref(Data, daxa_push_constant.data_buffer_address);
+    // Buffer refs also have a read only variant.
+    daxa_ROBufferRef(Data) local_ro_buffer_ref0 = daxa_buffer_id_to_roref(Data, daxa_push_constant.data_buffer_id);
+    daxa_ROBufferRef(Data) local_ro_buffer_ref1 = daxa_buffer_address_to_roref(Data, daxa_push_constant.data_buffer_address);
 
     daxa_BufferId local_buffer_id0 = daxa_push_constant.data_buffer_id;
     daxa_BufferId local_buffer_id1 = daxa_buffer_address_to_id(daxa_push_constant.data_buffer_address);
