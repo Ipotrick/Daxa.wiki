@@ -30,7 +30,7 @@ DAXA_DECL_BUFFER(
 
 This makro can be used to declare buffers without declaring a struct (in shader or c++). Use this makro whenever you only ever need to access the buffer on gpu or need/want an unbounded array inside a buffer body.
 
-In the following BufferStruct means a type that has been defined with the macro above.
+In the following BufferStruct means a type that has been defined with either makro above.
 
 # daxa.glsl
 In the GLSL header all things have a prefix (daxa_) which acts as a namespace as GLSL has no support for namespaces.
@@ -51,10 +51,10 @@ When this macro is defined, a field called `daxa_push_constant` will be accessab
 ## Buffers
 As all resources are bindless in daxa, one has to pass in an identifier to the shader to access the buffer.
 
-Now when a struct is defined with the DECL marko there are multiple ways to provide a buffer to a shader and to access it.
+Now when a struct is defined with either DECL markos there are multiple ways to provide a buffer to a shader and to access it.
 
 The first and simplest way is to provide the BufferId to the shader. It is the exact same id as the one returned by the create functions in c++.
-The other way to procide a buffer is via its buffer device address. For buffer device address daxa provides some syntax extra which is called daxa_BufferRef(BufferStructType). One can put in any buffer struct decalred with the macro in daxa_BufferRef. 
+The other way to procide a buffer is via its buffer device address. For buffer device address daxa provides some syntax extra which is called daxa_BufferRef(BufferStructType) (or the read only variant daxa_ROBufferRef(BufferStructType)). One can put in any buffer struct decalred with the macro in daxa_BufferRef. 
 
 ```glsl
 DAXA_DECL_BUFFER_STRUCT(
