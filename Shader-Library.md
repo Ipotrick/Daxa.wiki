@@ -3,9 +3,10 @@ There is also a shared header (daxa.inl) which allows code sharing between c++, 
 This code sharing makes data up and download much easier as one only needs to write one version of every struct.
 # Buffers and Structs
 
-Daxa needs structs that are indended to be shared, used as a buffer or as a push constant to be defined with a special macro. This macro defines all nessecary things for daxa to allow for its functions and macros to work.
+For daxas accessor functions and other syntax niceties to work, one needs to declare buffers and structs with special makros.
 
-The macro is called DAXA_DECL_BUFFER_STRUCT(BufferStructTypeName, BODY). An example:
+
+One of the macros is called DAXA_DECL_BUFFER_STRUCT(BufferStructTypeName, BODY). An example:
 
 ```glsl
 DAXA_DECL_BUFFER_STRUCT(
@@ -17,18 +18,23 @@ DAXA_DECL_BUFFER_STRUCT(
 );
 ```
 
-There is also the makro DAXA_DECL_BUFFER:
+There is another very big upside to these makros, they allow the files in wich they are declared to be included in shaders AND c++.
+This allows for easy code sharing between c++ and the shading language.
+The makro declares buffer blocks, buffer references and a struct in glsl and just a struct in c++.
 
-```
+This however does not always work well as for example unbound arrays in a buffer is easily translatable to a struct. For cases where a pure buffer declaration is desired, daxa provides the alternative makro DAXA_DECL_BUFFER:
+
+
+```glsl
 DAXA_DECL_BUFFER(
-    VertexPositionData,
+    VertexDaxa,
     {
         daxa_f32vec4 positions[];
     }
 );
 ```
 
-This makro can be used to declare buffers without declaring a struct (in shader or c++). Use this makro whenever you only ever need to access the buffer on gpu or need/want an unbounded array inside a buffer body.
+This makro can be used to declare buffers without declaring a struct (in shader or c++). 
 
 In the following BufferStruct means a type that has been defined with either makro above.
 
