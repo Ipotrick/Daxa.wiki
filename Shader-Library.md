@@ -1,7 +1,7 @@
 Daxa adds headers for GLSL and HLSL which try to streamline GLSL and HLSL for daxa.
 There is also a shared header (daxa.inl) which allows code sharing between c++, HLSL, and GLSL.
 This code sharing makes data up and download much easier as one only needs to write one version of every struct.
-# Structs
+# Buffers and Structs
 
 Daxa needs structs that are indended to be shared, used as a buffer or as a push constant to be defined with a special macro. This macro defines all nessecary things for daxa to allow for its functions and macros to work.
 
@@ -16,6 +16,19 @@ DAXA_DECL_BUFFER_STRUCT(
     }
 );
 ```
+
+There is also the makro DAXA_DECL_BUFFER:
+
+DAXA_DECL_BUFFER_STRUCT(
+    VertexPositionData,
+    {
+        daxa_u32 vertex_count;
+        daxa_f32vec4 positions[];
+    }
+);
+```
+
+Wich can be used to declare buffers exclusively. This makro does not define a struct on the glsl or c++ side, wich allows it to have unbound arrays inside the bodies. Use this makro whenever you only ever need to access the buffer on gpu or need/want an unbounded array inside a buffer body.
 
 In the following BufferStruct means a type that has been defined with the macro above.
 
