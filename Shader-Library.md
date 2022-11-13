@@ -64,14 +64,12 @@ The first and simplest way is to provide the BufferId to the shader. It is the e
 The other way to procide a buffer is via its buffer device address. For buffer device address daxa provides some syntax extra which is called daxa_BufferRef(BufferStructType) (or the read only variant daxa_ROBufferRef(BufferStructType)). One can put in any buffer struct decalred with the macro in daxa_BufferRef. 
 
 ```glsl
-DAXA_DECL_BUFFER_STRUCT(
-    PushConstantData,
-    {
-       daxa_BufferId data_buffer_id;
-       daxa_u64 data_buffer_address;
-       daxa_BufferRef(Data) data_buffer_ref;
-    }
-);
+struct PushConstantData
+{
+    daxa_BufferId data_buffer_id;
+    daxa_u64 data_buffer_address;
+    daxa_BufferRef(Data) data_buffer_ref;
+};
 ```
 
 Now to access the buffer in GLSL via the buffer ref is very simple. Syntactically it acts like a struct but has all the advantages of a pointer (for example passing it into another buffer or passing it as a function agrument without killing shader compilers). Accessing the buffer data via the id is a bit more cumbersome. There is a direct access function "daxa_access_Buffer(BufferStructType, id)". This is very cumbersome so daxa provides cast operators between id, address(uint64_t) and daxa_BufferRef).
@@ -117,13 +115,11 @@ Daxa only provides split images and samplers and no combined image samplers.
 To access an image or sampler one only has the option to use the Image and Sampler id. Those can be passed to the shader just like with buffer ids.
 
 ```glsl
-DAXA_DECL_BUFFER_STRUCT(
-    PushConstantData,
-    {
-        daxa_ImageId image_id;
-        daxa_SamplerId sampler_id;
-    }
-);
+struct PushConstantData,
+{
+    daxa_ImageId image_id;
+    daxa_SamplerId sampler_id;
+};
 ```
 
 They are accesed similar to how buffers are accessed:
