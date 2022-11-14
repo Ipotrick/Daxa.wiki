@@ -164,9 +164,9 @@ void main()
 
 List of all direct id access functions:
 
-* `daxa_access_Buffer(STRUCT_TYPE, buffer_id)` - Read-write buffer access.
-* `daxa_access_ROBuffer(STRUCT_TYPE, buffer_id)` - Read-only buffer access.
-* `daxa_access_Image(IMAGE_TYPE, image_view_id)`- Read-writestorage image access.
-* `daxa_access_ROImage(IMAGE_TYPE, image_view_id)`- Read-only storage image access.
-* `daxa_access_Texture(TEXTURE_TYPE, image_view_id)`- Read-only texture/ sampled image binding access.
-* `daxa_access_Sampler(sampler_id)`- Read-only sampler access.
+* `daxa_access_Buffer(BUFFER_STRUCT_TYPE, buffer_id)` - Read-write buffer access.
+* `daxa_access_ROBuffer(BUFFER_STRUCT_TYPE, buffer_id)` - Read-only buffer access.
+* `daxa_access_Image(IMAGE_TYPE, image_view_id)` - Read-writestorage image access.
+* `daxa_access_ROImage(IMAGE_TYPE, image_view_id)` - Read-only storage image access.
+* `daxa_access_Texture(TEXTURE_TYPE, image_view_id)` - Read-only texture/ sampled image binding access.
+* `daxa_access_Sampler(sampler_id)` - Read-only sampler access.
