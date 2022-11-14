@@ -55,9 +55,7 @@ When this macro is defined, a field called `daxa_push_constant` will be accessab
 
 # daxa.glsl
 
-## Shader Resource Access
-
-### Layouts And Bindings
+## Layouts And Bindings
 
 The user must never declare a resource or a resource table like it would otherwise be usual with glsl. Daxa declares all nessecary glsl constructs in daxa.glsl and conventient functions and makros to easily access any shader resource via id (or buffer device address/ buffer reference).
 The user can however still declare their own table aliases for the descriptor set.
@@ -77,7 +75,7 @@ It is highly recommended to use these makros if one decides to do their own bind
 
 As the resource id's are NOT direct indices into the tables, daxa provides a makro to convert an id to a table index: `daxa_u32 daxa_id_to_index(index)`.
 
-### Buffers
+## Buffers
 As all resources are bindless in daxa, one has to pass in an identifier to the shader to access the buffer. As described earlier the user does not need to declare any resource bindings.
 
 Now when a struct is defined with either DECL markos there are multiple ways to provide a buffer to a shader and to access it.
@@ -131,7 +129,7 @@ void main()
 
 As one can see the only types handle for buffers in daxa is the BufferRef, so its highly recommended to either directly pass it as a ref to the shader or to cast it from an id.
 
-### Images and samplers
+## Images and samplers
 
 Daxa only provides split images and samplers and no combined image samplers. 
 To access an image or sampler one only has the option to use the Image and Sampler id. Those can be passed to the shader just like with buffer ids.
