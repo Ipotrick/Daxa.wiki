@@ -111,7 +111,7 @@ void main()
 
     // In daxa GLSL one can cast any buffer representation to any other.
     daxa_u64 buffer_address0 = daxa_buffer_id_to_address(daxa_push_constant.data_buffer_id);
-    daxa_u64 buffer_address0 = daxa_push_constant.data_buffer_address;
+    daxa_u64 buffer_address1 = daxa_push_constant.data_buffer_address;
     daxa_u64 buffer_address2 = daxa_buffer_ref_to_address(daxa_push_constant.data_buffer_ref);
 
     // As buffer refs are pointers under the hood we can store them localy in registers. Glsl also provides nice syntax here.
