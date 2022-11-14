@@ -77,7 +77,7 @@ It is highly recommended to use these makros if one decides to do their own bind
 
 As the resource id's are NOT direct indices into the tables, daxa provides a makro to convert an id to a table index: `daxa_u32 daxa_id_to_index(index)`.
 
-## Buffers
+### Buffers
 As all resources are bindless in daxa, one has to pass in an identifier to the shader to access the buffer. As described earlier the user does not need to declare any resource bindings.
 
 Now when a struct is defined with either DECL markos there are multiple ways to provide a buffer to a shader and to access it.
