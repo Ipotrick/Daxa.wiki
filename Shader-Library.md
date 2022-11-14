@@ -57,7 +57,7 @@ When this macro is defined, a field called `daxa_push_constant` will be accessab
 
 ## Layouts And Bindings
 
-The user must never declare a resource or a resource table like it is usual with glsl. Daxa declares all nessecary glsl constructs in daxa.glsl and conventient functions and makros to easily access any shader resource via id (or buffer device address/ buffer reference).
+The user must never declare a resource or a resource table like it would otherwise be usual with glsl. Daxa declares all nessecary glsl constructs in daxa.glsl and conventient functions and makros to easily access any shader resource via id (or buffer device address/ buffer reference).
 The user can however still declare their own table aliases for the descriptor set.
 Daxa defines the following makros that can be used to more easily declare bindings.
 It is highly recommended to use these makros if one decides to do their own bindings, as that allows the implementation of daxa (for example the set of binding index) to change in the future without breaking ones code.
