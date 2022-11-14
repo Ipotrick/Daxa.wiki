@@ -2,16 +2,16 @@ Daxa adds headers for GLSL and HLSL which try to streamline GLSL and HLSL for da
 There is also a shared header (daxa.inl) which allows code sharing between c++, HLSL, and GLSL by defining common typenames between all languages.
 This code sharing makes data up and download much easier as one only needs to write one version of every struct.
 
-# daxa.glsl
-In the GLSL header all things have a prefix (daxa_) which acts as a namespace as GLSL has no support for namespaces.
+# Code Sharing Between GLSL, HLSL and C++
 
-When sharing code between c++ and GLSL the GLSL names with the daxa_ prefix will all be pulled into c++'s global namespace.
+When sharing code between c++ and GLSL the GLSL names with the daxa_ prefix will all be pulled into c++'s and hlsl's global namespace.
+This makes things a lot easier for the makro implementation and some type naming. 
 
 If the daxa_ prefix is not desired, non prefixed versions of all things can be pulled in by defining the following before including daxa.glsl or daxa.inl:
 * DAXA_SHADER_NO_NAMESPACE_PRIMITIVES (takes all primitive types into global naming scope (b32, f32mat2x2 ...)
 * DAXA_SHADER_NO_NAMESPACE (takes all names into global naming scope)
 
-# Buffer And Struct Declaration
+## Buffer And Struct Declaration
 
 For daxas accessor functions and other syntax niceties to work, one needs to declare buffers and structs with special makros.
 
@@ -47,7 +47,7 @@ This makro can be used to declare buffers without declaring a struct (in shader 
 
 In the following BufferStruct means a type that has been defined with either makro above.
 
-# Push constants
+## Push constants
 
 As everything in daxa is bindless, the only way to directly send data to shaders is via a push constant, daxa heavily relies on that as the main way to transport data to shaders. To use pushconstants in daxa one simply defines the following macro: DAXA_PUSH_CONSTANT(BufferStructType). 
 When this macro is defined, a field called `daxa_push_constant` will be accessable in that file which is just a struct of the type BufferStructType.
