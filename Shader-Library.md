@@ -52,7 +52,10 @@ In the following BufferStruct means a type that has been defined with either mak
 As everything in daxa is bindless, the only way to directly send data to shaders is via a push constant, daxa heavily relies on that as the main way to transport data to shaders. To use pushconstants in daxa one simply defines the following macro: DAXA_PUSH_CONSTANT(BufferStructType). 
 When this macro is defined, a field called `daxa_push_constant` will be accessable in that file which is just a struct of the type BufferStructType.
 
-# Layouts And Bindings
+
+# Shader Resource Access
+
+## Layouts And Bindings
 
 The user must never declare a resource or a resource table like it is usual with glsl. Daxa declares all nessecary glsl constructs in daxa.glsl and conventient functions and makros to easily access any shader resource via id (or buffer device address/ buffer reference).
 The user can however still declare their own table aliases for the descriptor set.
@@ -71,8 +74,6 @@ It is highly recommended to use these makros if one decides to do their own bind
 * `#define DAXA_SAMPLER_LAYOUT layout(binding = DAXA_SAMPLER_BINDING, set = 0)`
 
 As the resource id's are NOT direct indices into the tables, daxa provides a makro to convert an id to a table index: `daxa_u32 daxa_id_to_index(index)`.
-
-# Shader Resource Access
 
 ## Buffers
 As all resources are bindless in daxa, one has to pass in an identifier to the shader to access the buffer. As described earlier the user does not need to declare any resource bindings.
