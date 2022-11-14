@@ -2,7 +2,7 @@ Daxa adds headers for GLSL and HLSL which try to streamline GLSL and HLSL for da
 There is also a shared header (daxa.inl) which allows code sharing between c++, HLSL, and GLSL by defining common typenames between all languages.
 This code sharing makes data up and download much easier as one only needs to write one version of every struct.
 
-SIDENOTE: All things named with a _ as a prefix are shader library internal and should never be used outside by the user.
+SIDENOTE: All things named with an underscode prefix are shader library internal and should never be used outside by the user.
 
 # Code Sharing Between GLSL, HLSL and C++
 
