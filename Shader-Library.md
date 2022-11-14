@@ -94,7 +94,6 @@ struct PushConstantData
 
 Now to access the buffer in GLSL via the buffer ref is very simple. Syntactically it acts like a struct but has all the advantages of a pointer (for example passing it into another buffer or passing it as a function agrument without killing shader compilers). Accessing the buffer data via the id is a bit more cumbersome. There is a direct access function "daxa_access_Buffer(BufferStructType, id)". This is very cumbersome so daxa provides cast operators between id, address(uint64_t) and daxa_BufferRef).
 
-
 ```glsl
 DAXA_USE_PUSH_CONSTANT(PushConstantData)
 
@@ -160,3 +159,14 @@ void main()
     );
 }
 ```
+
+## Notes
+
+List of all direct id access functions:
+
+* daxa_access_Buffer(STRUCT_TYPE, buffer_id)
+* daxa_access_ROBuffer(STRUCT_TYPE, buffer_id)
+* daxa_access_RWImage(IMAGE_TYPE, image_view_id)
+* daxa_access_ROImage(IMAGE_TYPE, image_view_id)
+* daxa_access_Texture(TEXTURE_TYPE, image_view_id)
+* daxa_access_Sampler(sampler_id)
