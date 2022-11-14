@@ -53,9 +53,11 @@ As everything in daxa is bindless, the only way to directly send data to shaders
 When this macro is defined, a field called `daxa_push_constant` will be accessable in that file which is just a struct of the type BufferStructType.
 
 
-# Shader Resource Access
+# daxa.glsl
 
-## Layouts And Bindings
+## Shader Resource Access
+
+### Layouts And Bindings
 
 The user must never declare a resource or a resource table like it would otherwise be usual with glsl. Daxa declares all nessecary glsl constructs in daxa.glsl and conventient functions and makros to easily access any shader resource via id (or buffer device address/ buffer reference).
 The user can however still declare their own table aliases for the descriptor set.
@@ -129,7 +131,7 @@ void main()
 
 As one can see the only types handle for buffers in daxa is the BufferRef, so its highly recommended to either directly pass it as a ref to the shader or to cast it from an id.
 
-## Images and samplers
+### Images and samplers
 
 Daxa only provides split images and samplers and no combined image samplers. 
 To access an image or sampler one only has the option to use the Image and Sampler id. Those can be passed to the shader just like with buffer ids.
