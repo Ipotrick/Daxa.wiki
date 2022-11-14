@@ -11,10 +11,9 @@ If the daxa_ prefix is not desired, non prefixed versions of all things can be p
 * DAXA_SHADER_NO_NAMESPACE_PRIMITIVES (takes all primitive types into global naming scope (b32, f32mat2x2 ...)
 * DAXA_SHADER_NO_NAMESPACE (takes all names into global naming scope)
 
-# Buffers and Structs
+# Buffer And Struct Declaration
 
 For daxas accessor functions and other syntax niceties to work, one needs to declare buffers and structs with special makros.
-
 
 One of the macros is called DAXA_DECL_BUFFER_STRUCT(BufferStructTypeName, BODY). An example:
 
@@ -53,7 +52,24 @@ In the following BufferStruct means a type that has been defined with either mak
 As everything in daxa is bindless, the only way to directly send data to shaders is via a push constant, daxa heavily relies on that as the main way to transport data to shaders. To use pushconstants in daxa one simply defines the following macro: DAXA_PUSH_CONSTANT(BufferStructType). 
 When this macro is defined, a field called `daxa_push_constant` will be accessable in that file which is just a struct of the type BufferStructType.
 
-# Shader resource access
+# Layouts And Bindings
+
+Daxa is bindless and provides accessor functions and makros to access any of the users resources in a shader via daxa.glsl.
+The user can however still declare their own table aliases for the descriptor set.
+Daxa provides the following makros to make declaring suctom layout bindings easier:
+
+* `#define DAXA_STORAGE_BUFFER_BINDING 0`
+* `#define DAXA_STORAGE_IMAGE_BINDING 1`
+* `#define DAXA_SAMPLED_IMAGE_BINDING 2`
+* `#define DAXA_SAMPLER_BINDING 3`
+
+* `#define DAXA_BUFFER_LAYOUT layout(scalar, binding = DAXA_STORAGE_BUFFER_BINDING, set = 0)`
+* `#define DAXA_BUFFER_REFERENCE_LAYOUT layout(scalar, buffer_reference, buffer_reference_align = 4)`
+* `#define DAXA_STORAGE_IMAGE_LAYOUT layout(binding = DAXA_STORAGE_IMAGE_BINDING, set = 0)`
+* `#define DAXA_SAMPLED_IMAGE_LAYOUT layout(binding = DAXA_SAMPLED_IMAGE_BINDING, set = 0)`
+* `#define DAXA_SAMPLER_LAYOUT layout(binding = DAXA_SAMPLER_BINDING, set = 0)`
+
+# Shader Resource Access
 
 ## Buffers
 As all resources are bindless in daxa, one has to pass in an identifier to the shader to access the buffer.
