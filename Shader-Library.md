@@ -9,6 +9,8 @@ SIDENOTE: All things named with an underscode prefix are shader library internal
 When sharing code between c++ and GLSL the GLSL names with the daxa_ prefix will all be pulled into c++'s and hlsl's global namespace.
 This makes things a lot easier for the makro implementation and some type naming. 
 
+Anywhere where code is shared, one must include <daxa/daxa.inl>. This header defines all makros correctly depending on the language it is included in.
+
 If the daxa_ prefix is not desired, non prefixed versions of all things can be pulled in by defining the following before including daxa.glsl or daxa.inl:
 * DAXA_SHADER_NO_NAMESPACE_PRIMITIVES (takes all primitive types into global naming scope (b32, f32mat2x2 ...)
 * DAXA_SHADER_NO_NAMESPACE (takes all names into global naming scope)
