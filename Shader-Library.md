@@ -107,9 +107,9 @@ layout(local_size_x = 8, local_size_y = 8, local_size_z = 1) in;
 void main()
 {
     // Access a buffer directly via id and type.
-    float delta_time0 = daxa_access_Buffer(Data, daxa_push_constant.data_buffer_id).delta_time;
+    float delta_time0 = daxa_get_Buffer(Data, daxa_push_constant.data_buffer_id).delta_time;
     // There is also a read only access.
-    float delta_time0 = daxa_access_ROBuffer(Data, daxa_push_constant.data_buffer_id).delta_time;
+    float delta_time0 = daxa_get_ROBuffer(Data, daxa_push_constant.data_buffer_id).delta_time;
     // Access a buffer directly via ref.
     float delta_time2 = daxa_push_constant.data_buffer_ref.delta_time;
 
@@ -157,8 +157,8 @@ void main()
 {
     vec4 value = textureLod(
         sampler2D(
-            daxa_access_Texture(texture2D, daxa_push_constant.image_id),
-            daxa_access_Sampler(daxa_push_constant.sampler_id)
+            daxa_get_Texture(texture2D, daxa_push_constant.image_id),
+            daxa_get_Sampler(daxa_push_constant.sampler_id)
         ),
         vec2(0.5,0.5),
         0
@@ -170,9 +170,9 @@ void main()
 
 List of all direct id access functions:
 
-* `daxa_access_Buffer(BUFFER_STRUCT_TYPE, buffer_id)` - Read-write buffer access.
-* `daxa_access_ROBuffer(BUFFER_STRUCT_TYPE, buffer_id)` - Read-only buffer access.
-* `daxa_access_Image(IMAGE_TYPE, image_view_id)` - Read-writestorage image access.
-* `daxa_access_ROImage(IMAGE_TYPE, image_view_id)` - Read-only storage image access.
-* `daxa_access_Texture(TEXTURE_TYPE, image_view_id)` - Read-only texture/ sampled image binding access.
-* `daxa_access_Sampler(sampler_id)` - Read-only sampler access.
+* `daxa_get_Buffer(BUFFER_STRUCT_TYPE, buffer_id)` - Read-write buffer access.
+* `daxa_get_ROBuffer(BUFFER_STRUCT_TYPE, buffer_id)` - Read-only buffer access.
+* `daxa_get_Image(IMAGE_TYPE, image_view_id)` - Read-writestorage image access.
+* `daxa_get_ROImage(IMAGE_TYPE, image_view_id)` - Read-only storage image access.
+* `daxa_get_Texture(TEXTURE_TYPE, image_view_id)` - Read-only texture/ sampled image binding access.
+* `daxa_get_Sampler(sampler_id)` - Read-only sampler access.
