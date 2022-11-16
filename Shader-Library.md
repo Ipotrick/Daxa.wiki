@@ -97,8 +97,10 @@ struct PushConstantData
     // Buffer address, can be used to cast to a reference, pointer arithmetic also possible. 
     // Get it on cpu side with Device::ge_buffer_device_address(BufferId).
     daxa_u64 data_buffer_address;
-    // A typed buffer on the glsl side, can be used to directly read the buffer, has pointer copy semantics in shader.
-    // On the cpu side this is a daxa::types::BufferDeviceAddress, wich can be retrieved with Device::ge_buffer_device_address(BufferId).
+    // A typed buffer on the glsl side, can be used to directly read the buffer, 
+    // has pointer copy semantics in shader.
+    // On the cpu side this is a daxa::types::BufferDeviceAddress, 
+    // wich can be retrieved with Device::ge_buffer_device_address(BufferId).
     daxa_BufferRef(Data) data_buffer_ref;
 };
 ```
