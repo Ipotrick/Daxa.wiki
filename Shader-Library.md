@@ -113,12 +113,13 @@ DAXA_USE_PUSH_CONSTANT(PushConstantData)
 layout(local_size_x = 8, local_size_y = 8, local_size_z = 1) in;
 void main()
 {
-    // Access a buffer directly via id and type.
+    // To access a buffer with the id one must use daxa_get_Buffer(TYPE, id) or daxa_get_ROBuffer(TYPE, id).
     float delta_time0 = daxa_get_Buffer(Data, daxa_push_constant.data_buffer_id).delta_time;
     // There is also a read only access.
     float delta_time0 = daxa_get_ROBuffer(Data, daxa_push_constant.data_buffer_id).delta_time;
     // Access a buffer directly via ref.
     float delta_time2 = daxa_push_constant.data_buffer_ref.delta_time;
+    // A device address must first be casted to a ref to be used to read or write to a buffer.
 
     // In daxa GLSL one can cast any buffer representation to any other.
     daxa_u64 buffer_address0 = daxa_buffer_id_to_address(daxa_push_constant.data_buffer_id);
