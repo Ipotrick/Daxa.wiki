@@ -35,6 +35,8 @@ There is another very big upside to these makros, they allow the files in wich t
 This allows for easy code sharing between c++ and the shading language.
 The makro declares buffer blocks, buffer references and a struct in glsl and just a struct in c++.
 
+Daxa declares all buffer blocks with scalar layout. This means that there is never any padding nessecary between fields. for example a vec3 followed by a vec2 does not need to be padded. The structs in c++ and the shaders are exactly the same layout.
+
 This however does not always work well as for example unbound arrays in a buffer is easily translatable to a struct. For cases where a pure buffer declaration is desired, daxa provides the alternative makro DAXA_DECL_BUFFER:
 
 
