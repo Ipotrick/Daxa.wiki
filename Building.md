@@ -99,14 +99,14 @@ And, since we’ve changed our shell script, we’ll want to log out and log bac
 
 #### Windows
 ```
-cmake --preset=debug-windows
+cmake --preset=cl-x86_64-windows-msvc
 cd build/debug-windows
 cmake --build . 
 ```
 
 #### Linux
 ```
-cmake --preset=debug-linux
+cmake --preset=gcc-x86_64-linux-gnu
 cd build/debug-linux
 cmake --build . 
 ```
