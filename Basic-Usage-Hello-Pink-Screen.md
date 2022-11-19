@@ -6,7 +6,7 @@ This tutorial expects the user to know general GPU API features, for example: wh
 
 ## Creating a daxa::Context
 
-To do any Daxa api calls, one needs to create a `daxa::Context`.
+To do any Daxa API calls, one needs to create a `daxa::Context`.
 
 ```cpp
 #include <daxa/daxa.hpp>
@@ -18,9 +18,9 @@ int main()
 ```
 
 A curious thing you will notice is that most function calls take a struct as a parameter.
-This is done to emulate named parameters and also to enable out of order default argument values using c++20"s designated initializers.
+This is done to emulate named parameters and also to enable out-of-order default argument values using c++20"s designated initializers.
 
-Daxa is a relatively expicit api, but having a lot of defaults via struct default member values. This makes it much nicer to use in many cases.
+Daxa is a relatively explicit API, but has a lot of defaults via struct default member values. This makes it much nicer to use in many cases.
 
 Nearly all Daxa objects can be assigned a debug name in creation. This name is used in the error messages we emit, and is also displayed in tools like RenderDoc.
 
@@ -29,7 +29,7 @@ Nearly all Daxa objects can be assigned a debug name in creation. This name is u
 To use a GPU, you must create a daxa::Device. This object represents the GPU and is used to issue commands to it.
 
 As it is possible to have multiple GPUs in a system, one can create multiple `daxa::Device`s.
-To choose a device from the devices available, one can optionally provide Daxa with a callback rating a devices suitability.
+To choose a device from the available devices, one can optionally provide Daxa with a callback rating a device's suitability.
 
 ```cpp
 daxa::Device device = context.create_device({
@@ -52,19 +52,19 @@ daxa::Device device = context.create_device({
 });
 ```
 
-A notable thing here is that Daxa defines integer types to its own naming convention. What these types represent is very straightforward, the first letter is the datatype and the number is the bitwitdth, so i32 is an integer with 32 bits, f64 would be a floating point value with 64 bitwitdh. These are identical to the primitive types in languages such as Rust. You can make them globally accessible without the namespace by `using namespace daxa::types;`
+A notable thing here is that Daxa defines integer types to its own naming convention. What these types represent is very straightforward, the first letter is the datatype and the number is the bit width, so i32 is an integer with 32 bits, and f64 would be a floating point value with 64 bit width. These are identical to the primitive types in languages such as Rust. You can make them globally accessible without the namespace by `using namespace daxa::types;`
 
 ## Creating a daxa::Swapchain
 
 To be able to render to a window, Daxa requires the user to create a swapchain for a system window.
 
-Daxa itself is only a GPU api, and so it can not create windows on its own. Creating a window must be handled by a windowing API like GLFW or SDL.
+Daxa itself is only a GPU API, so it can not create windows on its own. Creating a window must be handled by a windowing API like GLFW or SDL.
 
-To create a Swapchain, Daxa needs a native window handle and a size. Optionally, the user can provide a debug name, surface format type selector, additional image uses (image uses will be explained later) and present mode (this controls vsync):
+To create a Swapchain, Daxa needs a native window handle and a size. Optionally, the user can provide a debug name, surface format type selector, the additional image uses (image uses will be explained later), and present mode (this controls sync):
 
 ```cpp
 daxa::Swapchain swapchain = device.create_swapchain({
-    .native_window = native_window_handle, // this handle is given by the windowing api
+    .native_window = native_window_handle, // this handle is given by the windowing API
     .width = window_width,
     .height = window_height,
     .surface_format_selector = [](daxa::Format format)
@@ -88,11 +88,11 @@ Now with the swapchain, the user can request a swapchain image to render to:
 daxa::ImageId swapchain_image = swapchain.acquire_next_image();
 ```
 
-If all swapchain images are used in queued submissions to the GPU, the present call will block. `daxa::Swapchain::acquire_next_image()` will allways immediately return (TODO(pahrens): ensure this is actually true).
+If all swapchain images are used in queued submissions to the GPU, the present call will block. `daxa::Swapchain::acquire_next_image()` will always immediately return (TODO(pahrens): ensure this is actually true).
 
 ## Retrieving a daxa::CommandList from the Device
 
-To execute commands on the GPU, one neess to record them into a daxa::CommandList and submit them to the GPU.
+To execute commands on the GPU, one needs to record them into a daxa::CommandList and submit them to the GPU.
 
 ```cpp
 daxa::CommandList command_list = device.create_command_list({.debug_name = "my command list"});
@@ -159,19 +159,19 @@ The first thing that is done is retrieving the current swapchain image. This is 
 daxa::ImageMipArraySlice swapchain_image_full_slice = device.info_image_view(swapchain_image.default_view()).slice;
 ```
 
-Directly after, we define an image slice. As images can be made up of multiple layers, memory planes and mip levels, Daxa takes slices in many calls to specify a slice of an image that should be operated upon.
+Directly after, we define an image slice. As images can be made up of multiple layers, memory planes, and mip levels, Daxa takes slices in many calls to specify a slice of an image that should be operated upon.
 
-In Daxa, an image view of any image's full range can be retrieved with with the `daxa::ImageId::default_view()` member function. From an image view, we can query the slice it represents. In the case of the default view, its slice is the whole image, which is what we want.
+In Daxa, an image view of any image's full range can be retrieved with the `daxa::ImageId::default_view()` member function. From an image view, we can query the slice it represents. In the case of the default view, its slice is the whole image, which is what we want.
 
-We then use the command list to submit commands where we transition the swapchain image's layout to one that we can use with drawing, draw to it, and finally transition the swapchain image to a presentable layout. After completing the command list, we submit those commands by passing the command list to a device member function `daxa::Device::submit_commands()` which sends the commands to the GPU to be processed.
+We then use the command list to submit commands where we transition the swapchain image's layout to one that we can use when drawing, draw to it and finally transition the swapchain image to a presentable layout. After completing the command list, we submit those commands by passing the command list to a device member function `daxa::Device::submit_commands()` which sends the commands to the GPU to be processed.
 
-Just before this submission, you'll have noticed we created a `daxa::BinarySemaphore`. This semaphore is a smart object whose lifetime is handled when it goes out of scope, so it doesn't need to be explicitly destroyed here.
+Before this submission, you'll have noticed we created a `daxa::BinarySemaphore`. This semaphore is a smart object whose lifetime is handled when it goes out of scope, so it doesn't need to be explicitly destroyed here.
 
 Finally, we call `daxa::Device::present_frame()` which (given the present semaphore) tells the GPU to only present that image once the previous command list has finished execution. This results in a pink window!
 
 ## Full code example
 
-Here is a full version of this little project (using GLFW). It should be noted that we highly suggest using vcpkg and CMake to acquire Daxa as a dependency, since that will result in it being built and linked correctly!
+Here is a full version of this little project (using GLFW). It should be noted that we highly suggest using vcpkg and CMake to acquire Daxa as a dependency since that will result in it being built and linked correctly!
 
 ```cpp
 #include <daxa/daxa.hpp>
