@@ -78,17 +78,17 @@ The descriptor pool is created with the flag `VK_DESCRIPTOR_POOL_CREATE_UPDATE_A
 ## Descriptor set Layout
 As the set is always the same, the only possible difference the layout can have is the push constant range size. Daxa simply defines 64 descriptors set layouts for 64 different push constant sizes.
 
-Descriptor set layouts sadly are not always compatible. Let's say we have two layouts A and B which are incompatible. When a set is bound on layout A and then a pipeline with layout B is bound, we now need to rebind the set because the layouts are incompatible. Sadly push-constant size is one of the things that make layouts incompatible. This means that Daxa needs to rebind the descriptor set when a new pipeline is bound that is incompatible with the previous layout (eg. different push constant size). This still does not pose a big problem. Pipeline change is much more expensive then binding a set, so this cost is practically irrelevant.
+Descriptor set layouts sadly are not always compatible. Let's say we have two layouts A and B which are incompatible. When a set is bound on layout A and then a pipeline with layout B is bound, we now need to rebind the set because the layouts are incompatible. Sadly push-constant size is one of the things that make layouts incompatible. This means that Daxa needs to rebind the descriptor set when a new pipeline is bound that is incompatible with the previous layout (eg. different push constant size). This still does not pose a big problem. Pipeline change is much more expensive than binding a set, so this cost is practically irrelevant.
 
 ## GLSL integration
-Vulkan GLSL procides new layout qualifiers to declare in what set and binding a uniform belongs into.
+Vulkan GLSL provides new layout qualifiers to declare in what set and binding a uniform belongs.
 
 ```
 layout(set = s, binding = b) ...
 ```
 
-As these are always known in Daxa, Daxa defines a resource tabe in daxa.glsl for all resources except for buffers.
-Now in GLSL a lesser known fact is that one can alias uniforms. One can define two uniforms with the same set and binding but different GLSL types.
+As these are always known in Daxa, Daxa defines a resource table in daxa.glsl for all resources except for buffers.
+Now in GLSL, a lesser-known fact is that one can alias uniforms. One can define two uniforms with the same set and binding but different GLSL types.
 
 So for example:
 
@@ -98,7 +98,7 @@ layout(set = 0, binding = 0) uniform textureCube cubeTex;
 ```
 Is valid and will work, AS LONG AS they are not used at the same time, as only one of them can contain a valid descriptor that fits the shader type.
 
-This means that we can use one single descriptor array for all textures for example, as we can make an alias for all GLSL texture types for the sampled image descriptor array. Daxa uses some ugly makro magic to define all these aliases automatically, the user can simple access any of them with a convenient function, without directly interacting with these aliased talbes.
+This means that we can use one single descriptor array for all textures for example, as we can make an alias for all GLSL texture types for the sampled image descriptor array. Daxa uses some ugly macro magic to define all these aliases automatically, the user can simply access any of them with a convenient function, without directly interacting with these aliased tables.
 
 Samplers are even simpler in Vulkan GLSL, as there is only one sampler type which is also just called `sampler`.
 
@@ -109,8 +109,8 @@ layout(binding = 0, set = 0) buffer BufferBlockName
     fields...
 } buffer_name;
 ```
-In Vulkan there is another buffer syntax via buffer device address. Instead of defining a normal buffer block one defines a reference block. Syntactically very similar but also redundant if the user wants to use a buffer in both ways. For simplicity Daxa provides the following makro:
+In Vulkan, there is another buffer syntax via buffer device address. Instead of defining a normal buffer block one defines a reference block. Syntactically very similar but also redundant if the user wants to use a buffer in both ways. For simplicity Daxa provides the following macro:
 ```
 DAXA_DECL_BUFFER_STRUCT(BufferStructName, BufferStructBody);
 ```
-This makro defines a plain struct (it also defines a struct for c++ if code sharing is enabled), a buffer block and a buffer reference block. Besides these there are also coherent, wrapped (defining a buffer whose content is the defined struct as the only member) and readonly variants defined. This enables all Daxa buffer functions detailed in the Daxa shader library wiki page.
+This macro defines a plain struct (it also defines a struct for c++ if code sharing is enabled), a buffer block, and a buffer reference block. Besides these there are also coherent, wrapped (defining a buffer whose content is the defined struct as the only member) and read-only variants defined. This enables all Daxa buffer functions detailed in the Daxa shader library wiki page.
