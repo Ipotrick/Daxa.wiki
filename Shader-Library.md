@@ -306,12 +306,10 @@ The user can however still declare their own table aliases for the descriptor se
 Daxa defines the following macros that can be used to more easily declare bindings.
 It is highly recommended to use these macros if one decides to do their own bindings, as that allows the implementation of Daxa (for example the set of binding index) to change in the future without breaking ones code.
 
-* `#define DAXA_STORAGE_BUFFER_BINDING 0`
 * `#define DAXA_STORAGE_IMAGE_BINDING 1`
 * `#define DAXA_SAMPLED_IMAGE_BINDING 2`
 * `#define DAXA_SAMPLER_BINDING 3`
 
-* `#define DAXA_BUFFER_LAYOUT layout(scalar, binding = DAXA_STORAGE_BUFFER_BINDING, set = 0)`
 * `#define DAXA_BUFFER_REFERENCE_LAYOUT layout(scalar, buffer_reference, buffer_reference_align = 4)`
 * `#define DAXA_STORAGE_IMAGE_LAYOUT layout(binding = DAXA_STORAGE_IMAGE_BINDING, set = 0)`
 * `#define DAXA_SAMPLED_IMAGE_LAYOUT layout(binding = DAXA_SAMPLED_IMAGE_BINDING, set = 0)`
