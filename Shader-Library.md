@@ -3,7 +3,9 @@ That includes support for code sharing between glsl/hlsl and c++ but also integr
 
 NOTE: Currently only the glsl shader integration is maintained!
 
-# Bindless integration motivation (GLSL)
+# Bindless integration (GLSL)
+
+# Motivation
 
 The way daxa does bindless is quite cumbersome with "normal" non suggared glsl syntax. To access a glsl texture2D for example the user would need to do all this:
 
@@ -38,9 +40,11 @@ int main()
 }
 ```
 
-Declaring the tables in this example might seem ok to do, but it gets really annoying and error prone. It also seems unnessecary as all tables could get predefined. An other problem here is that we do not have any type safety, we just index with any uint into the table. One could accidentally give any old index into the talbes and protentially read some random garbage from a table entry that has no value!
+Declaring the tables in this example might seem ok to do, but it can get unreadable and error prone. It is unnessecary as all tables could get predefined. An other problem here is that we do not have any type safety, we just index with any uint into the table. One could accidentally give any old index into the talbes and protentially read some random garbage from a table entry that has no value!
 
-Daxa has mirrored types for the host side ids for buffers, images and samplers. They are called `daxa_BufferId`, `daxa_ImageId` and `daxa_SamplerId` in shared files. The user can upload these ids via a push constant or buffer and then access them in the shader to get the glsl side equivalent. 
+## Bindless ressource access 
+
+Daxa has mirrored types for the host side ids for buffers, images and samplers to access resources in a bindless fassion. They are called `daxa_BufferId`, `daxa_ImageId` and `daxa_SamplerId` in shared files. The user can upload these ids via a push constant or buffer and then access them in the shader to get the glsl side equivalent. 
 
 Daxa provides the following functions for accessing:
 ```glsl
