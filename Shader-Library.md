@@ -1,63 +1,299 @@
-Daxa adds headers for GLSL and HLSL which try to streamline GLSL and HLSL for Daxa.
-There is also a shared header (daxa.inl) which allows code sharing between C++, HLSL, and GLSL by defining common typenames between all languages.
-This code sharing makes data up and download much easier as one only needs to write one version of every struct.
+Part of daxa is making shader development easier.
+That includes support for code sharing between glsl/hlsl and c++ but also integration with the rest of daxa.
 
-SIDENOTE: All things named with an underscode prefix are shader library internal and should never be used outside by the user.
+NOTE: Currently only the glsl shader integration is maintained!
+
+# Bindless integration motivation (GLSL)
+
+The way daxa does bindless is quite cumbersome with "normal" non suggared glsl syntax. To access a glsl texture2D for example the user would need to do all this:
+
+```glsl
+#include <daxa/daxa.glsl>
+layout(set = 0, binding = DAXA_SAMPLED_IMAGE_BINDING) uniform texture2D image2DTable[];
+layout(set = 0, binding = DAXA_SAMPLER_BINDING) uniform sampler samplerTable[];
+
+int main()
+{
+    uint texture_index = ...;
+    uint sampler_index = ...;
+    vec2 uv = ...;
+    vec4 value = texture(
+        sampler2D(
+            image2DTable[nonUniformEXT(texture_index)], 
+            samplerTable[nonUniformEXT(sampler_index)]
+        ), 
+        uv
+    );
+}
+```
+This is quite a mouthfull compared to non bindless glsl:
+```glsl
+layout(set = 0, binding = 0) uniform texture2D t;
+layout(set = 0, binding = 1) uniform sampler s;
+
+int main()
+{
+    vec2 uv = ...;
+    vec4 value = texture(sampler2D(t,s), uv);
+}
+```
+
+Declaring the tables in this example might seem ok to do, but it gets really annoying and error prone. It also seems unnessecary as all tables could get predefined. An other problem here is that we do not have any type safety, we just index with any uint into the table. One could accidentally give any old index into the talbes and protentially read some random garbage from a table entry that has no value!
+
+Daxa has mirrored types for the host side ids for buffers, images and samplers. They are called `daxa_BufferId`, `daxa_ImageId` and `daxa_SamplerId` in shared files. The user can upload these ids via a push constant or buffer and then access them in the shader to get the glsl side equivalent. 
+
+Daxa provides the following functions for accessing:
+```glsl
+GLSL_BUFFER_REFERENCE daxa_get_buffer( GLSL_BUFFER_REFERENCE, daxa_BufferId) // explained later
+GLSL_IMAGE_TYPE       daxa_get_image(  GLSL_IMAGE_TYPE,       daxa_ImageId)
+GLSL_TEXTURE_TYPE     daxa_get_texture(GLSL_TEXTURE_TYPE,     daxa_ImageId)
+sampler               daxa_get_sampler(                       daxa_SamplerId)
+```
+
+If the user decides they want to declare their own table alias for any reason, daxa also provides functions to get the table index from the id (the texture/sampled-image and image/storage-image indices into the talbes are the same):
+
+```glsl
+daxa_u64 daxa_id_to_address(daxa_BufferId buffer_id);
+daxa_u32 daxa_id_to_index(daxa_ImageId id);
+daxa_u32 daxa_id_to_index(daxa_SamplerId id);
+```
+
+Now an example with the functions and ids described above:
+```glsl
+#include <daxa/daxa.glsl>
+layout(push_constant, scalar) uniform Push
+{
+    daxa_ImageId image_id;
+    daxa_SamplerId sampler_id;
+};
+
+int main()
+{
+    vec2 uv = ...;
+    vec4 value = texture(
+        sampler2D(
+            daxa_get_texture(texture2D, image_id), 
+            daxa_get_sampler(sampler_id), 
+        ), 
+        uv
+    );
+}
+```
+
+## Typed bindless image handles
+
+This is already a bit nicer, but still has some problems. First one is that the user needs to construct a samplerXY object every time they want to access a texture. They also need to name the exact glsl type every time the image is used for sampling. 
+
+To make the syntax even nicer, daxa provides typed image handles. They follow this naming sheme:
+```
+(daxa_)?(RW)?Image(1D/2D/3D/1DArray/2DArray/2DMS/2DMSArray)(f32/i32/u32/i64/u64)
+```
+
+Fist comes the "daxa_" prefix, that can be disabled with `#define DAXA_ENABLE_NAMESPACE 0`.
+
+Then there is an optional "RW", wich denotes if the image handle is refering to a storage image or a sampled image. RW stands for read-write here.
+
+Then the name Image is followed by the type of image (1D/2D/3D/1DArray/2DArray/2DMS/2DMSArray). These match the glsl equivalent directly. So for example a daxa_Image2Df32 would correspond to a glsl texture2D.
+
+The last thing is the scalar type.
+
+Daxa also provides optional glsl function overloads for all these types. These can be enabled by defining the following names:
+```
+DAXA_ENABLE_IMAGE_OVERLOADS_BASIC 1
+DAXA_ENABLE_IMAGE_OVERLOADS_ATOMIC 1
+DAXA_ENABLE_IMAGE_OVERLOADS_64BIT 1
+DAXA_ENABLE_IMAGE_OVERLOADS_MULTISAMPLE 1
+```
+
+Now an example with the typed image handles:
+
+```glsl
+#include <daxa/daxa.glsl>
+layout(push_constant, scalar) uniform Push
+{
+    daxa_Image2Df32 image;
+    daxa_SamplerId sampler_id;
+};
+
+int main()
+{
+    vec2 uv = ...;
+    vec4 value = texture(image, sampler_id, uv);
+}
+```
+
+This syntax is heavily influenced by the glsl extension by nvidia called GL_NV_bindless_texture, wich allows very similar bindless syntax in shaders.
+
+The host code equivalent of these strongly typed image handles is a `daxa::types::ImageId` or `daxa::types::ImageViewId`.
+
+## Bindless Buffers
+
+Buffers face an even greater problem with bindless at first glance. Daxa can not define things in advance for buffers, as they are user defined and not a finite set like images. So the user must do all the accessing themselves. An example:
+
+```glsl
+#include <daxa/daxa.glsl>
+
+layout(set = 0, binding = DAXA_STORAGE_BUFFER_BINDING, scalar) readonly buffer BufferName
+{
+    int data;
+} 
+bufferTable[];
+
+layout(push_constant, scalar) uniform Push
+{
+    daxa_BufferId buffer_id;
+};
+
+int main()
+{
+    int value = bufferTable[nonUniformEXT(daxa_id_to_index(buffer_id))].data;
+}
+```
+
+This is error prone due to no type safety and ugly due to having to index the table every time the buffer is used. 
+
+To fix those problems partly, daxa provides the makro "DAXA_DECL_BUFFER(BUFFER_NAME, BODY)", wich can be used to declare buffers like so:
+
+```
+DAXA_DECL_BUFFER(
+    BufferName,
+    {
+        int data;
+    }
+)
+```
+
+This makro allows daxa to declare a table alias and accessor function overloads behind the back, inside the makro expansion! An example with the makro:
+
+```glsl
+#include <daxa/daxa.glsl>
+
+DAXA_DECL_BUFFER(
+    MyBuffer,
+    {
+        int data;
+    }
+)
+
+layout(push_constant, scalar) uniform Push
+{
+    daxa_BufferId buffer_id;
+};
+
+int main()
+{
+    int value = daxa_get_buffer(MyBuffer, buffer_id).data;
+}
+```
+
+## Typed bindless buffer handles
+
+Now untyped buffer access facesthe same problems as untyped image access. It is less readable and more error prone.
+
+Luckily glsl provides an extension (GL_EXT_buffer_reference), wich allowes the user to use buffer pointers on the gpu but also greatly enhance the syntax! More on this extension here: 
+* https://www.google.com/search?client=firefox-b-d&q=buffer+device+address+glsl
+* https://community.arm.com/arm-community-blogs/b/graphics-gaming-and-vr-blog/posts/vulkan-buffer-device-address
+
+With this extension, I was able to implement typed, pointer-like Buffer handles for daxa.
+The user still declares buffers like shown in the previous section. If a buffer is declared with that makro, daxa will define a pointer type for that buffer under the name "daxa_RWBuffer##BUFFER_NAME", "daxa_Buffer##BUFFER_NAME" and alternative syntax: "daxa_Buffer(BUFFER_NAME)" and "daxa_RWBuffer(BUFFER_NAME)".
+
+These handles can be casted to and from 64 bit addresses, one can even do pointer arithmetic on the integers:
+```glsl
+#include <daxa/daxa.glsl>
+DAXA_DECL_BUFFER(
+    MyBuffer,
+    {
+        int data;
+    }
+)
+
+int main()
+{
+    daxa_BufferMyBuffer b = ...;
+    // With alternative syntax:
+    // daxa_Buffer(MyBuffer) b = ...;
+    int data0 = b.data;
+
+    uint64_t address = (uint64_t)b;
+    address += 4; // 4 = sizeof(int)
+    b = daxa_BufferMyBuffer(address)
+    // With alternative syntax:
+    // b = daxa_Buffer(MyBuffer)(address)
+    int data1 = b.data;
+}
+```
+
+The host side equivalent of the strongly typed buffer is `daxa::types::BufferDeviceAddress`.
+
+Daxa also has a convenience function to retrieve the address of a buffer via the BufferId inside the shader:
+```glsl
+daxa_u64 daxa_id_to_address(BufferId)
+```
+
+Example usage:
+```glsl
+#include <daxa/daxa.glsl>
+
+DAXA_DECL_BUFFER(
+    MyBuffer,
+    {
+        int data;
+    }
+)
+
+layout(push_constant, scalar) uniform Push
+{
+    daxa_BufferId buffer_id;
+};
+
+int main()
+{
+    uint64_t address = daxa_id_to_address(buffer_id);
+    daxa_Buffer(MyBuffer) buffer_from_id = daxa_Buffer(MyBuffer)(address);
+}
+```
 
 # Code Sharing Between GLSL, HLSL and C++
 
-When sharing code between C++ and GLSL the GLSL names with the daxa_ prefix will all be pulled into C++'s and hlsl's global namespace.
-This makes things a lot easier for the macro implementation and some type naming. 
+Daxa provides headders for code sharing and the shader integration. In files that are shared one must include 
+`<daxa/daxa.inl>`. The header with that include can then be included in glsl/hlsl and c++.
 
-Anywhere where code is shared, one must include `<daxa/daxa.inl>`. This header defines all macros correctly depending on the language it is included in.
+The shader headers are called `daxa.glsl` and `daxa.hlsl`.
 
-If the daxa_ prefix is not desired, non prefixed versions of all things can be pulled in by defining the following before including daxa.glsl or daxa.inl:
-* DAXA_SHADER_NO_NAMESPACE_PRIMITIVES (takes all primitive types into global naming scope (b32, f32mat2x2 ...)
-* DAXA_SHADER_NO_NAMESPACE (takes all names into global naming scope)
+All things defined in the shared and shader headers are prefixed with "daxa_". This prefix acts as a namespace for these files.
 
-## Buffer And Struct Declaration
+Daxa also gives the user the option to redefine certain names without the prefix by defining `DAXA_ENABLE_NAMESPACE 0`, or `DAXA_ENABLE_NAMESPACE_PRIMITIVES 0`.
 
-For daxas accessor functions and other syntax niceties to work, one needs to declare buffers and structs with special macros.
+Daxa declares primitive types that can be used in shared files. These will be defined as the language specific thing via markos. An example:
 
-One of the macros is called DAXA_DECL_BUFFER_STRUCT(BufferStructTypeName, BODY). An example:
+| shared | glsl | c++/daxa.hpp | 
+|:-|:-|:-|
+| daxa_u32 | uint| daxa::types::u32 |
+| daxa_f32vec2 | vec2| daxa::types::f32vec2 | 
 
-```glsl
-DAXA_DECL_BUFFER_STRUCT(
-    Data,
-    {
-        daxa_u32vec2 cursor_pos;
-        daxa_f32 delta_time;
-    }
-);
+
+Daxa also provides counterparts for all the strongly typed handles and resource ids:
+|   shared/glsl            |      c++                          |
+|--------------------------|:----------------------------------|
+| daxa_Buffer(TYPE)        |  daxa::types::BufferDeviceAddress |
+| daxa_RWImage(DIM,SCALAR) |  daxa::types::Image(View)?Id      |
+| daxa_Image(DIM,SCALAR)   |  daxa::types::Image(View)?Id      |
+| daxa_BufferId            |  daxa::types::BufferId            |
+| daxa_ImageId             |  daxa::types::Image(View)?Id      |
+| daxa_SamplerId           |  daxa::types::SamplerId           |
+
+One can declare structs like normal in shared files:
+
+```
+struct MyStruct
+{
+    daxa_u32 field;
+};
 ```
 
-There is another very big upside to these macros, they allow the files in which they are declared to be included in shaders AND C++.
-This allows for easy code sharing between C++ and the shading language.
-The macro declares buffer blocks, buffer references and a struct in GLSL and just a struct in C++.
+These shared stucts can be used for push constants for example.
 
-Daxa declares all buffer blocks with scalar layout. This means that there is never any padding nessecary between fields. for example a vec3 followed by a vec2 does not need to be padded. The structs in C++ and the shaders are exactly the same layout.
-
-This however does not always work well as for example unbound arrays in a buffer is easily translatable to a struct. For cases where a pure buffer declaration is desired, Daxa provides the alternative macro DAXA_DECL_BUFFER:
-
-
-```glsl
-DAXA_DECL_BUFFER(
-    VertexDaxa,
-    {
-        daxa_f32vec4 positions[];
-    }
-);
-```
-
-This macro can be used to declare buffers without declaring a struct (in shader or C++). 
-
-In the following BufferStruct means a type that has been defined with either macro above.
-
-## Push constants
-
-As everything in Daxa is bindless, the only way to directly send data to shaders is via a push constant, Daxa heavily relies on that as the main way to transport data to shaders. To use pushconstants in Daxa one simply defines the following macro: DAXA_PUSH_CONSTANT(BufferStructType). 
-When this macro is defined, a field called `daxa_push_constant` will be accessable in that file which is just a struct of the type BufferStructType.
-
+When the buffer body does not contain any variable length arrays, another very usefull makro is `DAXA_DECL_BUFFER_STRUCT`. This makro works just like `DAXA_DECL_BUFFER` but it also declares a struct in the shader and c++. This makes initializing, data up and downloading much easier and avoids code dublication.
 
 # daxa.glsl
 
@@ -78,109 +314,3 @@ It is highly recommended to use these macros if one decides to do their own bind
 * `#define DAXA_STORAGE_IMAGE_LAYOUT layout(binding = DAXA_STORAGE_IMAGE_BINDING, set = 0)`
 * `#define DAXA_SAMPLED_IMAGE_LAYOUT layout(binding = DAXA_SAMPLED_IMAGE_BINDING, set = 0)`
 * `#define DAXA_SAMPLER_LAYOUT layout(binding = DAXA_SAMPLER_BINDING, set = 0)`
-
-As the resource id's are NOT direct indices into the tables, Daxa provides a macro to convert an id to a table index: `daxa_u32 daxa_id_to_index(index)`.
-
-## Buffers
-As all resources are bindless in Daxa, one has to pass in an identifier to the shader to access the buffer. As described earlier the user does not need to declare any resource bindings.
-
-Now when a struct is defined with either DECL markos there are multiple ways to provide a buffer to a shader and to access it.
-
-The first and simplest way is to provide the BufferId to the shader. It is the exact same id as the one returned by the create functions in C++.
-The other way to procide a buffer is via its buffer device address. For buffer device address Daxa provides some syntax extra which is called daxa_BufferRef(BufferStructType) (or the read only variant daxa_ROBufferRef(BufferStructType)). One can put in any buffer struct decalred with the macro in daxa_BufferRef. 
-
-```glsl
-struct PushConstantData
-{
-    // Directly passing the id, its the same on cpu, can direcltly be assigned.
-    daxa_BufferId data_buffer_id; 
-    // Buffer address, can be used to cast to a reference, pointer arithmetic also possible. 
-    // Get it on cpu side with Device::ge_buffer_device_address(BufferId).
-    daxa_u64 data_buffer_address;
-    // A typed buffer on the GLSL side can be used to directly read the buffer, 
-    // has pointer copy semantics in shader.
-    // On the cpu side this is a Daxa::types::BufferDeviceAddress, 
-    // which can be retrieved with Device::ge_buffer_device_address(BufferId).
-    daxa_BufferRef(Data) data_buffer_ref;
-};
-```
-
-Now to access the buffer in GLSL via the buffer ref is very simple. Syntactically it acts like a struct but has all the advantages of a pointer (for example passing it into another buffer or passing it as a function agrument without killing shader compilers). Accessing the buffer data via the id is a bit more cumbersome. There is a direct access function "daxa_access_Buffer(BufferStructType, id)". This is very cumbersome so Daxa provides cast operators between id, address(uint64_t) and daxa_BufferRef).
-
-```glsl
-DAXA_USE_PUSH_CONSTANT(PushConstantData)
-
-layout(local_size_x = 8, local_size_y = 8, local_size_z = 1) in;
-void main()
-{
-    // To access a buffer with the id one must use daxa_get_Buffer(TYPE, id) or daxa_get_ROBuffer(TYPE, id).
-    float delta_time0 = daxa_get_Buffer(Data, daxa_push_constant.data_buffer_id).delta_time;
-    // There is also a read only access.
-    float delta_time0 = daxa_get_ROBuffer(Data, daxa_push_constant.data_buffer_id).delta_time;
-    // Access a buffer directly via ref.
-    float delta_time2 = daxa_push_constant.data_buffer_ref.delta_time;
-    // A device address must first be casted to a ref to be used to read or write to a buffer.
-
-    // In Daxa GLSL one can cast any buffer representation to any other.
-    daxa_u64 buffer_address0 = daxa_buffer_id_to_address(daxa_push_constant.data_buffer_id);
-    daxa_u64 buffer_address1 = daxa_push_constant.data_buffer_address;
-    daxa_u64 buffer_address2 = daxa_buffer_ref_to_address(daxa_push_constant.data_buffer_ref);
-
-    // As buffer refs are pointers under the hood we can store them localy in registers. GLSL also provides nice syntax here.
-    daxa_BufferRef(Data) local_buffer_ref0 = daxa_buffer_id_to_ref(Data, daxa_push_constant.data_buffer_id);
-    daxa_BufferRef(Data) local_buffer_ref1 = daxa_buffer_address_to_ref(Data, daxa_push_constant.data_buffer_address);
-    // Buffer refs also have a read only variant.
-    daxa_ROBufferRef(Data) local_ro_buffer_ref0 = daxa_buffer_id_to_roref(Data, daxa_push_constant.data_buffer_id);
-    daxa_ROBufferRef(Data) local_ro_buffer_ref1 = daxa_buffer_address_to_roref(Data, daxa_push_constant.data_buffer_address);
-
-    daxa_BufferId local_buffer_id0 = daxa_push_constant.data_buffer_id;
-    daxa_BufferId local_buffer_id1 = daxa_buffer_address_to_id(daxa_push_constant.data_buffer_address);
-    daxa_BufferId local_buffer_id2 = daxa_buffer_ref_to_id(daxa_push_constant.data_buffer_ref);
-}
-```
-
-
-As one can see the only types handle for buffers in Daxa is the BufferRef, so its highly recommended to either directly pass it as a ref to the shader or to cast it from an id.
-
-## Images and samplers
-
-Daxa only provides split images and samplers and no combined image samplers. 
-To access an image or sampler one only has the option to use the Image and Sampler id. Those can be passed to the shader just like with buffer ids.
-
-```glsl
-struct PushConstantData,
-{
-    daxa_ImageId image_id;
-    daxa_SamplerId sampler_id;
-};
-```
-
-They are accesed similar to how buffers are accessed:
-
-```glsl
-DAXA_USE_PUSH_CONSTANT(PushConstantData)
-
-layout(local_size_x = 8, local_size_y = 8, local_size_z = 1) in;
-void main()
-{
-    vec4 value = textureLod(
-        sampler2D(
-            daxa_get_Texture(texture2D, daxa_push_constant.image_id),
-            daxa_get_Sampler(daxa_push_constant.sampler_id)
-        ),
-        vec2(0.5,0.5),
-        0
-    );
-}
-```
-
-## Notes
-
-List of all direct id access functions:
-
-* `daxa_get_Buffer(BUFFER_STRUCT_TYPE, buffer_id)` - Read-write buffer access.
-* `daxa_get_ROBuffer(BUFFER_STRUCT_TYPE, buffer_id)` - Read-only buffer access.
-* `daxa_get_Image(IMAGE_TYPE, image_view_id)` - Read-writestorage image access.
-* `daxa_get_ROImage(IMAGE_TYPE, image_view_id)` - Read-only storage image access.
-* `daxa_get_Texture(TEXTURE_TYPE, image_view_id)` - Read-only texture/ sampled image binding access.
-* `daxa_get_Sampler(sampler_id)` - Read-only sampler access.
