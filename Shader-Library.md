@@ -40,15 +40,14 @@ int main()
 }
 ```
 
-Declaring the tables in this example might seem ok to do, but it can get unreadable and error prone. It is unnessecary as all tables could get predefined. An other problem here is that we do not have any type safety, we just index with any uint into the table. One could accidentally give any old index into the talbes and protentially read some random garbage from a table entry that has no value!
+Declaring the tables in this example might seem ok to do, but it can get unreadable and error prone. It is also unnessecary to declare the tables for every used type as all tables could get predefined. Another problem here is that we do not have any type safety, we just index with any uint into the table. One could accidentally give any old index into the talbes and protentially read some random garbage from a table entry that has no value!
 
-## Bindless ressource access 
+## Bindless ressource access (Images and samplers)
 
 Daxa has mirrored types for the host side ids for buffers, images and samplers to access resources in a bindless fassion. They are called `daxa_BufferId`, `daxa_ImageId` and `daxa_SamplerId` in shared files. The user can upload these ids via a push constant or buffer and then access them in the shader to get the glsl side equivalent. 
 
 Daxa provides the following functions for accessing:
 ```glsl
-GLSL_BUFFER_REFERENCE daxa_get_buffer( GLSL_BUFFER_REFERENCE, daxa_BufferId) // explained later
 GLSL_IMAGE_TYPE       daxa_get_image(  GLSL_IMAGE_TYPE,       daxa_ImageId)
 GLSL_TEXTURE_TYPE     daxa_get_texture(GLSL_TEXTURE_TYPE,     daxa_ImageId)
 sampler               daxa_get_sampler(                       daxa_SamplerId)
@@ -57,7 +56,6 @@ sampler               daxa_get_sampler(                       daxa_SamplerId)
 If the user decides they want to declare their own table alias for any reason, daxa also provides functions to get the table index from the id (the texture/sampled-image and image/storage-image indices into the talbes are the same):
 
 ```glsl
-daxa_u64 daxa_id_to_address(daxa_BufferId buffer_id);
 daxa_u32 daxa_id_to_index(daxa_ImageId id);
 daxa_u32 daxa_id_to_index(daxa_SamplerId id);
 ```
@@ -84,11 +82,11 @@ int main()
 }
 ```
 
-## Typed bindless image handles
-
 This is already a bit nicer, but still has some problems. First one is that the user needs to construct a samplerXY object every time they want to access a texture. They also need to name the exact glsl type every time the image is used for sampling. 
 
-To make the syntax even nicer, daxa provides typed image handles. They follow this naming sheme:
+## Typed bindless image handles
+
+To improve on the syntax, daxa provides typed image handles. They follow this naming sheme:
 ```
 (daxa_)?(RW)?Image(1D/2D/3D/1DArray/2DArray/2DMS/2DMSArray)(f32/i32/u32/i64/u64)
 ```
