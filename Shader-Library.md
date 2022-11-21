@@ -14,10 +14,14 @@ The way daxa does bindless is quite cumbersome with "normal" non suggared glsl s
 layout(set = 0, binding = DAXA_SAMPLED_IMAGE_BINDING) uniform texture2D image2DTable[];
 layout(set = 0, binding = DAXA_SAMPLER_BINDING) uniform sampler samplerTable[];
 
-int main()
+layout(push_constant, scalar) uniform Push
 {
-    uint texture_index = ...;
-    uint sampler_index = ...;
+    uint texture_index;
+    uint sampler_index;
+};
+
+void main()
+{
     vec2 uv = ...;
     vec4 value = texture(
         sampler2D(
@@ -33,7 +37,7 @@ This is quite a mouthfull compared to non bindless glsl:
 layout(set = 0, binding = 0) uniform texture2D t;
 layout(set = 0, binding = 1) uniform sampler s;
 
-int main()
+void main()
 {
     vec2 uv = ...;
     vec4 value = texture(sampler2D(t,s), uv);
@@ -63,13 +67,14 @@ daxa_u32 daxa_id_to_index(daxa_SamplerId id);
 Now an example with the functions and ids described above:
 ```glsl
 #include <daxa/daxa.glsl>
+
 layout(push_constant, scalar) uniform Push
 {
     daxa_ImageId image_id;
     daxa_SamplerId sampler_id;
 };
 
-int main()
+void main()
 {
     vec2 uv = ...;
     vec4 value = texture(
@@ -117,7 +122,7 @@ layout(push_constant, scalar) uniform Push
     daxa_SamplerId sampler_id;
 };
 
-int main()
+void main()
 {
     vec2 uv = ...;
     vec4 value = texture(image, sampler_id, uv);
@@ -146,7 +151,7 @@ layout(push_constant, scalar) uniform Push
     daxa_BufferId buffer_id;
 };
 
-int main()
+void main()
 {
     int value = bufferTable[nonUniformEXT(daxa_id_to_index(buffer_id))].data;
 }
@@ -182,7 +187,7 @@ layout(push_constant, scalar) uniform Push
     daxa_BufferId buffer_id;
 };
 
-int main()
+void main()
 {
     int value = daxa_get_buffer(MyBuffer, buffer_id).data;
 }
@@ -209,18 +214,21 @@ DAXA_DECL_BUFFER(
     }
 )
 
-int main()
+layout(push_constant, scalar) uniform Push
 {
-    daxa_BufferMyBuffer b = ...;
+    daxa_BufferMyBuffer b;
     // With alternative syntax:
-    // daxa_Buffer(MyBuffer) b = ...;
-    int data0 = b.data;
+    // daxa_Buffer(MyBuffer) b;
+};
 
+void main()
+{
+    int data0 = b.data;
     uint64_t address = (uint64_t)b;
     address += 4; // 4 = sizeof(int)
     b = daxa_BufferMyBuffer(address)
     // With alternative syntax:
-    // b = daxa_Buffer(MyBuffer)(address)
+    // b = daxa_Buffer(MyBuffer)(address);
     int data1 = b.data;
 }
 ```
@@ -248,7 +256,7 @@ layout(push_constant, scalar) uniform Push
     daxa_BufferId buffer_id;
 };
 
-int main()
+void main()
 {
     uint64_t address = daxa_id_to_address(buffer_id);
     daxa_Buffer(MyBuffer) buffer_from_id = daxa_Buffer(MyBuffer)(address);
