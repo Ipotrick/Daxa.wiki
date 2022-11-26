@@ -248,7 +248,7 @@ DAXA_DECL_BUFFER_STRUCT(
 
 void main()
 {
-    daxa_Buffer(daxa_f32vec3) vertex_positions = ...;
+    daxa_Buffer(VertexPosition) vertex_positions = ...;
 
     daxa_f32vec3 vertex_pos0 = vertex_positions[0].position;
     daxa_f32vec3 vertex_pos1 = vertex_positions[1].position;
