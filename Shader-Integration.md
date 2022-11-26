@@ -233,7 +233,8 @@ void main()
 }
 ```
 
-These buffers have partial pointer semantics. One can use the subscript overator to threat them as an array of elements and even do pointer arithmetic on them. The major difference is that the dereference operator is . instead of -> like it would be in c++.
+The daxa buffers also have partial pointer semantics.
+One can use the subscript operator to treat the buffer as a pointer to an array of its declared elements. Pointer arithmtic directly on the buffer type instead of the casted address also works.
 
 ```glsl
 ...
