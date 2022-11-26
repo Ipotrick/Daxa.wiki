@@ -233,24 +233,32 @@ void main()
 }
 ```
 
-These buffers act like pointers. One can do ptr arithmetic on them and even use the subscript operator to access it like an array.
+These buffers have partial pointer semantics. One can use the subscript overator to threat them as an array of elements and even do pointer arithmetic on them. The major difference is that the dereference operator is . instead of -> like it would be in c++.
+
 ```glsl
 ...
+
+DAXA_DECL_BUFFER_STRUCT(
+    VertexPosition,
+    {
+        daxa_f32vec3 position;
+    }
+)
 
 void main()
 {
     daxa_Buffer(daxa_f32vec3) vertex_positions = ...;
 
-    daxa_f32vec3 vertex_pos0 = vertex_positions[0];
-    daxa_f32vec3 vertex_pos1 = vertex_positions[1];
-    daxa_f32vec3 vertex_pos2 = vertex_positions[2];
+    daxa_f32vec3 vertex_pos0 = vertex_positions[0].position;
+    daxa_f32vec3 vertex_pos1 = vertex_positions[1].position;
+    daxa_f32vec3 vertex_pos2 = vertex_positions[2].position;
 
-    vertex_positions+= 3;
-    daxa_f32vec3 vertex_pos3 = vertex_positions.xyz;
-    vertex_positions+= 1;
-    daxa_f32vec3 vertex_pos4 = vertex_positions.xyz;
-    vertex_positions+= 1;
-    daxa_f32vec3 vertex_pos5 = vertex_positions.xyz;
+    vertex_positions += 3;
+    daxa_f32vec3 vertex_pos3 = vertex_positions.position;
+    vertex_positions += 1;
+    daxa_f32vec3 vertex_pos4 = vertex_positions.position;
+    vertex_positions += 1;
+    daxa_f32vec3 vertex_pos5 = vertex_positions.position;
 }
 ```
 
