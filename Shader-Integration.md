@@ -233,6 +233,27 @@ void main()
 }
 ```
 
+These buffers act like pointers. One can do ptr arithmetic on them and even use the subscript operator to access it like an array.
+```glsl
+...
+
+void main()
+{
+    daxa_Buffer(daxa_f32vec3) vertex_positions = ...;
+
+    daxa_f32vec3 vertex_pos0 = vertex_positions[0];
+    daxa_f32vec3 vertex_pos1 = vertex_positions[1];
+    daxa_f32vec3 vertex_pos2 = vertex_positions[2];
+
+    vertex_positions+= 3;
+    daxa_f32vec3 vertex_pos3 = vertex_positions.xyz;
+    vertex_positions+= 1;
+    daxa_f32vec3 vertex_pos4 = vertex_positions.xyz;
+    vertex_positions+= 1;
+    daxa_f32vec3 vertex_pos5 = vertex_positions.xyz;
+}
+```
+
 The host side equivalent of the strongly typed buffer is `daxa::types::BufferDeviceAddress`.
 
 Daxa also has a convenience function to retrieve the address of a buffer via the BufferId inside the shader:
