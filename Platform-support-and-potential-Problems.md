@@ -6,7 +6,7 @@
 * supports all amd gpus from rdna1 up
 
 # List of bugs that can be encountered with daxa:
-## NVIDIA DRIVER BUG: WINDOWS10 + BAR MEMORY + BDA + BDA CAPTURE DEBUG PLAYBACK
+## NVIDIA DRIVER BUG: WINDOWS10 + BAR MEMORY + BDA + BDA CAPTURE DEBUG PLAYBACK + PASCAL AND LOWER ARCHITECTURES
 when enabling -buffer device address, -buffer device address capture replay AND 
 allocating ANY bar (base address register) memory (device local, host visible, host coherent) (for vma that is VMA_ALLOCATION_CREATE_HOST_ACCESS_SEQUENTIAL_WRITE_BIT),
 will cause the driver to have random problems. 
