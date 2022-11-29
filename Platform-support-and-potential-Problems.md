@@ -1,6 +1,7 @@
 # General Platform support:
 
-* enerally supports windows 10 and up, and most major linux versions (x11 and wayland)
+* supports windows 10 and up
+* supports most major linux versions (x11 and wayland)
 * supports nvidia gpus from pascal up
 * supports all amd gpus from rdna1 up
 
