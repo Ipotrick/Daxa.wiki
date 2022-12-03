@@ -276,7 +276,8 @@ Daxa declares primitive types that can be used in shared files. These will be de
 Daxa also provides counterparts for all the strongly typed handles and resource ids:
 | shared/GLSL              | C++                              |
 | ------------------------ | :------------------------------- |
-| daxa_Buffer(TYPE)        | daxa::types::BufferDeviceAddress |
+| daxa_BufferPtr(TYPE)     | daxa::types::BufferDeviceAddress |
+| daxa_RWBufferPtr(TYPE)   | daxa::types::BufferDeviceAddress |
 | daxa_RWImage(DIM,SCALAR) | daxa::types::Image(View)?Id      |
 | daxa_Image(DIM,SCALAR)   | daxa::types::Image(View)?Id      |
 | daxa_BufferId            | daxa::types::BufferId            |
@@ -293,8 +294,6 @@ struct MyStruct
 ```
 
 These shared structs can be used for push constants for example.
-
-When the buffer body does not contain any variable length arrays, another very useful macro is `DAXA_DECL_BUFFER_STRUCT`. This macro works just like `DAXA_DECL_BUFFER` but it also declares a struct in the shader and C++. This makes initializing, data up and downloading much easier and avoids code duplication.
 
 # daxa.glsl
 
