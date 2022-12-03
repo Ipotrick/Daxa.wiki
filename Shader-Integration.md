@@ -312,3 +312,8 @@ It is highly recommended to use these macros if one decides to do their own bind
 * `#define DAXA_STORAGE_IMAGE_LAYOUT layout(binding = DAXA_STORAGE_IMAGE_BINDING, set = 0)`
 * `#define DAXA_SAMPLED_IMAGE_LAYOUT layout(binding = DAXA_SAMPLED_IMAGE_BINDING, set = 0)`
 * `#define DAXA_SAMPLER_LAYOUT layout(binding = DAXA_SAMPLER_BINDING, set = 0)`
+
+# Common Errors
+
+* Make sure you define DAXA_ENABLE_BUFFER_PTR on all structs you use in buffer pointers.
+* make sure to always dereference the ptrs to access the fields of the pointed too value.
