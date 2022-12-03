@@ -93,7 +93,7 @@ This is already a bit nicer, but still has some problems. First one is that the 
 
 To improve on the syntax, Daxa provides typed image handles. They follow this naming scheme:
 ```
-(daxa_)?(RW)?Image(1D/2D/3D/1DArray/2DArray/2DMS/2DMSArray)(f32/i32/u32/i64/u64)
+(daxa_)?(RW)?Image(1D|2D|3D|1DArray|2DArray|2DMS|2DMSArray)(f32|i32|u32|i64|u64)
 ```
 
 Fist comes the "daxa_" prefix, that can be disabled with `#define DAXA_ENABLE_NAMESPACE 0`.
