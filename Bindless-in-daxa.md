@@ -96,11 +96,13 @@ So for example:
 layout(set = 0, binding = 0) uniform texture2D tex;
 layout(set = 0, binding = 0) uniform textureCube cubeTex;
 ```
-Is valid and will work, AS LONG AS they are not used at the same time, as only one of them can contain a valid descriptor that fits the shader type.
+This is valid glsl. One can think of these definitions as an alias for the same descriptor binding. Accessing an alias at a particular is only valid, if and only if the descriptor type at that index of the binding correspondes to the glsl type of the alias. For example if in the binding array there is a image view descriptor of type 2D sampled, then the user must only use the texture2D uniform to access that index!
 
-This means that we can use one single descriptor array for all textures for example, as we can make an alias for all GLSL texture types for the sampled image descriptor array. Daxa uses some ugly macro magic to define all these aliases automatically, the user can simply access any of them with a convenient function, without directly interacting with these aliased tables.
+This means that we can use one single descriptor array for all textures. Dor example, as we can make an alias for all GLSL texture types for the sampled image descriptor array. Daxa predefines the most commonly used glsl image and texture type aliases, so the user must not concern themselfes with that.
 
-Samplers are even simpler in Vulkan GLSL, as there is only one sampler type which is also just called `sampler`.
+Samplers are even simpler in Vulkan GLSL, as there is only one sampler type which is also just called `sampler` and need no aliasing. 
+
+# THE FOLLOWING IS OUTDATED:
 
 Buffers are much more complicated tho. In Vulkan GLSL one can define a storage buffer like so:
 ```
