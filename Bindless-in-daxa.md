@@ -102,17 +102,33 @@ This means that we can use one single descriptor array for all textures. Dor exa
 
 Samplers are even simpler in Vulkan GLSL, as there is only one sampler type which is also just called `sampler` and need no aliasing. 
 
-# THE FOLLOWING IS OUTDATED:
+Buffers in daxa are only accessable via "Buffer pointers". Vulkan provides a feature called "buffer device address", wich allows the host to get a device side memory address of a buffer. Glsl has a corresponding extension to use them in shaders direcly to access the buffers. This is really convenient for many reasons: Its bindless, it allowes for pointer arithmetic in shaders, passing buffer pointers to functions for better abstraction, having different pointers to the same buffer with offsets to more easily manage memory without creating VkBuffer objects. It is also really convenient for implementing gpu side memory allocators.
 
-Buffers are much more complicated tho. In Vulkan GLSL one can define a storage buffer like so:
+Daxa gets the device address of every buffer on creation and lets the user get it at any time. There is also a buffer containing all buffer device addresses for all buffers bound, wich can be used to get the address of a buffer from the id inside shaders too.
+
+The shader side integration for accessing the buffers is done with the macro DAXA_ENABLE_BUFFER_PTR(StructName). This macro defines glsl buffer references and accessor functions for the struct. After defining this macro for a struct type, the user can use the buffer ptr like it is described in the shader integration wiki page.
+
+```glsl
+#define DAXA_ENABLE_BUFFER_PTR(STRUCT_TYPE)                                                                      \
+    DAXA_BUFFER_REFERENCE_LAYOUT buffer daxa_RWBufferPtr##STRUCT_TYPE { STRUCT_TYPE value; };                    \
+    DAXA_BUFFER_REFERENCE_LAYOUT readonly buffer daxa_BufferPtr##STRUCT_TYPE { STRUCT_TYPE value; };             \
+    daxa_RWBufferPtr##NAME daxa_id_to_rwbuffer_ptr##NAME(daxa_BufferId buffer_id)                                \
+    {                                                                                                            \
+        return daxa_RWBufferPtr##NAME(daxa_buffer_device_address_buffer.addresses[daxa_id_to_index(buffer_id)]); \
+    }                                                                                                            \
+    daxa_BufferPtr##NAME daxa_id_to_buffer_ptr##NAME(daxa_BufferId buffer_id)                                    \
+    {                                                                                                            \
+        return daxa_BufferPtr##NAME(daxa_buffer_device_address_buffer.addresses[daxa_id_to_index(buffer_id)]);   \
+    }
 ```
-layout(binding = 0, set = 0) buffer BufferBlockName
-{
-    fields...
-} buffer_name;
+
+the other buffer accessing functions are shared and do not need to be redefined for each struct type.
+
+```glsl
+layout(scalar, binding = DAXA_BUFFER_DEVICE_ADDRESS_BUFFER_BINDING, set = 0) readonly buffer daxa_BufferDeviceAddressBufferBlock { daxa_u64 addresses[]; }
+daxa_buffer_device_address_buffer;
+daxa_u64 daxa_id_to_address(daxa_BufferId buffer_id) { return daxa_buffer_device_address_buffer.addresses[daxa_id_to_index(buffer_id)]; }
+#define deref(BUFFER_PTR) BUFFER_PTR.value
+#define daxa_RWBufferPtr(STRUCT_TYPE) daxa_RWBufferPtr##STRUCT_TYPE
+#define daxa_BufferPtr(STRUCT_TYPE) daxa_BufferPtr##STRUCT_TYPE
 ```
-In Vulkan, there is another buffer syntax via buffer device address. Instead of defining a normal buffer block one defines a reference block. Syntactically very similar but also redundant if the user wants to use a buffer in both ways. For simplicity Daxa provides the following macro:
-```
-DAXA_DECL_BUFFER_STRUCT(BufferStructName, BufferStructBody);
-```
-This macro defines a plain struct (it also defines a struct for c++ if code sharing is enabled), a buffer block, and a buffer reference block. Besides these there are also coherent, wrapped (defining a buffer whose content is the defined struct as the only member) and read-only variants defined. This enables all Daxa buffer functions detailed in the Daxa shader library wiki page.
