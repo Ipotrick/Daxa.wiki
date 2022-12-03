@@ -157,41 +157,24 @@ void main()
 }
 ```
 
-This is error prone due to no type safety and ugly due to having to index the table every time the buffer is used. 
-
-To fix those problems partly, Daxa provides the macro "DAXA_DECL_BUFFER(BUFFER_NAME, BODY)", which can be used to declare buffers like so:
-
-```
-DAXA_DECL_BUFFER(
-    BufferName,
-    {
-        int data;
-    }
-)
-```
-
-This macro allows Daxa to declare a table alias and accessor function overloads behind the back, inside the macro expansion! An example with the macro:
+This is error prone due to no type safety and ugly due to having to index the table every time the buffer is used. Here is an example of the syntax with normal bindfull glsl to show the difference:
 
 ```glsl
 #include <daxa/daxa.glsl>
 
-DAXA_DECL_BUFFER(
-    MyBuffer,
-    {
-        int data;
-    }
-)
-
-layout(push_constant, scalar) uniform Push
+layout(set = ..., binding = ..., scalar) readonly buffer BufferName
 {
-    daxa_BufferId buffer_id;
-};
+    int data;
+} 
+b;
 
 void main()
 {
-    int value = daxa_get_buffer(MyBuffer, buffer_id).data;
+    int value = b.data;
 }
 ```
+
+As one can see, the non suggared bindless way looks way more cluttered.
 
 ## Typed Bindless Buffer Handles
 
@@ -202,70 +185,48 @@ Luckily GLSL provides an extension (GL_EXT_buffer_reference), which allows the u
 * https://community.arm.com/arm-community-blogs/b/graphics-gaming-and-vr-blog/posts/vulkan-buffer-device-address
 
 With this extension, I was able to implement typed, pointer-like Buffer handles for Daxa.
-The user still declares buffers like shown in the previous section. If a buffer is declared with that macro, Daxa will define a pointer type for that buffer under the name "daxa_RWBuffer##BUFFER_NAME", "daxa_Buffer##BUFFER_NAME" and alternative syntax: "daxa_Buffer(BUFFER_NAME)" and "daxa_RWBuffer(BUFFER_NAME)".
+Daxa has so called "BufferPtr"s. A BufferPtr points to a struct defined by the user. Buffer pointers allow for pointer arithmetic. 
+To dereference a buffer ptr the user can either access the value via `ptr.value.some_field` or `deref(ptr).some_field`.
+To enable the buffer ptr syntax for a struct the user must define the makro `DAXA_ENABLE_BUFFER_PTR(StructType)`.
+An example:
 
 These handles can be casted to and from 64 bit addresses, one can even do pointer arithmetic on the integers:
 ```glsl
 #include <daxa/daxa.glsl>
-DAXA_DECL_BUFFER(
-    MyBuffer,
-    {
-        int data;
-    }
-)
+struct SomeData
+{
+    int data;
+};
+DAXA_ENABLE_BUFFER_PTR(SomeData)
 
 layout(push_constant, scalar) uniform Push
 {
-    daxa_BufferMyBuffer b;
-    // With alternative syntax:
-    // daxa_Buffer(MyBuffer) b;
+    daxa_BufferPtr(SomeData) readonly_ptr;
+    daxa_RWBufferPtr(SomeData) read_write_ptr;
 };
 
 void main()
 {
-    int data0 = b.data;
-    uint64_t address = (uint64_t)b;
-    address += 4; // 4 = sizeof(int)
-    b = daxa_BufferMyBuffer(address)
-    // With alternative syntax:
-    // b = daxa_Buffer(MyBuffer)(address);
-    int data1 = b.data;
+    int value = deref(readonly_ptr).data;
+    deref(read_write_ptr).data = value;
+
+    SomeData some_data = deref(readonly_ptr);
+    deref(read_write_ptr) = some_data;
+
+    // If the pointer points to an array of SomeData, the user can do this:
+    uint array_index = ...;
+
+    int value = deref(readonly_ptr + array_index).data;
+    deref(read_write_ptr + array_index).data = value;
+
+    int value = deref(readonly_ptr[array_index]).data;
+    deref(read_write_ptr[array_index]).data = value;
 }
 ```
 
-The Daxa buffers also have partial pointer semantics.
-One can use the subscript operator to treat the buffer as a pointer to an array of its declared elements. Pointer arithmetic directly on the buffer type instead of the casted address also works.
+The host side equivalent of the strongly typed buffer is `daxa::types::BufferDeviceAddress`. To get and set a buffer pointer on the host one calls `daxa::Device::get_device_address(daxa::BufferId)`.
 
-```glsl
-...
-
-DAXA_DECL_BUFFER_STRUCT(
-    VertexPosition,
-    {
-        daxa_f32vec3 position;
-    }
-)
-
-void main()
-{
-    daxa_Buffer(VertexPosition) vertex_positions = ...;
-
-    daxa_f32vec3 vertex_pos0 = vertex_positions[0].position;
-    daxa_f32vec3 vertex_pos1 = vertex_positions[1].position;
-    daxa_f32vec3 vertex_pos2 = vertex_positions[2].position;
-
-    vertex_positions += 3;
-    daxa_f32vec3 vertex_pos3 = vertex_positions.position;
-    vertex_positions += 1;
-    daxa_f32vec3 vertex_pos4 = vertex_positions.position;
-    vertex_positions += 1;
-    daxa_f32vec3 vertex_pos5 = vertex_positions.position;
-}
-```
-
-The host side equivalent of the strongly typed buffer is `daxa::types::BufferDeviceAddress`.
-
-Daxa also has a convenience function to retrieve the address of a buffer via the BufferId inside the shader:
+Daxa also has a convenience function to retrieve the address of a buffer via the BufferId inside the shader. A buffer address can be casted to and from a buffer pointer:
 ```glsl
 daxa_u64 daxa_id_to_address(BufferId)
 ```
@@ -274,12 +235,11 @@ Example usage:
 ```glsl
 #include <daxa/daxa.glsl>
 
-DAXA_DECL_BUFFER(
-    MyBuffer,
-    {
-        int data;
-    }
-)
+struct SomeData
+{
+    int data;
+};
+DAXA_ENABLE_BUFFER_PTR(SomeData)
 
 layout(push_constant, scalar) uniform Push
 {
@@ -289,7 +249,8 @@ layout(push_constant, scalar) uniform Push
 void main()
 {
     uint64_t address = daxa_id_to_address(buffer_id);
-    daxa_Buffer(MyBuffer) buffer_from_id = daxa_Buffer(MyBuffer)(address);
+    daxa_BufferPtr(SomeData) ptr = daxa_BufferPtr(SomeData)(address);
+    address = (u64)(ptr);
 }
 ```
 
