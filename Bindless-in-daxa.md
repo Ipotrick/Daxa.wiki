@@ -14,7 +14,7 @@ The main benefits of this are:
 * Storing IDs (and refs) of resources in buffers provides a more convenient general-purpose GPU, as the GPU can directly generate inputs for the following shader.
 
 The main downsides are:
-* Many smaller parts of bindless aren't properly supported on older GPUs, so using full bindless excludes these.
+* Some gpu's do not fully support bindless in some capacity, reducing support for older devices.
 * Most debugging tools struggle with descriptor indexing and give a lot of false positives on unused resources.
 
 # Implementation of bindless in Vulkan
