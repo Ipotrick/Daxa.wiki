@@ -313,6 +313,12 @@ It is highly recommended to use these macros if one decides to do their own bind
 * `#define DAXA_SAMPLED_IMAGE_LAYOUT layout(binding = DAXA_SAMPLED_IMAGE_BINDING, set = 0)`
 * `#define DAXA_SAMPLER_LAYOUT layout(binding = DAXA_SAMPLER_BINDING, set = 0)`
 
+# Practical defines
+
+Daxa defines certain makros depending on the context the source code is compiled in:
+* `DAXA_SHADER` defined when the source is compiled as a shader
+* `DAXA_SHADERLANG` defined as either `DAXA_SHADERLANG_GLSL` or `DAXA_SHADERLANG_HLSL` if `DAXA_SHADER` is defined
+
 # Common Errors
 
 * Make sure you define DAXA_ENABLE_BUFFER_PTR on all structs you use in buffer pointers.
