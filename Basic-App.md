@@ -25,6 +25,7 @@ The following structs are representing the mesh on the gpu side:
 
 struct GPUMesh
 {
+  daxa_f32mat4x4 transform;
   daxa_Texture2Df32 albedo;
   daxa_BufferPtr(f32vec3) vertex_positions;
   daxa_BufferPtr(f32vec2) vertex_uvs;
@@ -76,3 +77,6 @@ The culling will be very simple frustrum culling. The shader will go over all th
 ## changes to rendering
 
 One big indirect draw based on the index buffer information.
+
+Each index will be made up of two parts, object id and object mesh index. The first half is the object id, the second the mesh index.
+the object id is used to retrieve object specific data, the mesh id to get the vertices.
