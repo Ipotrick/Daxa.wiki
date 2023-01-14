@@ -71,11 +71,13 @@ TODO(show how the entities are generated in a grid (256 entities spawned)
 
 ### virtual index buffer
 
+We need to somehow know which vertex belongs to which mesh. This can be done bu a secondary buffer wich stores one uint object index per triangle. But here i wanted to showcase a very intresting technique to only use the index buffer to also store the object id. This allows us to use less memory bandwidth when writing out hte culling result wich can get us quite nice performance gains.
+
 Instead of storing real vertex indices in the index buffer, we will store "virtual vertex ids". A virtual vertex id is unique per vertex. This means two objects with the same mesh will have the same vertices and vertex indices but different vertex id's when instanced!
 
-This index buffer will do everything we need, wich is exploiting hte vertex cache of the gpu. This is guaranteed as each vertex has a unique id wich is used by the hardware to identify possible reuse, just like with a normal index buffer.
-
 A virtual vertex id is made up of 16 bits object id and 16 bit vertex index. This limits us to 65.536 objects and 65.536 vertices per object wich is not nessecarily optimal for a more sufisticated renderer but it is enough for this tutorial. In a real renderer one could for example have a 24/8 split, where the first 24 bit index into a list of visible meshlets and the second one into the meshlets vertices.
+
+This index buffer will do everything we need, wich is exploiting hte vertex cache of the gpu. This is guaranteed as each vertex has a unique id wich is used by the hardware to identify possible reuse, just like with a normal index buffer.
 
 ## culling pipeline
 
