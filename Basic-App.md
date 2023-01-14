@@ -4,9 +4,23 @@ The daxa repo provides several samples that show daxa use and also serve as test
 
 # Setup
 
+TODO(init code with explanation)
+
 # Triangle
 
+TODO(triangle raster pipeline)
+
+TODO(triangle shaders)
+
+TODO(renderpass)
+
 # Camera
+
+TODO(just paste camera controller code and one sentence explanation)
+
+TODO(add a global constant buffer and add the camera to it)
+
+TODO(show code to upload globals per frame)
 
 # Loading model
 
