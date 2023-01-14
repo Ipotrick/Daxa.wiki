@@ -31,6 +31,8 @@ With the Vulkan SDK, we recommend disabling the "Debuggable Shader API Libraries
 
 ![image](https://user-images.githubusercontent.com/28205981/212490845-1906e3bb-270a-4423-9e69-86f5ca05af5b.png)
 
+With CMake 3.25 and the Vulkan SDK <=1.3.231, we experienced ABI issues in glslang. I believe this is because they may have changed the symbol lookup order with the newer version of CMake. Some further investigation is warranted.
+
 ### vcpkg
 
 #### Downloading the repo
