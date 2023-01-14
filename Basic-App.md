@@ -69,7 +69,7 @@ void main()
 
 ```
 
-More detail on this can be found here:
+More detail on this can be found here (https://github.com/Ipotrick/Daxa/wiki/Shader-Integration).
 
 ## vertex buffer access in daxa
 
