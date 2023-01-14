@@ -1,6 +1,6 @@
 This page will explain how to create a basic app in daxa that can load a model and display it with a camera controller.
 
-This page is intended to highlight the special features daxa has that differentiates it from raw vulkan.
+The daxa repo provides several samples that show daxa use and also serve as tests. This wiki page is meant as a tutorial to those who are already familiar with apis like vulkan or dx12 and want to see how to write an app with daxa. This tutorial will go into specific detail on daxa's special features and design decisions.
 
 # Setup
 
@@ -38,6 +38,15 @@ This design simplifies the backend of daxa as well as your apps significantly.
 As will be seen later this design allows for very easy and natural gpu driven programming.
 
 # render model
+
+## buffer access in daxa
+
+Daxa does not have a command buffer function to bind vertex buffers. This is due to a few reasons:
+* binding the vertex buffer on the cpu actually costs performance, while writing a field in an uploaded struct is basically free in this case.
+* benchmarks show there is no gpu side performance difference on desktop
+* vulkan's vertex buffer api surface is pretty big, while giving the user no advantage over normal buffer access.
+* using a normal buffer is much simpler for the user and daxa's implementation.
+* not giving users access outdated api makes them write simpler code. 
 
 # gpu driven culling
 
