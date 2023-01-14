@@ -10,8 +10,6 @@ This page is intended to highlight the special features daxa has that differenti
 
 # Loading model
 
-# render model
-
 ## gpu side data
 
 Daxa's ressource model is relatively unique and allows resource handles to be stored in raw memory. This allows for very convenient memory management and scene representation on the gpu. This is furthor aided by daxas ability to store and reinterpret cast raw buffer pointers.
@@ -38,6 +36,8 @@ As one can see this simple struct, wich is available in cpu and gpu code, contai
 This design simplifies the backend of daxa as well as your apps significantly.
 
 As will be seen later this design allows for very easy and natural gpu driven programming.
+
+# render model
 
 # gpu driven culling
 
