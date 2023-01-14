@@ -16,16 +16,19 @@ installing these things isn't too complicated, but I'll walk through the process
 #### Visual Studio
 We’ll begin by installing our compiler, which will be clang, but clang for windows actually relies on the Microsoft STL, and the easiest way to get that is by installing Visual Studio community with the C++ desktop development component.
 #### Chocolatey
-Once that’s done installing, we can go ahead and install clang. To install clang on Windows, the easiest way to do so is by getting the system package manager “Chocolatey”. To install choco (if the instructions found on the website haven't changed) we just need to open powershell as administrator and paste the following command
+Once that’s done installing, we can go ahead and install clang. To install clang on Windows, the easiest way to do so is by getting the system package manager “Chocolatey”. To install choco (if the instructions found on the website haven't changed) we just need to open PowerShell as administrator and paste the following command
 ```
 Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
 ```
-Powershell might ask you to enable the running of scripts, which can be enabled with by running `Set-ExecutionPolicy AllSigned`.
+Powershell might ask you to enable the running of scripts, which can be enabled by running `Set-ExecutionPolicy AllSigned`.
 #### Clang
-And now we can just run `choco install llvm` within our terminal. While we’re at it, since choco is the best way I’ve found to install ninja, let's do that too. `choco install ninja`
+And now we can just run `choco install llvm` within our terminal. While we’re at it since choco is the best way I’ve found to install ninja, let's do that too. `choco install ninja`
 
 ### Misc tools
-Now lets go ahead and install [Git](https://git-scm.com/download/win) and [CMake](https://cmake.org/download/). These ones are pretty self explanatory, normal installation menus, so download them and go through the steps in the prompt. We can also go ahead and grab the [Vulkan SDK](https://vulkan.lunarg.com/sdk/home#windows), which is another installer, though this one will modify our path - which we’ll deal directly with in a minute, when installing vcpkg.
+Now let's go ahead and install [Git](https://git-scm.com/download/win) and [CMake](https://cmake.org/download/). These ones are pretty self-explanatory, normal installation menus, so download them and go through the steps in the prompt. We can also go ahead and grab the [Vulkan SDK](https://vulkan.lunarg.com/sdk/home#windows), which is another installer, though this one will modify our path - which we’ll deal directly with later when installing vcpkg.
+
+With the Vulkan SDK, we recommend disabling the "Debuggable Shader API Libraries", since there may be clashing symbols with glslang when it ultimately gets acquired by vcpkg.
+![image](https://user-images.githubusercontent.com/28205981/212490845-1906e3bb-270a-4423-9e69-86f5ca05af5b.png)
 
 ### vcpkg
 
