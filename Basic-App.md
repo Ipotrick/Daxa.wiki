@@ -41,7 +41,40 @@ As will be seen later this design allows for very easy and natural gpu driven pr
 
 ## buffer access in daxa
 
+With daxa the user can either pass a buffer pointer or a buffer id to the shader via push constant or a buffer. the id can be converted to a pointer, the pointers can be used to read and write the buffer directly. 
+
+There is never a need to bind buffers or similar, they are immediately available in shaders via their address.
+
+An example of how to access a buffer in daxa:
+
+```glsl
+#include <daxa/daxa.glsl>
+
+struct PushConst
+{
+  daxa_BufferPtr(u32) buffer_ptr;
+  daxa_BufferId buffer_id;
+};
+layout(push_constant, scalar) uniform Push{
+  PushConst push;
+};
+
+...
+void main()
+{
+  u32 value = deref(push.buffer_ptr);
+  daxa_BufferPtr(u32) ptr2 = (daxa_BufferPtr(u32))push.buffer_id;
+  u32 value2  = deref(ptr2);
+}
+
+```
+
+More detail on this can be found here:
+
+## vertex buffer access in daxa
+
 Daxa does not have a command buffer function to bind vertex buffers. This is due to a few reasons:
+* daxa allows for buffer access throu buffer pointers, wich can be given to the shader with a field in the push constant.
 * binding the vertex buffer on the cpu actually costs performance, while writing a field in an uploaded struct is basically free in this case.
 * benchmarks show there is no gpu side performance difference on desktop
 * vulkan's vertex buffer api surface is pretty big, while giving the user no advantage over normal buffer access.
