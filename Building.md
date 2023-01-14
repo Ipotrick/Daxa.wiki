@@ -28,6 +28,7 @@ And now we can just run `choco install llvm` within our terminal. While we’re 
 Now let's go ahead and install [Git](https://git-scm.com/download/win) and [CMake](https://cmake.org/download/). These ones are pretty self-explanatory, normal installation menus, so download them and go through the steps in the prompt. We can also go ahead and grab the [Vulkan SDK](https://vulkan.lunarg.com/sdk/home#windows), which is another installer, though this one will modify our path - which we’ll deal directly with later when installing vcpkg.
 
 With the Vulkan SDK, we recommend disabling the "Debuggable Shader API Libraries", since there may be clashing symbols with glslang when it ultimately gets acquired by vcpkg.
+
 ![image](https://user-images.githubusercontent.com/28205981/212490845-1906e3bb-270a-4423-9e69-86f5ca05af5b.png)
 
 ### vcpkg
