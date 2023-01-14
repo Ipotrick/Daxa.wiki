@@ -69,6 +69,14 @@ These structs will be used by the culling shader to determine if an object is vi
 TODO(show code changes to create the new stuff)
 TODO(show how the entities are generated in a grid (256 entities spawned)
 
+### virtual index buffer
+
+Instead of storing real vertex indices in the index buffer, we will store "virtual vertex ids". A virtual vertex id is unique per vertex. This means two objects with the same mesh will have the same vertices and vertex indices but different vertex id's when instanced!
+
+This index buffer will do everything we need, wich is exploiting hte vertex cache of the gpu. This is guaranteed as each vertex has a unique id wich is used by the hardware to identify possible reuse, just like with a normal index buffer.
+
+A virtual vertex id is made up of 16 bits object id and 16 bit vertex index. This limits us to 65.536 objects and 65.536 vertices per object wich is not nessecarily optimal for a more sufisticated renderer but it is enough for this tutorial. In a real renderer one could for example have a 24/8 split, where the first 24 bit index into a list of visible meshlets and the second one into the meshlets vertices.
+
 ## culling pipeline
 
 The culling will be very simple frustrum culling. The shader will go over all the entities and check if they are visible in the frustum.
@@ -78,5 +86,6 @@ The culling will be very simple frustrum culling. The shader will go over all th
 
 One big indirect draw based on the index buffer information.
 
-Each index will be made up of two parts, object id and object mesh index. The first half is the object id, the second the mesh index.
-the object id is used to retrieve object specific data, the mesh id to get the vertices.
+
+
+To be clear here, this layout is specifically made to be easy to implement for this tutorial. For a more "real" implementation fake indices can still be used to great effect. For example
