@@ -10,6 +10,14 @@ The daxa repo provides several samples that show daxa use and also serve as test
 
 # Loading model
 
+TODO(setup cgltf)
+
+TODO(setup model files)
+
+TODO(ultra simple scene struct)
+
+TODO(object file to scene (ALL HARDCODED))
+
 ## gpu side data
 
 Daxa's ressource model is relatively unique and allows resource handles to be stored in raw memory. This allows for very convenient memory management and scene representation on the gpu. This is furthor aided by daxas ability to store and reinterpret cast raw buffer pointers.
@@ -37,7 +45,13 @@ This design simplifies the backend of daxa as well as your apps significantly.
 
 As will be seen later this design allows for very easy and natural gpu driven programming.
 
+TODO(finish code for this section)
+
 # render model
+
+TODO(create pipeline)
+
+TODO(set up renderpass)
 
 ## buffer access in daxa
 
@@ -80,6 +94,12 @@ Daxa does not have a command buffer function to bind vertex buffers. This is due
 * vulkan's vertex buffer api surface is pretty big, while giving the user no advantage over normal buffer access.
 * using a normal buffer is much simpler for the user and daxa's implementation.
 * not giving users access outdated api makes them write simpler code. 
+
+TODO(write shared push constant file)
+
+TODO(write shaders)
+
+TODO(pretty image)
 
 # gpu driven culling
 
