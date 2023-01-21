@@ -327,7 +327,8 @@ Daxa defines certain makros depending on the context the source code is compiled
 * make sure to always dereference the ptrs to access the fields of the pointed too value.
 
 # Daxa Image handle glsl function overloads
-Shadow sampling functions:
+Shadow sampling functions do not map directly to glsl functions. Their signature and names are changes. 
+The uv, ddx and ddy vectors are each the dimension of the image surface. So for a cube image it is 3d and for a 2d image the vector types are 2d.
 * textureShadow(image, sampler_id, uv, compare) for 
   * 2D
   * Cube
