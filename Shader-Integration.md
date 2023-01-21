@@ -133,6 +133,8 @@ This syntax is heavily influenced by the GLSL extension by nvidia called GL_NV_b
 
 The host code equivalent of these strongly typed image handles is a `daxa::types::ImageId` or `daxa::types::ImageViewId`.
 
+At the end of this page there is a list with all overloaded glsl functions and some additional ones for daxa images.
+
 ## Bindless Buffers
 
 Buffers face an even greater problem with bindless at first glance. Daxa can not define things in advance for buffers, as they are user defined and not a finite set like images. So the user must do all the accessing themselves. An example:
@@ -323,3 +325,17 @@ Daxa defines certain makros depending on the context the source code is compiled
 
 * Make sure you define DAXA_ENABLE_BUFFER_PTR on all structs you use in buffer pointers.
 * make sure to always dereference the ptrs to access the fields of the pointed too value.
+
+# Daxa Image handle glsl function overloads
+Shadow sampling functions:
+* textureShadow(image, sampler_id, uv, compare) for 
+  * 2D
+  * Cube
+  * 2dArray
+  * CubeArray
+* textureGradShadow(image, sampler_id, uv, compare, ddx, ddy) for 
+  * 2D
+  * Cube
+  * 2dArray
+* textureLodShadow(image, sampler_id, uv, compare, lod) for
+  * 2D
