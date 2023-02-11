@@ -3,6 +3,8 @@ Daxa uses bindless for all shader resources. Bindless here means that the user o
 
 The name bindless stems from the Nvidia OpenGL extension called bindless textures, which is the main inspiration for this scheme.
 
+In this wiki page i will explain how the bindless api in daxa is implemented with vulkan. This page is not important to read for anyone looking forward to using daxa, but meant for someone who is interested in the vulkan details.
+
 In Daxa, bindless is the only option to access resources. This is not necessary, descriptor indexing can be used well without the scheme Daxa is using. But in Daxa, I try to have only one way to do a thing. Previously Daxa had manual resource binding (OpenGL style) and simplified descriptor sets (Vulkan Style) in addition to bindless access. But after some time I realized that I (and other users) always used the bindless way, so I removed the non-bindless options.
 
 To transport shader resources to any shader, the user must use a push constant or use a buffer containing resource ids.
