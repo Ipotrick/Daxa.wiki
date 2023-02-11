@@ -1,5 +1,5 @@
 # Bindless?
-In this wiki page i will explain how the bindless api in daxa is implemented with vulkan. This page is not important to read for anyone looking forward to using daxa, but meant for someone who is interested in the vulkan details.
+**In this wiki page i will explain how the bindless api in daxa is implemented with vulkan. This page is not important to read for anyone looking forward to using daxa, but meant for someone who is interested in the vulkan details.**
 
 Daxa uses bindless for all shader resources. Bindless here means that the user of the API does not need to explicitly "bind" a resource like a buffer or an image before it is usable in a shader. Instead, any shader-accessible resource is always available via the id of the resource. So one could even store the ids in a buffer, then read the buffer and use the ids to access the resources in another shader.
 
