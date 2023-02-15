@@ -129,6 +129,8 @@ void main()
 }
 ```
 
+Much better! We now have syntax that reads as nice or even better then non-bindless glsl! With this, we can use bindless ressources in shaders without sacrificing any readability.
+
 This syntax is heavily influenced by the GLSL extension by nvidia called GL_NV_bindless_texture, which allows very similar bindless syntax in shaders.
 
 The host code equivalent of these strongly typed image handles is a `daxa::types::ImageId` or `daxa::types::ImageViewId`.
