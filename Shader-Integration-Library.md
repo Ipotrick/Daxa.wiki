@@ -189,7 +189,7 @@ Luckily GLSL provides an extension (GL_EXT_buffer_reference), which allows the u
 * https://community.arm.com/arm-community-blogs/b/graphics-gaming-and-vr-blog/posts/vulkan-buffer-device-address
 
 With this extension, I was able to implement typed, pointer-like Buffer handles for Daxa.
-Daxa has so called "BufferPtr"s. A BufferPtr points to a struct defined by the user. Buffer pointers allow for pointer arithmetic. 
+Daxa has so called "BufferPtr"s. A BufferPtr points to a struct defined by the user. BufferPtr can also point to primitive type like u32. Buffer pointers allow for pointer arithmetic. 
 To dereference a buffer ptr the user can either access the value via `ptr.value.some_field` or `deref(ptr).some_field`.
 To enable the buffer ptr syntax for a struct the user must define the makro `DAXA_ENABLE_BUFFER_PTR(StructType)`.
 An example:
