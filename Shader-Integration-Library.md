@@ -133,7 +133,7 @@ Much better! We now have syntax that reads as nice or even better then non-bindl
 
 This syntax is heavily influenced by the GLSL extension by nvidia called GL_NV_bindless_texture, which allows very similar bindless syntax in shaders.
 
-An important caveat here is that daxa does NOT currently allow an image to be sampled via the glsl textureXXX functions when the image is in general layout. This is a temporary limitation that will be improved in the future.
+An important caveat here is that daxa does NOT currently allow an rwimage (image in general layout) to be sampled via the glsl textureXXX functions when the image is in general layout. This is a temporary limitation that will be improved in the future.
 
 The host code equivalent of these strongly typed image handles is a `daxa::types::ImageId` or `daxa::types::ImageViewId`.
 
