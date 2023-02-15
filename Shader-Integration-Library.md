@@ -157,7 +157,7 @@ layout(push_constant, scalar) uniform Push
 
 void main()
 {
-    int value = bufferTable[nonUniformEXT(daxa_id_to_index(buffer_id))].data;
+    int value = bufferTable[daxa_id_to_index(buffer_id)].data;
 }
 ```
 
