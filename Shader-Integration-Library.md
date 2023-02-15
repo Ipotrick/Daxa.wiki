@@ -133,7 +133,7 @@ Much better! We now have syntax that reads as nice or even better then non-bindl
 
 This syntax is heavily influenced by the GLSL extension by nvidia called GL_NV_bindless_texture, which allows very similar bindless syntax in shaders.
 
-The host code equivalent of these strongly typed image handles is a `daxa::types::ImageId` or `daxa::types::ImageViewId`. The typed image handles CAN BE USED IN SHARED FILES! If host code includes a shared header that uses typed handles, the typed handles are simply a makro that gets replaced by the correct c++ type at preprocessing time.
+The host code equivalent of these strongly typed image handles is a `daxa::types::ImageId` or `daxa::types::ImageViewId`.
 
 At the end of this page there is a list with all overloaded glsl functions and some additional ones for daxa images.
 
