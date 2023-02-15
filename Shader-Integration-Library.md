@@ -392,7 +392,24 @@ Daxa's glsl function overloads:
   * RWImage1DArray(f32|i32|u32)
   * RWImage2DArray(f32|i32|u32)
 
-If DAXA_ENABLE_IMAGE_OVERLOADS_ATOMIC is enabled, daxa also provides overloads for all atomic ops in INTEGER images.
+If DAXA_ENABLE_IMAGE_OVERLOADS_ATOMIC is enabled, daxa also provides the following overloads:
+* imageAtomicCompSwap(rwimage, index (, sampleIndex), compare, data)
+* imageAtomicExchange(rwimage, index (, sampleIndex), compare, data)
+* imageAtomicAdd(rwimage, index (, sampleIndex), compare, data)
+* imageAtomicAnd(rwimage, index (, sampleIndex), compare, data)
+* imageAtomicOr(rwimage, index (, sampleIndex), compare, data)
+* imageAtomicXor(rwimage, index (, sampleIndex), compare, data)
+* imageAtomicMin(rwimage, index (, sampleIndex), compare, data)
+* imageAtomicMax(rwimage, index (, sampleIndex), compare, data)
+
+  for the image types:
+  * RWImage1D(i32,u32)
+  * RWImage2D(i32,u32)
+  * RWImage3D(i32,u32)
+  * RWImageCube(i32,u32)
+  * RWImageCubeArray(i32,u32)
+  * RWImage1DArray(i32,u32)
+  * RWImage2DArray(i32,u32)
 
 If DAXA_ENABLE_IMAGE_OVERLOADS_MULTISAMPLE is enabled, daxa provides the basic rwimage functions listed above for 2DMS 2DMsArray rwimages as well.
 
