@@ -25,8 +25,8 @@ void main()
     vec2 uv = ...;
     vec4 value = texture(
         sampler2D(
-            image2DTable[nonUniformEXT(texture_index)], 
-            samplerTable[nonUniformEXT(sampler_index)]
+            image2DTable[texture_index], 
+            samplerTable[sampler_index]
         ), 
         uv
     );
