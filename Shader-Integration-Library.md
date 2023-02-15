@@ -129,7 +129,7 @@ void main()
 }
 ```
 
-Much better! We now have syntax that reads as nice or even better then non-bindless glsl! With this, we can use bindless ressources in shaders without sacrificing any readability.
+Much better! We now have syntax that reads as nice or even better then non-bindless glsl. With this, we can have all the benefits bindless handles provide without sacrificing any readability!
 
 This syntax is heavily influenced by the GLSL extension by nvidia called GL_NV_bindless_texture, which allows very similar bindless syntax in shaders.
 
