@@ -329,15 +329,69 @@ Daxa defines certain makros depending on the context the source code is compiled
 * make sure to always dereference the ptrs to access the fields of the pointed too value.
 
 # Daxa Image handle glsl function overloads
-Shadow sampling functions do not map directly to glsl functions.
-* textureShadow(image, sampler_id, uv, compare) for 
-  * 2D
-  * Cube
-  * 2dArray
-  * CubeArray
-* textureGradShadow(image, sampler_id, uv, compare, ddx, ddy) for 
-  * 2D
-  * Cube
-  * 2dArray
-* textureLodShadow(image, sampler_id, uv, compare, lod) for
-  * 2D
+Shadow sampling functions do not map directly to glsl functions. These are the shadow sampling functions, and for what types they are overloaded:
+* textureShadow(image, sampler_id, uv, compare) is overloaded for
+  * 2Df32
+  * Cubef32
+  * 2dArrayf32
+  * CubeArrayf32
+* textureGradShadow(image, sampler_id, uv, compare, ddx, ddy) is overloaded for
+  * 2Df32
+  * Cubef32
+  * 2dArrayf32
+* textureLodShadow(image, sampler_id, uv, compare, lod) is overloaded for
+  * 2Df32
+Daxa also also provides gather functions, these are also renamed a bit from glsl:
+* textureGatherX, textureGatherY, textureGatherZ, textureGatherW (image, sampler_id, uv) are overloaded for:
+  * Image2D(f32|i32|u32)
+  * ImageCube(f32|i32|u32)
+  * ImageCubeArray(f32|i32|u32)
+  * Image2DArray(f32|i32|u32)
+
+Daxa's glsl function overloads:
+* texture(image, sampler_id, uv) is overloaded for
+  * Image1D(f32|i32|u32)
+  * Image2D(f32|i32|u32)
+  * Image3D(f32|i32|u32)
+  * ImageCube(f32|i32|u32)
+  * ImageCubeArray(f32|i32|u32)
+  * Image1DArray(f32|i32|u32)
+  * Image2DArray(f32|i32|u32)
+* textureLod(image, sampler_id, uv, bias) is overloaded for
+  * Image1D(f32|i32|u32)
+  * Image2D(f32|i32|u32)
+  * Image3D(f32|i32|u32)
+  * ImageCube(f32|i32|u32)
+  * ImageCubeArray(f32|i32|u32)
+  * Image1DArray(f32|i32|u32)
+  * Image2DArray(f32|i32|u32)
+* textureGrad(image, sampler_id, uv, dx, dy) is overloaded for
+  * Image1D(f32|i32|u32)
+  * Image2D(f32|i32|u32)
+  * Image3D(f32|i32|u32)
+  * ImageCube(f32|i32|u32)
+  * ImageCubeArray(f32|i32|u32)
+  * Image1DArray(f32|i32|u32)
+  * Image2DArray(f32|i32|u32)
+* textureSize(image) is overloaded for
+  * Image1D(f32|i32|u32)
+  * Image2D(f32|i32|u32)
+  * Image3D(f32|i32|u32)
+  * ImageCube(f32|i32|u32)
+  * ImageCubeArray(f32|i32|u32)
+  * Image1DArray(f32|i32|u32)
+  * Image2DArray(f32|i32|u32)
+* textureQueryLevels(image) is overloaded for
+  * Image1D(f32|i32|u32)
+  * Image2D(f32|i32|u32)
+  * Image3D(f32|i32|u32)
+  * ImageCube(f32|i32|u32)
+  * ImageCubeArray(f32|i32|u32)
+  * Image1DArray(f32|i32|u32)
+  * Image2DArray(f32|i32|u32)
+* texelFetch(image, index, sample_or_lod) is overloaded for
+  * Image1D(f32|i32|u32)
+  * Image2D(f32|i32|u32)
+  * Image3D(f32|i32|u32)
+  * Image1DArray(f32|i32|u32)
+  * Image2DArray(f32|i32|u32)
