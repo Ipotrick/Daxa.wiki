@@ -346,7 +346,7 @@ auto result = pipeline_manager.add_raster_pipeline({
   ...
 });
 
-if (result.is_error())
+if (result.is_err())
 {
   std::cout << result << std::endl;
   exit(-1);
