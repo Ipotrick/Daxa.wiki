@@ -307,7 +307,7 @@ daxa::RasterPipeline pipeline = device.create_raster_pipeline(daxa::RasterPipeli
   .debug_name = {...},
 }):
 ```
-The User mustprovide at least a vertex shader and a fragment shader info.
+The User must provide at least a vertex shader and a fragment shader info.
 The shader infos are simply spirv bytecode and the name of the entry point. 
 How the shader bytecode is generated is up to the user.
 
