@@ -296,7 +296,49 @@ int main()
 
 # Triangle
 
-TODO(triangle raster pipeline)
+To use the raster pipeline of the gpu daxa provides the raster-pipeline. Creating a raster pipeline looks like this:
+```
+daxa::RasterPipeline pipeline = device.create_raster_pipeline(daxa::RasterPipelineInfo{
+        .vertex_shader_info = {},
+        .fragment_shader_info = {},
+        .color_attachments = {},
+        .depth_test = {},
+        .raster = {},
+        .push_constant_size = {},
+        .debug_name = {},
+}):
+```
+A raster pipeline is a wrapped graphics pipeline in vulkan. Notably the raster pipeline needs a vertex shader and a fragment shader info.
+The shader infos are simply spirv bytecode and the name of the entry point. How the shader bytecode is generated is up to the user.
+
+Daxa provides a util to handle pipelines, the PipelineManager. This manager handles file loading, compilation and even extra featues like live hot reloading for the user. We will use this PipelineManager util.
+
+```
+std::shared_ptr<daxa::RasterPipeline> pipeline = pipeline_manager.add_raster_pipeline({
+  .vertex_shader_info = {.source = daxa::ShaderFile{"draw.glsl"}, .compile_options = {.defines = {daxa::ShaderDefine{"DRAW_VERT"}}}},
+  .fragment_shader_info = {.source = daxa::ShaderFile{"draw.glsl"}, .compile_options = {.defines = {daxa::ShaderDefine{"DRAW_FRAG"}}}},
+  .color_attachments = {{.format = swapchain.get_format()}},
+  .raster = {},
+  .push_constant_size = sizeof(DrawPush),
+  .debug_name = APPNAME_PREFIX("raster_pipeline"),
+}).value();
+```
+
+The pipeline manager returns a daxa::Result, as the compilation of shaders can fail. This result contains a an error message in this case. 
+
+```
+auto result = pipeline_manager.add_raster_pipeline({
+  ...
+});
+
+if (result.is_error())
+{
+  std::cout << result << std::endl;
+  exit(-1);
+}
+
+auto pipeline = result.value();
+```
 
 TODO(triangle shaders)
 
