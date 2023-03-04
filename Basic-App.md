@@ -295,7 +295,7 @@ int main()
 
 # Triangle
 
-To use the raster pipeline of the gpu daxa provides the raster-pipeline. Creating a raster pipeline looks like this:
+To use the geometry pipeline of the gpu, daxa provides the raster pipeline. The raster pipeline is a wrapper for a vulkan graphics pipeline.
 ```cpp
 daxa::RasterPipeline pipeline = device.create_raster_pipeline(daxa::RasterPipelineInfo{
   .vertex_shader_info = {...},
@@ -307,10 +307,13 @@ daxa::RasterPipeline pipeline = device.create_raster_pipeline(daxa::RasterPipeli
   .debug_name = {...},
 }):
 ```
-A raster pipeline is a wrapped graphics pipeline in vulkan. Notably the raster pipeline needs a vertex shader and a fragment shader info.
-The shader infos are simply spirv bytecode and the name of the entry point. How the shader bytecode is generated is up to the user.
+The User mustprovide at least a vertex shader and a fragment shader info.
+The shader infos are simply spirv bytecode and the name of the entry point. 
+How the shader bytecode is generated is up to the user.
 
-Daxa provides a util to handle pipelines, the PipelineManager. This manager handles file loading, compilation and even extra featues like live hot reloading for the user. We will use this PipelineManager util.
+Daxa provides a util to handle pipelines, the PipelineManager. 
+This manager handles file loading, compilation and even extra featues like live hot reloading for the user. 
+We will use this PipelineManager util.
 
 ```cpp
 auto pipeline_manager = daxa::PipelineManager({
