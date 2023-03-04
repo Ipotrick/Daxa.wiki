@@ -297,7 +297,7 @@ int main()
 # Triangle
 
 To use the raster pipeline of the gpu daxa provides the raster-pipeline. Creating a raster pipeline looks like this:
-```
+```cpp
 daxa::RasterPipeline pipeline = device.create_raster_pipeline(daxa::RasterPipelineInfo{
         .vertex_shader_info = {},
         .fragment_shader_info = {},
@@ -313,7 +313,7 @@ The shader infos are simply spirv bytecode and the name of the entry point. How 
 
 Daxa provides a util to handle pipelines, the PipelineManager. This manager handles file loading, compilation and even extra featues like live hot reloading for the user. We will use this PipelineManager util.
 
-```
+```cpp
 std::shared_ptr<daxa::RasterPipeline> pipeline = pipeline_manager.add_raster_pipeline({
   .vertex_shader_info = {.source = daxa::ShaderFile{"draw.glsl"}, .compile_options = {.defines = {daxa::ShaderDefine{"DRAW_VERT"}}}},
   .fragment_shader_info = {.source = daxa::ShaderFile{"draw.glsl"}, .compile_options = {.defines = {daxa::ShaderDefine{"DRAW_FRAG"}}}},
@@ -326,7 +326,7 @@ std::shared_ptr<daxa::RasterPipeline> pipeline = pipeline_manager.add_raster_pip
 
 The pipeline manager returns a daxa::Result, as the compilation of shaders can fail. This result contains a an error message in this case. 
 
-```
+```cpp
 auto result = pipeline_manager.add_raster_pipeline({
   ...
 });
