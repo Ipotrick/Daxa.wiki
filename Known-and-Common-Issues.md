@@ -1,8 +1,9 @@
 
-With shaders:
+## Shaders
 
-* Make sure you define DAXA_ENABLE_BUFFER_PTR on all structs you use in buffer pointers.
-* make sure to always dereference the ptrs to access the fields of the pointed too value.
+Make sure you define DAXA_ENABLE_BUFFER_PTR on all structs you use in buffer pointers.
+
+make sure to always dereference the ptrs to access the fields of the pointed too value.
 
 When using buffer pointers, if you pass the wrong type to a function, it will perform an implicit cast
 ```glsl
