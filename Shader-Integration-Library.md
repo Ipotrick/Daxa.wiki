@@ -326,7 +326,7 @@ Daxa defines certain makros depending on the context the source code is compiled
 * `DAXA_SHADERLANG` defined as either `DAXA_SHADERLANG_GLSL` or `DAXA_SHADERLANG_HLSL` if `DAXA_SHADER` is defined
 
 # Common Errors
-see (our page on common issues)[https://github.com/Ipotrick/Daxa/wiki/Known-and-Common-Issues#shaders]
+see [our page on common issues](https://github.com/Ipotrick/Daxa/wiki/Known-and-Common-Issues#shaders)
 
 # Daxa Image handle glsl function overloads
 Shadow sampling functions do not map directly to glsl functions. These are the shadow sampling functions, and for what types they are overloaded:
