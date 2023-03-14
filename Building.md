@@ -128,12 +128,7 @@ cmake --build --preset=gcc-x86_64-linux-gnu-debug
 ```
 
 ### Common issues
-
-#### Crashes
-If you get a crash that has something to do with some VMA function not being loaded, the most likely culprit is your driver being out of date. We are using some pretty new features of Vulkan.
-
-#### Cmake build errors
-Make sure your vcpkg installation is up to date if you allready had vcpkg installed before.
+see [our page on common issues](https://github.com/Ipotrick/Daxa/wiki/Known-and-Common-Issues#building)
 
 ### How I recommend building and running
 
