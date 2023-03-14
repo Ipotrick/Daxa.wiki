@@ -1,3 +1,10 @@
+## Building
+
+#### Crashes
+If you get a crash that has something to do with some VMA function not being loaded, the most likely culprit is your driver is out of date. We are using some pretty new features of Vulkan.
+
+#### Cmake build errors
+Make sure your vcpkg installation is up to date if you already had vcpkg installed before.
 
 ## Shaders
 
