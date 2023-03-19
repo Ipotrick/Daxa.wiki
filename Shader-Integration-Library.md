@@ -260,6 +260,8 @@ void main()
 }
 ```
 
+Daxa also predefines buffer pointer types for its primitive types like daxa_u32 or daxa_ImageId.
+
 # Code Sharing Between GLSL, HLSL and C++
 
 Daxa provides headers for code sharing and the shader integration. In files that are shared one must include 
