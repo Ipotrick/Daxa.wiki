@@ -1,6 +1,6 @@
 ### Pages:
 
-[Building Page](https://github.com/Ipotrick/Daxa/wiki/Building)
+[Building](https://github.com/Ipotrick/Daxa/wiki/Building)
 
 [Tutorial](https://github.com/Ipotrick/Daxa/wiki/Tutorial)
 
