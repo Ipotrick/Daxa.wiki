@@ -10,7 +10,7 @@ NOTE: Currently only the GLSL shader integration is maintained!
 The way Daxa does bindless is quite cumbersome with "normal" non-sugared GLSL syntax. To access a GLSL `texture2D` for example the user would need to do all this:
 
 ```glsl
-#include <daxa/daxa.glsl>
+#include <daxa/daxa.inl>
 layout(set = 0, binding = DAXA_SAMPLED_IMAGE_BINDING) uniform texture2D image2DTable[];
 layout(set = 0, binding = DAXA_SAMPLER_BINDING) uniform sampler samplerTable[];
 
@@ -66,7 +66,7 @@ daxa_u32 daxa_id_to_index(daxa_SamplerId id);
 
 Now an example with the functions and ids described above:
 ```glsl
-#include <daxa/daxa.glsl>
+#include <daxa/daxa.inl>
 
 layout(push_constant, scalar) uniform Push
 {
@@ -115,7 +115,7 @@ DAXA_ENABLE_IMAGE_OVERLOADS_MULTISAMPLE 1
 Now an example with the typed image handles:
 
 ```glsl
-#include <daxa/daxa.glsl>
+#include <daxa/daxa.inl>
 layout(push_constant, scalar) uniform Push
 {
     daxa_Image2Df32 image;
@@ -144,7 +144,7 @@ At the end of this page there is a list with all overloaded glsl functions and s
 Buffers face an even greater problem with bindless at first glance. Daxa can not define things in advance for buffers, as they are user defined and not a finite set like images. So the user must do all the accessing themselves. An example:
 
 ```glsl
-#include <daxa/daxa.glsl>
+#include <daxa/daxa.inl>
 
 layout(set = 0, binding = DAXA_STORAGE_BUFFER_BINDING, scalar) readonly buffer BufferName
 {
@@ -166,7 +166,7 @@ void main()
 This is error prone due to no type safety and ugly due to having to index the table every time the buffer is used. Here is an example of the syntax with normal bindfull glsl to show the difference:
 
 ```glsl
-#include <daxa/daxa.glsl>
+#include <daxa/daxa.inl>
 
 layout(set = ..., binding = ..., scalar) readonly buffer BufferName
 {
@@ -198,7 +198,7 @@ An example:
 
 These handles can be casted to and from 64 bit addresses, one can even do pointer arithmetic on the integers:
 ```glsl
-#include <daxa/daxa.glsl>
+#include <daxa/daxa.inl>
 struct SomeData
 {
     int data;
@@ -239,7 +239,7 @@ daxa_u64 daxa_id_to_address(BufferId)
 
 Example usage:
 ```glsl
-#include <daxa/daxa.glsl>
+#include <daxa/daxa.inl>
 
 struct SomeData
 {
