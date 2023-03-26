@@ -303,8 +303,6 @@ struct MyStruct
 
 These shared structs can be used for push constants for example.
 
-# daxa.glsl
-
 ### Layouts And Bindings
 
 The user must never declare a resource or a resource table like it would otherwise be usual with GLSL. Daxa declares all necessary GLSL constructs in daxa.glsl and convenient functions and macros to easily access any shader resource via id (or buffer device address/ buffer reference).
