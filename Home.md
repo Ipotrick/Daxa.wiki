@@ -1,6 +1,6 @@
 # Welcome to the Daxa wiki!
 
-Check out the [Building Page](https://github.com/Ipotrick/Daxa/wiki/Building) for a rundown of how to install all the dependencies necessary to build Daxa, as well as building and running Daxa and its samples!
+Check out the [Building](https://github.com/Ipotrick/Daxa/wiki/Building) for a rundown of how to install all the dependencies necessary to build Daxa, as well as building and running Daxa and its samples!
 
 For anyone intrested in using daxa there is a tutorial page showcasing the creation of a basic app with a step by step explanation: [Tutorial](https://github.com/Ipotrick/Daxa/wiki/Tutorial).
 
