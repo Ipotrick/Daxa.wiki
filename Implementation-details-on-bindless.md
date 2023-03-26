@@ -98,15 +98,15 @@ So for example:
 layout(set = 0, binding = 0) uniform texture2D tex;
 layout(set = 0, binding = 0) uniform textureCube cubeTex;
 ```
-This is valid glsl. One can think of these definitions as an alias for the same descriptor binding. Accessing an alias at a particular is only valid, if and only if the descriptor type at that index of the binding correspondes to the glsl type of the alias. For example if in the binding array there is a image view descriptor of type 2D sampled, then the user must only use the texture2D uniform to access that index!
+This is valid glsl. One can think of these definitions as an alias for the same descriptor binding. Accessing an alias at a particular is only valid, if and only if the descriptor type at that index of the binding corresponds to the glsl type of the alias. For example if in the binding array there is a image view descriptor of type 2D sampled, then the user must only use the texture2D uniform to access that index!
 
-This means that we can use one single descriptor array for all textures. Dor example, as we can make an alias for all GLSL texture types for the sampled image descriptor array. Daxa predefines the most commonly used glsl image and texture type aliases, so the user must not concern themselfes with that.
+This means that we can use one single descriptor array for all textures. Dor example, as we can make an alias for all GLSL texture types for the sampled image descriptor array. Daxa pre-defines the most commonly used glsl image and texture type aliases, so the user must not concern themselves with that.
 
 Samplers are even simpler in Vulkan GLSL, as there is only one sampler type which is also just called `sampler` and need no aliasing. 
 
-Buffers in daxa are only accessable via "Buffer pointers". Vulkan provides a feature called "buffer device address", wich allows the host to get a device side memory address of a buffer. Glsl has a corresponding extension to use them in shaders direcly to access the buffers. This is really convenient for many reasons: Its bindless, it allowes for pointer arithmetic in shaders, passing buffer pointers to functions for better abstraction, having different pointers to the same buffer with offsets to more easily manage memory without creating VkBuffer objects. It is also really convenient for implementing gpu side memory allocators.
+Buffers in daxa are only accessible via "Buffer pointers". Vulkan provides a feature called "buffer device address", which allows the host to get a device side memory address of a buffer. Glsl has a corresponding extension to use them in shaders directly to access the buffers. This is really convenient for many reasons: Its bindless, it allows for pointer arithmetic in shaders, passing buffer pointers to functions for better abstraction, having different pointers to the same buffer with offsets to more easily manage memory without creating VkBuffer objects. It is also really convenient for implementing gpu side memory allocators.
 
-Daxa gets the device address of every buffer on creation and lets the user get it at any time. There is also a buffer containing all buffer device addresses for all buffers bound, wich can be used to get the address of a buffer from the id inside shaders too.
+Daxa gets the device address of every buffer on creation and lets the user get it at any time. There is also a buffer containing all buffer device addresses for all buffers bound, which can be used to get the address of a buffer from the id inside shaders too.
 
 The shader side integration for accessing the buffers is done with the macro DAXA_ENABLE_BUFFER_PTR(StructName). This macro defines glsl buffer references and accessor functions for the struct. After defining this macro for a struct type, the user can use the buffer ptr like it is described in the shader integration wiki page.
 

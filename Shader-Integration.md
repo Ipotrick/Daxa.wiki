@@ -163,7 +163,7 @@ void main()
 }
 ```
 
-This is error prone due to no type safety and ugly due to having to index the table every time the buffer is used. Here is an example of the syntax with normal bindfull glsl to show the difference:
+This is error prone due to no type safety and ugly due to having to index the table every time the buffer is used. Here is an example of the syntax with normal binding glsl to show the difference:
 
 ```glsl
 #include <daxa/daxa.inl>
@@ -180,7 +180,7 @@ void main()
 }
 ```
 
-As one can see, the non suggared bindless way looks way more cluttered.
+As one can see, the non sugared bindless way looks way more cluttered.
 
 ### Typed Bindless Buffer Handles
 
@@ -193,7 +193,7 @@ Luckily GLSL provides an extension (GL_EXT_buffer_reference), which allows the u
 With this extension, I was able to implement typed, pointer-like Buffer handles for Daxa.
 Daxa has so called "BufferPtr"s. A BufferPtr points to a struct defined by the user. BufferPtr can also point to primitive type like u32. Buffer pointers allow for pointer arithmetic. 
 To dereference a buffer ptr the user can either access the value via `ptr.value.some_field` or `deref(ptr).some_field`.
-To enable the buffer ptr syntax for a struct the user must define the makro `DAXA_ENABLE_BUFFER_PTR(StructType)`.
+To enable the buffer ptr syntax for a struct the user must define the macro `DAXA_ENABLE_BUFFER_PTR(StructType)`.
 An example:
 
 These handles can be casted to and from 64 bit addresses, one can even do pointer arithmetic on the integers:
@@ -292,7 +292,7 @@ Daxa also provides counterparts for all the strongly typed handles and resource 
 | daxa_ImageViewId         | daxa::types::Image(View)?Id      |
 | daxa_SamplerId           | daxa::types::SamplerId           |
 
-One can declare structs like normal in shared files:
+One can declare `struct`s like normal in shared files:
 
 ```
 struct MyStruct
@@ -301,7 +301,7 @@ struct MyStruct
 };
 ```
 
-These shared structs can be used for push constants for example.
+These shared `struct`s can be used for push constants for example.
 
 ### Layouts And Bindings
 
@@ -321,12 +321,12 @@ It is highly recommended to use these macros if one decides to do their own bind
 
 ## Practical defines
 
-Daxa defines certain makros depending on the context the source code is compiled in:
+Daxa defines certain macros depending on the context the source code is compiled in:
 * `DAXA_SHADER` defined when the source is compiled as a shader
 * `DAXA_SHADERLANG` defined as either `DAXA_SHADERLANG_GLSL` or `DAXA_SHADERLANG_HLSL` if `DAXA_SHADER` is defined
 
 ## Common Errors
-see [our page on common issues](https://github.com/Ipotrick/Daxa/wiki/Known-and-Common-Issues#shaders)
+see [our page on common issues](https://github.com/Ipotrick/Daxa/wiki/Platform-support-and-potential-Problems#shaders)
 
 ## Daxa Image handle glsl function overloads
 Shadow sampling functions do not map directly to glsl functions. These are the shadow sampling functions, and for what types they are overloaded:

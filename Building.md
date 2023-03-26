@@ -128,7 +128,7 @@ cmake --build --preset=gcc-x86_64-linux-gnu-debug
 ```
 
 ### Common issues
-see [our page on common issues](https://github.com/Ipotrick/Daxa/wiki/Known-and-Common-Issues#building)
+see [our page on common issues](https://github.com/Ipotrick/Daxa/wiki/Platform-support-and-potential-Problems#building)
 
 ### How I recommend building and running
 
@@ -136,7 +136,7 @@ I recommend using VSCode with the official Microsoft C++ extension pack
 
 Daxa comes with a launch script for launching samples with the VSCode debugger. First you need to select a build configuration. There should be the option of debug/release. To just build it without launching, you can press F7. This will make vcpkg pull in all the dependencies (build them if not already installed), build daxa itself, and will build all the samples. To run a sample, you select which one from the bottom, and press F5. If the code hasn’t already been built, this will also trigger a build step identical to pressing F7.
 
-## Custom Validation (Only really applicable to Daxa devs):
+## Custom Validation (Only really applicable to Daxa developers):
 
 ```git clone https://github.com/GabeRundlett/Vulkan-ValidationLayers```
 You must build this repo (Debug is fine, you get symbols)

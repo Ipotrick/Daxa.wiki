@@ -4,6 +4,8 @@ The daxa repo provides several samples that show daxa use and also serve as test
 
 # 1. Setup
 
+![image](images/pink-screen.png)
+
 In the fist part of this tutorial you will see how to setup daxa. 
 
 This part will introduce the most basic parts of the api up to the point of having a loop and clearing the window to a certain color.  
@@ -90,7 +92,7 @@ Now with the swapchain, the user can request a swapchain image to render to:
 daxa::ImageId swapchain_image = swapchain.acquire_next_image();
 ```
 
-If all swapchain images are used in queued submissions to the GPU, the present call will block. `daxa::Swapchain::acquire_next_image()` will always immediately return The Swapchain will also controll frames in flight. It controls the aquire, present and frames in flight semapghores. Each of those can be querried with a function from the swapchain.
+If all swapchain images are used in queued submissions to the GPU, the present call will block. `daxa::Swapchain::acquire_next_image()` will always immediately return The Swapchain will also control frames in flight. It controls the acquire, present and frames in flight semaphores. Each of those can be queried with a function from the swapchain.
 
 ## Creating a daxa::CommandList
 
@@ -201,6 +203,9 @@ Note that the acquire and present semaphores can change every frame, so do NOT s
 To see a full implementation go ahead to the daxa samples and look into the 4_hello_daxa folder. For every chapter in this tutorial there is a fully working encapsulated program with all the necessary code. This code is also fully commented out, so it can be used as an alternative to this tutorial entirely if preferred.
 
 # 2. Triangle
+
+![image](images/triangle.png)
+
 In the next step we will render a triangle and add a camera controller.
 
 We will also introduce a few utils: the PipelineManager and the TaskList.
@@ -267,7 +272,6 @@ auto result = pipeline_manager.add_raster_pipeline({
 The pipeline manager returns a `daxa::Result`, as the compilation of shaders can fail. The result contains an error message in that case. 
 
 ```cpp
-
 auto result = pipeline_manager.add_raster_pipeline({
     // ...
 });

@@ -3,7 +3,7 @@
 * supports windows 10 and up
 * supports most major linux versions (x11 and wayland)
 * supports nvidia gpus from pascal up
-* supports all amd gpus from rdna1 up
+* supports all amd gpus from RDNA-1 up
 
 ## List of bugs that can be encountered with daxa:
 ## NVIDIA DRIVER BUG: WINDOWS10 + BAR MEMORY + BDA + BDA CAPTURE DEBUG PLAYBACK + PASCAL AND LOWER ARCHITECTURES
@@ -29,9 +29,9 @@ Make sure your vcpkg installation is up to date if you already had vcpkg install
 
 ## Shaders
 
-Make sure you define DAXA_ENABLE_BUFFER_PTR on all structs you use in buffer pointers.
+Make sure you define DAXA_ENABLE_BUFFER_PTR on all `struct`s you use in buffer pointers.
 
-make sure to always dereference the ptrs to access the fields of the pointed too value.
+make sure to always dereference the pointers to access the fields of the pointed too value.
 
 When using buffer pointers, if you pass the wrong type to a function, it will perform an implicit cast
 ```glsl
