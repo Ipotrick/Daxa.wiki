@@ -5,7 +5,7 @@ NOTE: Currently only the GLSL shader integration is maintained!
 
 # Bindless integration (GLSL)
 
-## Motivation
+## Motivation and api
 
 The way Daxa does bindless is quite cumbersome with "normal" non-sugared GLSL syntax. To access a GLSL `texture2D` for example the user would need to do all this:
 
