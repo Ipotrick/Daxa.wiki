@@ -48,12 +48,12 @@ Declaring the tables in this example might seem ok to do, but it can get unreada
 
 ## Bindless resource access (Images and samplers)
 
-Daxa has mirrored types for the host side ids for buffers, images and samplers to access resources in a bindless fashion. They are called `daxa_BufferId`, `daxa_ImageId` and `daxa_SamplerId` in shared files. The user can upload these ids via a push constant or buffer and then access them in the shader to get the GLSL side equivalent. 
+Daxa has mirrored types for the host side ids for buffers, images and samplers to access resources in a bindless fashion. They are called `daxa_BufferId`, `daxa_ImageViewId` and `daxa_SamplerId` in shared files. The user can upload these ids via a push constant or buffer and then access them in the shader to get the GLSL side equivalent. 
 
 Daxa provides the following functions for accessing:
 ```glsl
-GLSL_IMAGE_TYPE       daxa_get_image(  GLSL_IMAGE_TYPE,       daxa_ImageId)
-GLSL_TEXTURE_TYPE     daxa_get_texture(GLSL_TEXTURE_TYPE,     daxa_ImageId)
+GLSL_IMAGE_TYPE       daxa_get_image(  GLSL_IMAGE_TYPE,       daxa_ImageViewId)
+GLSL_TEXTURE_TYPE     daxa_get_texture(GLSL_TEXTURE_TYPE,     daxa_ImageViewId)
 sampler               daxa_get_sampler(                       daxa_SamplerId)
 ```
 
@@ -70,7 +70,7 @@ Now an example with the functions and ids described above:
 
 layout(push_constant, scalar) uniform Push
 {
-    daxa_ImageId image_id;
+    daxa_ImageViewId image_id;
     daxa_SamplerId sampler_id;
 };
 
@@ -260,7 +260,7 @@ void main()
 }
 ```
 
-Daxa also predefines buffer pointer types for its primitive types like daxa_u32 or daxa_ImageId.
+Daxa also predefines buffer pointer types for its primitive types like daxa_u32 or daxa_ImageViewId.
 
 # Code Sharing Between GLSL, HLSL and C++
 
@@ -289,7 +289,7 @@ Daxa also provides counterparts for all the strongly typed handles and resource 
 | daxa_RWImage(DIM,SCALAR) | daxa::types::Image(View)?Id      |
 | daxa_Image(DIM,SCALAR)   | daxa::types::Image(View)?Id      |
 | daxa_BufferId            | daxa::types::BufferId            |
-| daxa_ImageId             | daxa::types::Image(View)?Id      |
+| daxa_ImageViewId         | daxa::types::Image(View)?Id      |
 | daxa_SamplerId           | daxa::types::SamplerId           |
 
 One can declare structs like normal in shared files:
