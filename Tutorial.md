@@ -1,4 +1,4 @@
-This page will explain how to create a basic app in daxa that can load a model and display it with a camera controller.
+This page will explain how to create a basic app in daxa.
 
 The daxa repo provides several samples that show daxa use and also serve as tests. This wiki page is meant as a tutorial to those who are already familiar with apis like vulkan or dx12 and want to see how to write an app with daxa. This tutorial will go into specific detail on daxa's special features and design decisions.
 
@@ -206,7 +206,7 @@ To see a full implementation go ahead to the daxa samples and look into the 4_he
 
 ![image](images/triangle.png)
 
-In the next step we will render a triangle and add a camera controller.
+In the next step we will render a triangle.
 
 We will also introduce a few utils: the PipelineManager and the TaskList.
 
