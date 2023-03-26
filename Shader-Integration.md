@@ -1,11 +1,11 @@
 Part of Daxa is making shader development easier.
-This includes support for code sharing between GLSL/HLSL and C++, but also integration with the rest of Daxa.
+This includes support for code sharing between GLSL and C++, but also integration with the rest of Daxa.
 
 NOTE: Currently only the GLSL shader integration is maintained!
 
 # Bindless integration (GLSL)
 
-# Motivation
+## Motivation
 
 The way Daxa does bindless is quite cumbersome with "normal" non-sugared GLSL syntax. To access a GLSL `texture2D` for example the user would need to do all this:
 
@@ -46,7 +46,7 @@ void main()
 
 Declaring the tables in this example might seem ok to do, but it can get unreadable and error prone. It is also unnecessary to declare the tables for every used type as all tables could get predefined. Another problem here is that we do not have any type safety, we just index with any uint into the table. One could accidentally give any old index into the tables and potentially read some random garbage from a table entry that has no value!
 
-## Bindless resource access (Images and samplers)
+### Bindless resource access (Images and samplers)
 
 Daxa has mirrored types for the host side ids for buffers, images and samplers to access resources in a bindless fashion. They are called `daxa_BufferId`, `daxa_ImageViewId` and `daxa_SamplerId` in shared files. The user can upload these ids via a push constant or buffer and then access them in the shader to get the GLSL side equivalent. 
 
@@ -89,7 +89,7 @@ void main()
 
 This is already a bit nicer, but still has some problems. First one is that the user needs to construct a samplerXY object every time they want to access a texture. They also need to name the exact GLSL type every time the image is sampled. 
 
-## Typed bindless image handles
+### Typed bindless image handles
 
 To improve on the syntax, Daxa provides typed image handles. They follow this naming scheme:
 ```
@@ -139,7 +139,7 @@ The host code equivalent of these strongly typed image handles is a `daxa::types
 
 At the end of this page there is a list with all overloaded glsl functions and some additional ones for daxa images.
 
-## Bindless Buffers
+### Bindless Buffers
 
 Buffers face an even greater problem with bindless at first glance. Daxa can not define things in advance for buffers, as they are user defined and not a finite set like images. So the user must do all the accessing themselves. An example:
 
@@ -182,7 +182,7 @@ void main()
 
 As one can see, the non suggared bindless way looks way more cluttered.
 
-## Typed Bindless Buffer Handles
+### Typed Bindless Buffer Handles
 
 Now untyped buffer access faces the same problems as untyped image access. It is less readable and more error prone.
 
@@ -262,7 +262,7 @@ void main()
 
 Daxa also predefines buffer pointer types for its primitive types like daxa_u32 or daxa_ImageViewId.
 
-# Code Sharing Between GLSL, HLSL and C++
+## Code Sharing Between GLSL and C++
 
 Daxa provides headers for code sharing and the shader integration. In files that are shared one must include 
 `<daxa/daxa.inl>`. The header with that can then be included in GLSL/HLSL and C++.
@@ -305,7 +305,7 @@ These shared structs can be used for push constants for example.
 
 # daxa.glsl
 
-## Layouts And Bindings
+### Layouts And Bindings
 
 The user must never declare a resource or a resource table like it would otherwise be usual with GLSL. Daxa declares all necessary GLSL constructs in daxa.glsl and convenient functions and macros to easily access any shader resource via id (or buffer device address/ buffer reference).
 The user can however still declare their own table aliases for the descriptor set.
@@ -321,16 +321,16 @@ It is highly recommended to use these macros if one decides to do their own bind
 * `#define DAXA_SAMPLED_IMAGE_LAYOUT layout(binding = DAXA_SAMPLED_IMAGE_BINDING, set = 0)`
 * `#define DAXA_SAMPLER_LAYOUT layout(binding = DAXA_SAMPLER_BINDING, set = 0)`
 
-# Practical defines
+## Practical defines
 
 Daxa defines certain makros depending on the context the source code is compiled in:
 * `DAXA_SHADER` defined when the source is compiled as a shader
 * `DAXA_SHADERLANG` defined as either `DAXA_SHADERLANG_GLSL` or `DAXA_SHADERLANG_HLSL` if `DAXA_SHADER` is defined
 
-# Common Errors
+## Common Errors
 see [our page on common issues](https://github.com/Ipotrick/Daxa/wiki/Known-and-Common-Issues#shaders)
 
-# Daxa Image handle glsl function overloads
+## Daxa Image handle glsl function overloads
 Shadow sampling functions do not map directly to glsl functions. These are the shadow sampling functions, and for what types they are overloaded:
 * textureShadow(image, sampler_id, uv, compare) is overloaded for
   * 2Df32
