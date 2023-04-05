@@ -20,16 +20,23 @@ This callback takes one parameter, the TaskRuntimeInterface. This interface prov
 
 ```cpp
 struct TaskRuntimeInterface
-    {
-        auto get_device() const -> Device &;
-        auto get_command_list() const -> CommandList;
-        auto get_used_task_buffers() const -> UsedTaskBuffers const &;
-        auto get_used_task_images() const -> UsedTaskImages const &;
-        auto get_buffers(TaskBufferId const & task_resource_id) const -> std::span<BufferId>;
-        auto get_images(TaskImageId const & task_resource_id) const -> std::span<ImageId>;
-        auto get_image_views(TaskImageId const & task_resource_id) const -> std::span<ImageViewId>;
-        ...
-    };
+{
+    auto get_device() const -> Device &;
+    auto get_command_list() const -> CommandList;
+    auto get_used_task_buffers() const -> UsedTaskBuffers const &;
+    auto get_used_task_images() const -> UsedTaskImages const &;
+    auto get_buffers(TaskBufferId const & task_resource_id) const -> std::span<BufferId>;
+    auto get_images(TaskImageId const & task_resource_id) const -> std::span<ImageId>;
+    auto get_image_views(TaskImageId const & task_resource_id) const -> std::span<ImageViewId>;
+
+    void add_runtime_buffer(TaskBufferId tid, BufferId id);
+    void add_runtime_image(TaskImageId tid, ImageId id);
+    void remove_runtime_buffer(TaskBufferId tid, BufferId id);
+    void remove_runtime_image(TaskImageId tid, ImageId id);
+    void clear_runtime_buffers(TaskBufferId tid);
+    void clear_runtime_images(TaskImageId tid);
+    ...
+};
 ```
 
 The `get_command_list()` function will provide the user with command lists. This function can either be called once, or multiple times. You must NEVER complete these lists yourself but simply record into them and let task list handle the rest. TaskList will automatically reuse the last used command list, so only getting one command list per task will increase task list use greatly.
