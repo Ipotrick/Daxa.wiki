@@ -183,10 +183,17 @@ Example:
 void record_task(TaskList & list, TaskImageId any_image)
 {
   list.add_task({
-    // The global struct ShaderIntegrationTaskListUses is auto generated when including the inl file containing the uses.
     .shader_uses = daxa::ShaderIntegrationTaskListUses,
+    // Each alias contains a name string, the alias. This alias is the name inside the inl file use. In our case this is simple "image_name".
+    // The aliased image is the image that is now represented by this new alias name.
+    // The mip level offset is added to the slice base mip level inside the declared use. Same for the base array layer.
     .image_aliases = {
-        daxa::TaskImageAliasInfo{.alias = "image_name", .aliased_image = any_image},
+        daxa::TaskImageAliasInfo{
+            .alias = "image_name", 
+            .aliased_image = any_image,
+            .base_mip_level_offset = 0,
+            .base_array_layer_offset = 0,
+        },
     },
     .task = [=](TaskRuntimeInterface tri)
     {
