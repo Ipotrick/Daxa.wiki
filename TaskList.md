@@ -184,9 +184,12 @@ void record_task(TaskList & list, TaskImageId any_image)
 {
   list.add_task({
     .shader_uses = daxa::ShaderIntegrationTaskListUses,
-    // Each alias contains a name string, the alias. This alias is the name inside the inl file use. In our case this is simple "image_name".
+    // Each alias contains a name string, the alias. 
+    // This alias is the name inside the inl file use. 
+    // In our case this is simple "image_name".
     // The aliased image is the image that is now represented by this new alias name.
-    // The mip level offset is added to the slice base mip level inside the declared use. Same for the base array layer.
+    // The mip level offset is added to the slice base mip level inside the declared use. 
+    // Same applies to the base array layer.
     .image_aliases = {
         daxa::TaskImageAliasInfo{
             .alias = "image_name", 
