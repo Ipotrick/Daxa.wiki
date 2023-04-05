@@ -179,6 +179,7 @@ This way you can still hardcode the slice and name in the shaders, but dynamical
 
 Example:
 
+```cpp
 void record_task(TaskList & list, TaskImageId any_image)
 {
   list.add_task({
