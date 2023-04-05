@@ -47,7 +47,7 @@ You can also get all uses for buffers and images in the callback. This can be us
 
 With the `get_buffers`, `get_images` and `get_image_views` functions you can get the runtime variants of the task list resources inside the callback. Here it is very important to remember that these can change between executions or even between tasks! It is NOT correct to copy capture ImageIds and BufferIds directly, you should always translate the TaskId to the real id with these functions!
 
-The function `get_image_views` is intresting as you never provide any image views to Tasklist. TaskList will simply create and cache image views on the fly for the user! These image views have the slice provided in the use and also the view type. The view type is optional. If it is omitted, the images default view type is assumed.
+The function `get_image_views` is intresting as you never provide any image views to Tasklist. TaskList will simply create and cache image views on the fly for the user! These image views have the slice provided in the use and also the view type. The view type is optional. If it is omitted, the images default view type is used.
 
 # Shader Integration
 
