@@ -112,12 +112,16 @@ DAXA_TASK_USES_END()
 ```
 
 The name given in `DAXA_TASK_USE_IMAGE` and `DAXA_TASK_USE_BUFFER` are simply the task resource names!
-This allows us to write the example above with much less code:
+Task list will analyse this use, then create set and bind a constant buffer at the given binding slot (in this case DAXA_CBUFFER_SLOT0) containing your runtime resources each execution.
 
+This is completely automatic, you do not need to use push constants to pass resource handles anymore!
+
+The example code would look like this with the shader integration.
 
 ```cpp
 ...
 
+// Notice that the code for this function has become much less.
 void record_task(TaskList & list)
 {
   list.add_task({
@@ -136,11 +140,11 @@ void record_task(TaskList & list)
 
 daxa::TaskList list = ...;
 TaskImageId timage = list.create_task_image({
-  .name = "image_name",
+  .name = "image_name", // This name will be used by task list to find this resource and bind it to the tasks shader.
 });
 list.add_runtime_image(timage, image); // image creation omitted
 TaskBufferId tbuffer = list.create_task_buffer({
-  .name = "buffer_name",
+  .name = "buffer_name", // This name will be used by task list to find this resource and bind it to the tasks shader.
 });
 list.add_runtime_buffer(tbuffer, buffer); // buffer creation omitted
 record_task(list);
