@@ -18,6 +18,8 @@ When adding a task, you need to specify all resource uses and a callback for the
 
 This callback takes one parameter, the TaskRuntimeInterface. This interface provides multiple features to interact with the task list at execution time.
 
+The functions `add_runtime_xx`, `remove_runtime_xx` and `clear_runtime_xx` are practically the same as the functions for normal task list. Please be very sure that you never invalidate the tracked state of any image by switching runtime ids! If you do not know what this means it is better to simply avoid these functions.
+
 ```cpp
 struct TaskRuntimeInterface
 {
