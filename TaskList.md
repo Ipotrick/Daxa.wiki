@@ -12,6 +12,34 @@ The task list can use the resource use information of each task to build a depen
 
 TaskList also provides a few other functionalities. It for example even reorderes tasks (while respecting any write read dependecies to task resources) for optimal gpu execution overlap and minimal pipeline barrier count.
 
+# TaskRuntimeInterface
+
+When adding a task, you need to specify all resource uses and a callback for the actual work that needs to be performed.
+
+This callback takes one parameter, the TaskRuntimeInterface. This interface provides multiple features to interact with the task list at execution time.
+
+```cpp
+struct TaskRuntimeInterface
+    {
+        auto get_device() const -> Device &;
+        auto get_command_list() const -> CommandList;
+        auto get_used_task_buffers() const -> UsedTaskBuffers const &;
+        auto get_used_task_images() const -> UsedTaskImages const &;
+        auto get_buffers(TaskBufferId const & task_resource_id) const -> std::span<BufferId>;
+        auto get_images(TaskImageId const & task_resource_id) const -> std::span<ImageId>;
+        auto get_image_views(TaskImageId const & task_resource_id) const -> std::span<ImageViewId>;
+        ...
+    };
+```
+
+The `get_command_list()` function will provide the user with command lists. This function can either be called once, or multiple times. You must NEVER complete these lists yourself but simply record into them and let task list handle the rest. TaskList will automatically reuse the last used command list, so only getting one command list per task will increase task list use greatly.
+
+You can also get all uses for buffers and images in the callback. This can be usefull as a form of indirect reflection if the list of the used resources is not directly availalbe for whatever reason.
+
+With the `get_buffers`, `get_images` and `get_image_views` functions you can get the runtime variants of the task list resources inside the callback. Here it is very important to remember that these can change between executions or even between tasks! It is NOT correct to copy capture ImageIds and BufferIds directly, you should always translate the TaskId to the real id with these functions!
+
+The function `get_image_views` is intresting as you never provide any image views to Tasklist. TaskList will simply create and cache image views on the fly for the user! These image views have the slice provided in the use and also the view type. The view type is optional. If it is omitted, the images default view type is assumed.
+
 # Shader Integration
 
 ## Motivation
