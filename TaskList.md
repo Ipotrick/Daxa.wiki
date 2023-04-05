@@ -177,6 +177,26 @@ Now we are hardcoding image slices and names! This reduces the possibilities of 
 
 This way you can still hardcode the slice and name in the shaders, but dynamically offset and alias the name in c++ to be able to reuse the tasks shader for multiple resources with differing base mips and array slices.
 
+Example:
+
+void record_task(TaskList & list, TaskImageId any_image)
+{
+  list.add_task({
+    // The global struct ShaderIntegrationTaskListUses is auto generated when including the inl file containing the uses.
+    .shader_uses = daxa::ShaderIntegrationTaskListUses,
+    .image_aliases = {
+        daxa::TaskImageAliasInfo{.alias = "image_name", .aliased_image = any_image},
+    },
+    .task = [=](TaskRuntimeInterface tri)
+    {
+      auto cmd = tri.get_command_list();
+      cmd.set_pipeline(compute_pipeline); // pipeline creation omitted
+      cmd.dispatch(1,1,1);
+    },
+  });
+}
+```
+
 ## Details
 
 The shader uses are put into a constant buffer, that has all fields globally accessable. This also means that each of these uses takes up one constant buffer slot.
