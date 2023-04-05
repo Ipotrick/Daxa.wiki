@@ -71,8 +71,8 @@ void record_task(TaskList & list, TaskBufferId tbuffer, TaskImageId timage)
     },
     .task = [=](TaskRuntimeInterface tri)
     {
-      ImageViewId image_view = tri.get_runtime_images(timage)[0].default_view();
-      BufferDeviceAddress = buffer_address = device.get_device_address(tri.get_runtime_buffers(tbuffer)[0]);
+      ImageViewId image_view = tri.get_image_views(timage)[0];
+      BufferDeviceAddress = buffer_address = device.get_device_address(tri.get_buffers(tbuffer)[0]);
       auto cmd = tri.get_command_list();
       cmd.set_pipeline(compute_pipeline); // pipeline creation omitted
       cmd.push_constant(PushConstant{
