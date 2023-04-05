@@ -212,7 +212,7 @@ We will also introduce a few utils: the PipelineManager and the TaskList.
 
 ## Pipelines
 
-Daxa currently provides wto types of pipelines, compute pipelines and raster pipelines. To render triangles with the graphics pipeline we need the raster pipeline.
+Daxa currently provides two types of pipelines, compute pipelines and raster pipelines. To render triangles with the graphics pipeline we need the raster pipeline.
 
 ```cpp
 daxa::RasterPipeline pipeline = device.create_raster_pipeline(daxa::RasterPipelineInfo{
