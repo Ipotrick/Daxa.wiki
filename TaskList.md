@@ -142,10 +142,10 @@ To reduce the redundancy, task list has shader integration. It allows the user t
 #include <daxa/utils/task_list.inl>
 ...
 
-DAXA_TASK_USES_BEGIN(ShaderIntegrationTaskListUses, DAXA_CBUFFER_SLOT0)
-DAXA_TASK_USE_IMAGE(image_name, daxa_Image2Df32, COMPUTE_SHADER_READ_WRITE, {})
-DAXA_TASK_USE_BUFFER(buffer_name, daxa_BufferPtr(daxa_u32), COMPUTE_SHADER_READ_ONLY)
-DAXA_TASK_USES_END()
+DAXA_INL_TASK_USES_BEGIN(ShaderIntegrationTaskListUses, DAXA_CBUFFER_SLOT0)
+DAXA_INL_TASK_USE_IMAGE(image_name, daxa_Image2Df32, COMPUTE_SHADER_READ_WRITE, {})
+DAXA_INL_TASK_USE_BUFFER(buffer_name, daxa_BufferPtr(daxa_u32), COMPUTE_SHADER_READ_ONLY)
+DAXA_INL_TASK_USES_END()
 ```
 
 The name given in `DAXA_TASK_USE_IMAGE` and `DAXA_TASK_USE_BUFFER` are simply the task resource names!
