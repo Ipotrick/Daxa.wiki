@@ -10,8 +10,8 @@ Each task contains a list of used resources and a callback to the operations the
 A core idea of task list and other rendergraphs is, that you record a high level description of a series of operations and execute these operations later. In task list, you record tasks, then complete and later execute it. The callbacks in each task are called during execution.
 
 This "two phase" design allows rendergraphs to optimize the operations not unlike how a compiler would optimize a program before execution. It also allows rendergraphs to automatically determine quite optimal synchronization, based on the declared resource uses in each task.
-In addition to all that task lists are reusable. You can for example record your main render loop tasks and let task list optimize the tasks only once and then reuse the optimized execution plan every frame. 
-All in all this allows for quite good low overhead synchronization generation.
+In addition, task lists are reusable. You can, for example record your main render loop as a task list and let task list optimize the tasks only once and then reuse the optimized execution plan every frame. 
+All in all, this allows for automatically optimized, low cpu cost synchronization generation.
 
 # TaskRuntimeInterface
 
