@@ -5,12 +5,13 @@ As vulkan and daxa require manual synchronization, using daxa and vulkan can bec
 A common way to abstract and improve synchronization with low level apis is the use of a rendergraph. Daxa provides a such rendergraph called TaskList.
 
 With TaskList you can create task resource handles and names for resources you have in your program. You can then list a series of tasks.
+Each task contains a list of used resources and a callback to the operations the task should perform.
 
-A task consists of a callback which can contain code that shall be executed at task list execution time. Importantly each task contains a list of used task resource handles.
+A core idea of task list and other rendergraphs is, that you record a high level description of a series of operations and execute these operations later. So in task list, you record tasks, then complete it and later execute the task list. The callbacks in each task are called on execution.
 
-The task list can use the resource use information of each task to build a dependency graph of resource access. It will then automatically determine correct synchronization and insert it when the list is executed.
-
-TaskList also provides a few other functionalities. It for example even reorderes tasks (while respecting any write read dependecies to task resources) for optimal gpu execution overlap and minimal pipeline barrier count.
+This "two phase" design allows rendergraphs to optimize the operations not unlike how a compiler would optimize a program before execution. It also allows rendergraphs to automatically determine quite optimal synchronization needs based on the declared resource uses in each operation.
+In addition to all that task lists are reusable. You can for example record your main render loop tasks and let task list optimize the tasks only once and then reuse the optimized execution plan every frame. 
+All in all this allows for quite good low overhead synchronization generation.
 
 # TaskRuntimeInterface
 
