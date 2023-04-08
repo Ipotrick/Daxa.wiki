@@ -1,6 +1,6 @@
 # What is TaskList?
 
-As vulkan and daxa require manual synchronization in the form of pipeline barriers, using daxa and vulkan can become quite complex and error prone.
+As vulkan and daxa require manual synchronization, using daxa and vulkan can become quite complex and error prone.
 
 A common way to abstract and improve synchronization with low level apis is the use of a rendergraph. Daxa provides a such rendergraph called TaskList.
 
