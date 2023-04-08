@@ -149,7 +149,7 @@ DAXA_INL_TASK_USE_BUFFER(buffer_name, daxa_BufferPtr(daxa_u32), COMPUTE_SHADER_R
 DAXA_INL_TASK_USES_END()
 ```
 
-The name given in `DAXA_TASK_USE_IMAGE` and `DAXA_TASK_USE_BUFFER` are simply the task resource names!
+The name given in `DAXA_INL_TASK_USE_IMAGE` and `DAXA_INL_TASK_USE_BUFFER` are simply the task resource names!
 Task list will analyse this use, then create set and bind a constant buffer at the given binding slot (in this case DAXA_CBUFFER_SLOT0) containing your runtime resources each execution.
 
 This is completely automatic, you do not need to use push constants to pass resource handles anymore!
@@ -196,10 +196,10 @@ And here is the examples shared and shader files:
 // .inl file:
 ...
 
-DAXA_TASK_USES_BEGIN(ShaderIntegrationTaskListUses, DAXA_CBUFFER_SLOT0)
-DAXA_TASK_USE_IMAGE(image_name, daxa_Image2Df32, COMPUTE_SHADER_READ_WRITE, {})
-DAXA_TASK_USE_BUFFER(buffer_name, daxa_BufferPtr(daxa_u32), COMPUTE_SHADER_READ_ONLY)
-DAXA_TASK_USES_END()
+DAXA_INL_TASK_USES_BEGIN(ShaderIntegrationTaskListUses, DAXA_CBUFFER_SLOT0)
+DAXA_INL_TASK_USE_IMAGE(image_name, daxa_Image2Df32, COMPUTE_SHADER_READ_WRITE, {})
+DAXA_INL_TASK_USE_BUFFER(buffer_name, daxa_BufferPtr(daxa_u32), COMPUTE_SHADER_READ_ONLY)
+DAXA_INL_TASK_USES_END()
 ```
 
 ```glsl
