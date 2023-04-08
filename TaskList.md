@@ -159,7 +159,7 @@ The example code would look like this with the shader integration.
 ```cpp
 ...
 
-// Notice that the code for this function has become much less.
+// Note that the needed LOC for this function was reduced quite a bit.
 void record_task(TaskList & list)
 {
   list.add_task({
