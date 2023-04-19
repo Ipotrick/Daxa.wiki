@@ -39,11 +39,13 @@ Task resources can be freely shared between lists.
 
 ## Tasks
 
-A task is simply a set of resource uses and a callback that is performing the task at execution time.
+A task consists of set of arguments (resource uses and constants), a callback that is executed later and a name.
 
-Every used resource withing the task callback that is not purely constant MUST be mentioned in the task arguments!
+Each task represents a unit of work that only has disjoint unique accesses to the used resources within it. With the resource use information, the task list will be able to reorder and optimize the tasks and insert optimal synchronisation automatically.
 
-This is very important, as task lists use these arguments to determine execution and synchronization dependencies between tasks and their resources. Task list uses them to correctly order and optimize the tasks and their synchronization requirements.
+It is nessecary that each use of a resource is unique and not overlapping, as task list will not be able to insert sync inside of commands recorded within a callback!
+
+The callbacks for each tasks are called when the task list is executed. When recording a task list tasks only get specified for the task list to optimize it on completion.
 
 A task declaration might look like this:
 
@@ -60,18 +62,31 @@ list.add_task({
 });
 ```
 
-Tasks might not execute in recording order! But they will always execute in an order that satisfies the resource use order. This means that task with a read following a task with a write to a resource will allways execute after each other. Only unrelated tasks might execute out of oder relative to each other.
+Task list will respect resource dependencies when reordering tasks. This means when you insert a task writing then a task reading from one image, task list will never reorder the second task infront of the second task. But task list will reorder tasks that are independent from each other resource wise. So two tasks using completely difference resources might get reordered relative to each other. This means you should not rely on the callbacks getting executed in a particular order!
 
-## TaskLists
+## TaskInterface
 
-A task list is a set of tasks recorded in linear order.
+Each task callback takes a task interface as single parameter. This interface is used to access any relevant information from the tasklist.
 
-Tasks within a list mayb e reordered if the resource uses have no dependencies on each other.
+```c
+auto get_device() const -> Device &;
+auto get_command_list() const -> CommandList;
+auto get_allocator() const -> TransferMemoryPool &;
 
-Task lists generate optimized ordering and synch for its tasks at completion time. This is practically prebaking the sync and execution order optimizations into a list. This is important, as task lists can be reused. This means the cost of optimizing the order and sync of the tasks can be removed from each frame and precomputed at startup. This is very important as it can allow for drastically less cpu overhead when compared to other apis or rendering libraries.
+auto buffer(TaskBufferId const & task_resource_id, usize index = 0) const -> BufferId;
+auto device_address(TaskBufferId const & task_resource_id, usize index = 0) const -> daxa::BufferDeviceAddress;
+auto image(TaskImageId const & task_resource_id, usize index = 0) const -> ImageId;
+auto view(TaskImageId const & task_resource_id, usize index = 0) const -> ImageViewId;
 
-You do NOT need to explicitly state dependencies between task lists. You can simply use a resource in multiple task lists and execute them in any order. Task lists will cheap perform runtime sync to connect resource sync and state between task lists.
+auto buffer_use_at(usize use_index) const -> TaskBufferUse const &;
+auto image_use_at(usize use_index) const -> TaskImageUse const &;
+```
 
-This is very convenient to have conditional parts of you frame in different task lists without recording multiple task lists for every permutation.
+The interface gives access to the device, a function to retrieve a list of command lists and an allocator.
+The allocator is an automatically managed staging allocator. Its pool size can be set in task list creation.
 
-But this also means that smaller task lists will not be able to generate as optimal ordering or sync as each list can only optimize tasks within its scope! So the general advice is to make very big task lists and only seperate them into multiple lists if it is really nessecary.
+Importantly the task interface also provides functions to retrieve the actual buffer and image ids that the task resources represent.
+
+But not only that, it also directly provides convenience functions that return image views for images. These are deducted by the TaskImageUse.
+
+For some cases a single image can have multiple uses for disjoint subranges. An example of this is mip mapping where you would read from one mip level and write to another. This is legal in tasklist, but poses the problem that the resource id is not enough to identify the use anymore. For this reason the interface also lets you provide the use index directly to access task use. The use provides runtime functions to gain access to any resource like image buffer or view ids.
