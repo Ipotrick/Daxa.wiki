@@ -31,6 +31,8 @@ For example the swapchain image changes every frame. If we used the swapchain im
 
 So at record time we have these "fake" representative ids for resources used in each list.
 
+Later in the task execution, your code can querry the runtime ids of your resources using the TaskInterface<> (shown below).
+
 After creating a task list, you must declare all used task resources like TaskImage's and TaskBuffer's. This is important for task lists to perform validation and ensure efficient recording.
 
 ## Tasks
