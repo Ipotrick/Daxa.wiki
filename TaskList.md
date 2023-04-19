@@ -178,3 +178,51 @@ new_task_list.add_task(daxa::TaskInfo<MipArgs>{
         });
     },
 ```
+
+## Alternative shader inl file definition
+
+Task use lists can also bedeclaredin inl files. This has the additional benefit, that daxa can generate a constant buffer binding in the shader, that allows daxa to directly upload image views and buffer addresses to that constant buffer for the user.
+
+an example (full code in shader_integration_inl_use() in 2_daxa_api/6_task_list/shaders/main.cpp):
+```glsl
+// inl file:
+DAXA_INL_TASK_USES_BEGIN(ShaderIntegrationTaskListUses, DAXA_CBUFFER_SLOT1)
+DAXA_INL_TASK_USE_IMAGE(image, daxa_RWImage2DArrayf32, COMPUTE_SHADER_READ_WRITE, {})
+DAXA_INL_TASK_USE_BUFFER(settings, daxa_BufferPtr(Settings), COMPUTE_SHADER_READ)
+DAXA_INL_TASK_USES_END()
+```
+```cpp
+// cpp:
+auto args = ShaderIntegrationTaskListUses{};
+args.image.id = task_image;
+args.settings.id = task_buffer;
+task_list.add_task(daxa::TaskInfo<ShaderIntegrationTaskListUses>{
+    .args = args,
+    .task = [&](daxa::TaskInterface<ShaderIntegrationTaskListUses> const & tri)
+    {
+        auto cmd = tri.get_command_list();
+        cmd.set_pipeline(*compute_pipeline);
+        cmd.dispatch(1, 1, 1);
+    },
+    .name = "write image in compute",
+});
+```
+Note that task list uploads and binds a constant buffer automatically for used resources! No need to put them into a push constant or similar.
+```glsl
+// shader:
+#define DAXA_ENABLE_IMAGE_OVERLOADS_BASIC 1
+#include <daxa/daxa.inl>
+
+#extension GL_EXT_debug_printf : enable
+
+#include "shader_integration.inl"
+
+layout(local_size_x = 16, local_size_y = 16) in;
+void main()
+{
+    const ivec3 index = ivec3(gl_GlobalInvocationID);
+    const float set_value = deref(settings).set_value;
+    imageStore(image, index, vec4(set_value,0,0,0));
+}
+```
+The shader can immediately use the resources as they are globvally declared in a constant buffer.
