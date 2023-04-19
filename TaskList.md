@@ -90,3 +90,91 @@ Importantly the task interface also provides functions to retrieve the actual bu
 But not only that, it also directly provides convenience functions that return image views for images. These are deducted by the TaskImageUse.
 
 For some cases a single image can have multiple uses for disjoint subranges. An example of this is mip mapping where you would read from one mip level and write to another. This is legal in tasklist, but poses the problem that the resource id is not enough to identify the use anymore. For this reason the interface also lets you provide the use index directly to access task use. The use provides runtime functions to gain access to any resource like image buffer or view ids.
+
+## Alternative task description
+
+Alternativly task arguments can be directly described with a struct like so:
+
+```cpp
+struct MipUses : public daxa::TaskUses<MipUses>
+{
+    daxa::TaskImageUse lower_mip = {{{}, IA::TRANSFER_READ}};
+    daxa::TaskImageUse higher_mip = {{{}, IA::TRANSFER_WRITE}};
+};
+```
+
+This struct can then be instantiated and used in the task:
+```cpp
+MipUses args = {};
+args.lower_mip.id = task_render_image;
+args.lower_mip.slice.base_mip_level = i;
+
+list.add_task(daxa::TaskInfo<MipArgs>{
+    .args = input,
+    ...
+});
+```
+
+This struct can be querried back within the callback, allowing for convenient syntax:
+
+```cpp
+.task = [](daxa::TaskInterface<MipArgs> const & ti)
+{
+    auto cmd_list = ti.get_command_list();
+
+    auto const lower_mip_view = ti->lower_mip.view();
+    auto const higher_mip_view = ti->higher_mip.view();
+},
+```
+
+On top of all that you can add constants to the task arguments by inheriting the declared uses struct. This is very useful, as it allows you to pass function pointers or non capturing lambdas as task callbacks by accessing the constants view the arguments instead:
+
+```cpp
+struct MipArgs : public MipUses
+{
+    u32 mip = {};
+    std::array<i32, 3> mip_size = {};
+    std::array<i32, 3> next_mip_size = {};
+} input;
+
+input.lower_mip.id = task_render_image;
+input.lower_mip.slice.base_mip_level = i;
+
+input.higher_mip.id = task_render_image;
+input.higher_mip.slice.base_mip_level = i + 1;
+
+input.mip = i;
+input.mip_size = mip_size;
+input.next_mip_size = next_mip_size;
+
+new_task_list.add_task(daxa::TaskInfo<MipArgs>{
+    .args = input,
+    // Note that this lambda does NOT capture!
+    // It is using the task args to transport the uses and the constants to the callback.
+    .task = [](daxa::TaskInterface<MipArgs> const & ti)
+    {
+        auto cmd_list = ti.get_command_list();
+
+        [[maybe_unused]] auto const lower_mip_view = ti->lower_mip.view();
+        [[maybe_unused]] auto const higher_mip_view = ti->higher_mip.view();
+        cmd_list.blit_image_to_image({
+            .src_image = ti->lower_mip.image(),
+            .dst_image = ti->higher_mip.image(),
+            .src_slice = {
+                .image_aspect = ti->lower_mip.slice.image_aspect,
+                .mip_level = ti->mip,
+                .base_array_layer = 0,
+                .layer_count = 1,
+            },
+            .src_offsets = {{{0, 0, 0}, {ti->mip_size[0], ti->mip_size[1], ti->mip_size[2]}}},
+            .dst_slice = {
+                .image_aspect = ti->higher_mip.slice.image_aspect,
+                .mip_level = ti->mip + 1,
+                .base_array_layer = 0,
+                .layer_count = 1,
+            },
+            .dst_offsets = {{{0, 0, 0}, {ti->next_mip_size[0], ti->next_mip_size[1], ti->next_mip_size[2]}}},
+            .filter = daxa::Filter::LINEAR,
+        });
+    },
+```
