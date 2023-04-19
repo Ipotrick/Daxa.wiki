@@ -91,7 +91,7 @@ But not only that, it also directly provides convenience functions that return i
 
 For some cases a single image can have multiple uses for disjoint subranges. An example of this is mip mapping where you would read from one mip level and write to another. This is legal in tasklist, but poses the problem that the resource id is not enough to identify the use anymore. For this reason the interface also lets you provide the use index directly to access task use. The use provides runtime functions to gain access to any resource like image buffer or view ids.
 
-## Alternative task description
+## Alternative struct-based task description
 
 Alternativly task arguments can be directly described with a struct like so:
 
