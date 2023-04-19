@@ -115,7 +115,7 @@ list.add_task(daxa::TaskInfo<MipArgs>{
 });
 ```
 
-This struct can be querried back within the callback, allowing for convenient syntax:
+This struct can be querried back within the callback (with the -> operator), allowing for convenient syntax:
 
 ```cpp
 .task = [](daxa::TaskInterface<MipArgs> const & ti)
