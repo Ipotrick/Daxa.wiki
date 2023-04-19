@@ -35,7 +35,7 @@ Later in the task execution, your code can querry the runtime ids of your resour
 
 After creating a task list, you must declare all used task resources like TaskImage's and TaskBuffer's. This is important for task lists to perform validation and ensure efficient recording.
 
-Task resources can be freely shared between lists. Lists can also be reused and executed in any order. The lists will communicate with each other to perform the nessecary synchronization.
+Task resources can be freely shared between lists.
 
 ## Tasks
 
@@ -61,3 +61,17 @@ list.add_task({
 ```
 
 Tasks might not execute in recording order! But they will always execute in an order that satisfies the resource use order. This means that task with a read following a task with a write to a resource will allways execute after each other. Only unrelated tasks might execute out of oder relative to each other.
+
+## TaskLists
+
+A task list is a set of tasks recorded in linear order.
+
+Tasks within a list mayb e reordered if the resource uses have no dependencies on each other.
+
+Task lists generate optimized ordering and synch for its tasks at completion time. This is practically prebaking the sync and execution order optimizations into a list. This is important, as task lists can be reused. This means the cost of optimizing the order and sync of the tasks can be removed from each frame and precomputed at startup. This is very important as it can allow for drastically less cpu overhead when compared to other apis or rendering libraries.
+
+You do NOT need to explicitly state dependencies between task lists. You can simply use a resource in multiple task lists and execute them in any order. Task lists will cheap perform runtime sync to connect resource sync and state between task lists.
+
+This is very convenient to have conditional parts of you frame in different task lists without recording multiple task lists for every permutation.
+
+But this also means that smaller task lists will not be able to generate as optimal ordering or sync as each list can only optimize tasks within its scope! So the general advice is to make very big task lists and only seperate them into multiple lists if it is really nessecary.
