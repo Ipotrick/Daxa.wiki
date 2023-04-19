@@ -127,6 +127,8 @@ This struct can be querried back within the callback (with the -> operator), all
 },
 ```
 
+This means you dont need the other accessing functions from the interface anymore but can simply call the use by its name in the struct.
+
 On top of all that you can add constants to the task arguments by inheriting the declared uses struct. This is very useful, as it allows you to pass function pointers or non capturing lambdas as task callbacks by accessing the constants view the arguments instead:
 
 ```cpp
