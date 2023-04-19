@@ -105,9 +105,9 @@ struct MipUses : public daxa::TaskUses<MipUses>
 
 This struct can then be instantiated and used in the task:
 ```cpp
-MipUses args = {};
-args.lower_mip.id = task_render_image;
-args.lower_mip.slice.base_mip_level = i;
+MipUses input = {};
+input .lower_mip.id = task_render_image;
+input .lower_mip.slice.base_mip_level = i;
 
 list.add_task(daxa::TaskInfo<MipArgs>{
     .args = input,
