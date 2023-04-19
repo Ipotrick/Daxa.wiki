@@ -52,7 +52,7 @@ list.add_task({
   .args = {
     daxa::TaskBufferUse{{some_task_buffer, daxa::TaskBufferAccess::COMPUTE_SHADER_READ}},
   },
-  .task = [](TaskInterface<> const & ti){
+  .task = [=](TaskInterface<> const & ti){
     BufferId actual_buffer = ti.buffer(some_task_buffer);
     do_cool_thing(actual_buffer);
   },
