@@ -35,6 +35,8 @@ Later in the task execution, your code can querry the runtime ids of your resour
 
 After creating a task list, you must declare all used task resources like TaskImage's and TaskBuffer's. This is important for task lists to perform validation and ensure efficient recording.
 
+Task resources can be freely shared between lists. Lists can also be reused and executed in any order. The lists will communicate with each other to perform the nessecary synchronization.
+
 ## Tasks
 
 A task is simply a set of resource uses and a callback that is performing the task at execution time.
