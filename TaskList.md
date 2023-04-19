@@ -91,7 +91,7 @@ But not only that, it also directly provides convenience functions that return i
 
 For some cases a single image can have multiple uses for disjoint subranges. An example of this is mip mapping where you would read from one mip level and write to another. This is legal in tasklist, but poses the problem that the resource id is not enough to identify the use anymore. For this reason the interface also lets you provide the use index directly to access task use. The use provides runtime functions to gain access to any resource like image buffer or view ids.
 
-## Alternative struct-based task description
+## Alternative struct based task description
 
 Alternativly task arguments can be directly described with a struct like so:
 
@@ -179,7 +179,7 @@ new_task_list.add_task(daxa::TaskInfo<MipArgs>{
     },
 ```
 
-## Alternative shader inl file definition
+## Alternative shader inl file based definition
 
 Task use lists can also bedeclaredin inl files. This has the additional benefit, that daxa can generate a constant buffer binding in the shader, that allows daxa to directly upload image views and buffer addresses to that constant buffer for the user.
 
@@ -208,6 +208,7 @@ task_list.add_task(daxa::TaskInfo<ShaderIntegrationTaskListUses>{
 });
 ```
 Note that task list uploads and binds a constant buffer automatically for used resources! No need to put them into a push constant or similar.
+The definition in the inl file declares a struct in c++, you can still inherit from that to transport constants into the c++ callback.
 ```glsl
 // shader:
 #define DAXA_ENABLE_IMAGE_OVERLOADS_BASIC 1
