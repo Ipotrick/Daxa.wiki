@@ -17,7 +17,8 @@ All in all, this allows for automatically optimized, low cpu cost synchronizatio
 Steps of working with a task list:
 * Create task resources
 * Create task list
-* declare used task resources
-* record tasks and list commands
-* complete task list
-* execute task list
+* Record tasks into list
+* Complete task list
+* Execute task list
+
+Here the task list has two phases, the record and exectue phases. In the record phase it is mutable and can record commands. After completing it can no longer record new commands. Completing a list compiles and optimizes tasks and their sync. When completed a list can be executed. A list can be executed multiple times and reused.
