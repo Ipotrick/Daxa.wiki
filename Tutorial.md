@@ -298,14 +298,16 @@ This section will only be a brief overview of what is needed to be able to compl
 
 #include <shared.inl>
 
-DAXA_USE_PUSH_CONSTANT(MyPushConstant)
+// The first argument mentions the struct you want as your push constant,
+// the second argument will be the name of it.
+DAXA_USE_PUSH_CONSTANT(MyPushConstant, p)
 
 #if DAXA_SHADER_STAGE == DAXA_SHADER_STAGE_VERTEX
 
 layout(location = 0) out daxa_f32vec3 v_col;
 void main()
 {
-    MyVertex vert = deref(daxa_push_constant.my_vertex_ptr[gl_VertexIndex]);
+    MyVertex vert = deref(p.my_vertex_ptr[gl_VertexIndex]);
     gl_Position = daxa_f32vec4(vert.position, 1);
     v_col = vert.color;
 }
